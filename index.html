@@ -47,9 +47,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;max-width:680px;marg
 /* oyun ici */
 #play{position:fixed;inset:0;pointer-events:none;z-index:3}#touch{--k:1}
 .bar{background:rgba(12,15,17,.72);overflow:hidden}.bar b{display:block;height:100%;transform-origin:left;background:var(--redl);transition:transform .12s linear}
-#me{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,40vw);display:grid;gap:4px}#me .hp{height:13px}#me .st{height:7px}.st b{background:var(--gold)}.st b.low{background:#e0763c}
+#me{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,40vw);display:grid;gap:4px}#me .hp{height:13px}#me .hp b{background:#3fae4a}#me .st{height:7px}#me .hh{height:5px}.hh b{background:#a9784a}.st b{background:var(--gold)}.st b.low{background:#e0763c}
 #score{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 1px 3px #000}
-.foe{width:min(400px,58vw)}.foe span{font-weight:800;font-size:19px}.foe .hp{height:9px}.foe .st{height:4px;margin-top:3px}.foe i{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.foe em{width:14px}.foe u{width:11px;height:13px;background:rgba(12,15,17,.7);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}.foe u.on.t0{background:var(--redl)}.foe u.on.t1{background:var(--blue)}
+.foe{width:min(400px,58vw)}.foe,.tk{background:rgba(17,21,24,.62);padding:5px 14px 9px}.foe.tm{width:auto;padding:3px 10px}.foe span{font-weight:800;font-size:19px}.foe .hp{height:9px}.foe .st{height:4px;margin-top:3px}.foe i{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.foe em{width:14px}.foe u{width:11px;height:13px;background:#7b8184;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}.foe u.on.t0{background:var(--redl)}.foe u.on.t1{background:var(--blue)}
 .tk{display:flex;align-items:center;gap:7px;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}.tk>b{min-width:34px}.tk .bar{width:min(130px,15vw);height:9px}.tk .l b{transform-origin:right}.tk .r b{background:var(--blue)}.tk s{text-decoration:none;width:27px;height:31px;line-height:26px;background:#6b6a62;clip-path:polygon(0 0,100% 0,100% 68%,50% 100%,0 68%)}.tk s.t0{background:var(--red)}.tk s.t1{background:#2d5f94}
 #feed{position:absolute;right:max(14px,env(safe-area-inset-right));top:62px;text-align:right;font-size:15px;text-shadow:0 1px 3px #000}#feed .t0{color:#f08a80}#feed .t1{color:#9cc4ea}
 #banner{position:absolute;top:21%;left:0;right:0;text-align:center;opacity:0;transition:opacity .25s;text-shadow:0 2px 10px rgba(0,0,0,.75)}#banner.on{opacity:1}#banner b{display:block;font:700 clamp(38px,8.5vmin,72px)/1 "Grenze Gotisch",serif}#banner span{font-size:18px}
@@ -60,8 +60,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;max-width:680px;marg
 #touch button{pointer-events:auto;position:absolute;border-radius:50%;background:rgba(17,21,24,.5);border:2px solid rgba(236,230,214,.45);display:grid;place-items:center;touch-action:none;width:58px;height:58px}#touch button:active,#touch .on{background:rgba(163,42,38,.75)}#touch svg{width:52%;height:52%;fill:var(--bone);pointer-events:none;transition:transform .07s}
 #touch{--r:max(18px,env(safe-area-inset-right));--b:max(18px,env(safe-area-inset-bottom))}
 #touch #bBlock{width:calc(92px*var(--k));height:calc(92px*var(--k));right:var(--r);bottom:var(--b)}#touch #bKick{width:calc(58px*var(--k));height:calc(58px*var(--k));right:calc(var(--r) + 108px*var(--k));bottom:calc(var(--b) + 14px)}#touch #bLock{right:calc(var(--r) + 20px*var(--k));bottom:calc(var(--b) + 108px*var(--k));width:calc(52px*var(--k));height:calc(52px*var(--k))}
-#pad{display:none;position:absolute;width:calc(164px*var(--k));height:calc(164px*var(--k));right:calc(var(--r) - 8px);bottom:calc(var(--b) - 8px);pointer-events:none}.usepad #pad{display:block}.usepad #bBlock{display:none!important}#touch #pad button{width:35%;height:35%}#pad [data-d="0"]{left:0;top:32.5%}#pad [data-d="1"]{right:0;top:32.5%}#pad [data-d="2"]{left:32.5%;top:0}#pad [data-d="3"]{left:32.5%;bottom:0}
-#touch.usepad #bKick{right:calc(var(--r) + 164px*var(--k));bottom:var(--b)}#touch.usepad #bLock{right:calc(var(--r) + 164px*var(--k));bottom:calc(var(--b) + 76px*var(--k))}
+#touch #bJump{width:calc(58px*var(--k));height:calc(58px*var(--k));right:calc(var(--r) + 96px*var(--k));bottom:calc(var(--b) + 82px*var(--k))}#touch #bLock{right:calc(var(--r) + 14px*var(--k))}#touch.usepad #bJump{right:calc(var(--r) + 164px*var(--k));bottom:calc(var(--b) + 68px*var(--k))}#touch.lefty #bJump{right:auto;left:calc(var(--r) + 96px*var(--k))}#touch.lefty.usepad #bJump{left:calc(var(--r) + 164px*var(--k))}
+#pad{display:none;position:absolute;width:calc(164px*var(--k));height:calc(132px*var(--k));right:calc(var(--r) - 8px);bottom:calc(var(--b) - 8px);pointer-events:none}.usepad #pad{display:block}.usepad #bBlock{display:none!important}#touch #pad button{width:35%;height:35%}#touch #pad button{width:42%;height:52%}#pad [data-d="0"]{left:0;bottom:0}#pad [data-d="1"]{right:0;bottom:0}#pad [data-d="2"]{left:29%;top:0}
+#touch.usepad #bKick{right:calc(var(--r) + 164px*var(--k));bottom:var(--b)}#touch.usepad #bLock{right:calc(var(--r) + 164px*var(--k));bottom:calc(var(--b) + 136px*var(--k))}
 #touch.lefty #bBlock{right:auto;left:var(--r)}#touch.lefty #pad{right:auto;left:calc(var(--r) - 8px)}#touch.lefty #bKick{right:auto;left:calc(var(--r) + 108px*var(--k))}#touch.lefty #bLock{right:auto;left:calc(var(--r) + 20px*var(--k))}#touch.lefty.usepad #bKick,#touch.lefty.usepad #bLock{left:calc(var(--r) + 164px*var(--k))}
 #s-lay{pointer-events:none;align-items:center;gap:12px;z-index:2;background:rgba(15,18,20,.6);text-align:center}#s-lay button{pointer-events:auto}
 #s-char{flex-direction:row;padding:0}#charP{width:min(470px,56vw);background:rgba(17,21,24,.9);display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 22px max(14px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}#charV{flex:1;touch-action:none;cursor:grab}
@@ -78,18 +79,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;max-width:680px;marg
 #netmsg{min-height:24px;margin:10px 0;color:var(--gold);font-weight:800}#netmsg.bad{color:#f0915a}
 #netinfo{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 50px);font-size:15px;font-weight:800;text-shadow:0 1px 3px #000;white-space:pre}
 #board{position:absolute;left:50%;top:44%;transform:translate(-50%,0);display:flex;gap:10px;max-width:94vw;z-index:6}#board table{background:rgba(17,21,24,.88);border-collapse:collapse;font-size:16px;min-width:min(280px,45vw)}#board th{font-weight:800;text-align:left;padding:5px 10px}#board td{padding:3px 10px}#board td+td,#board th+th{text-align:right;font-variant-numeric:tabular-nums}#board .t0{border-top:4px solid var(--redl)}#board .t1{border-top:4px solid var(--blue)}#board .me td{color:var(--gold);font-weight:800}#board small{color:var(--dim)}
-@media (orientation:portrait){#board{flex-direction:column;top:30%}#board table{min-width:80vw}#s-menu{justify-content:flex-end;background:linear-gradient(0deg,rgba(15,18,20,.95) 34%,rgba(15,18,20,.5) 58%,transparent 76%)}#me{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);width:62vw}#s-pause,#s-end{justify-content:flex-end;background:linear-gradient(0deg,rgba(15,18,20,.95) 40%,transparent)}#feed{top:104px}#tut{top:66px;width:90vw}#score{top:max(14px,env(safe-area-inset-top))}.tk{margin-left:44px}}
+@media (orientation:portrait){#board{flex-direction:column;top:30%}#board table{min-width:80vw}#s-menu{justify-content:flex-end;background:linear-gradient(0deg,rgba(15,18,20,.95) 34%,rgba(15,18,20,.5) 58%,transparent 76%)}#me{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 204px);width:62vw}#s-pause,#s-end{justify-content:flex-end;background:linear-gradient(0deg,rgba(15,18,20,.95) 40%,transparent)}#feed{top:104px}#tut{top:66px;width:90vw}#score{top:max(14px,env(safe-area-inset-top))}.tk{margin-left:44px}}
 @media (max-height:660px) and (orientation:landscape){.two{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:10px}.two .row{min-width:215px}}
 @media (max-height:430px){#board{top:36%}#board table{font-size:14px}#board td,#board th{padding:1px 9px}#banner{top:12%}#s-menu p{margin:6px 0 8px}.row{padding-top:5px;padding-bottom:5px;font-size:18px;min-height:38px}h1{font-size:62px}#tut{left:68px;transform:none;width:min(380px,48vw)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="view"></canvas><canvas id="hud2d"></canvas>
 <div id="play" hidden><div id="hurt"></div><div id="score"></div><div id="feed"></div><div id="tut" hidden></div><div id="banner"></div><div id="dead" hidden></div><div id="netinfo" hidden></div><div id="board" hidden></div>
-<div id="me"><div class="bar hp"><b id="hpb"></b></div><div class="bar st"><b id="stb"></b></div></div><button id="bPause" aria-label="Menu"></button>
+<div id="me"><div class="bar hp"><b id="hpb"></b></div><div class="bar st"><b id="stb"></b></div><div class="bar hh" hidden><b id="hhb"></b></div></div><button id="bPause" aria-label="Menu"></button>
 <div id="touch" hidden>
 <button id="bBlock" aria-label="Block"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button>
 <button id="bKick" aria-label="Kick"><svg viewBox="0 0 24 24"><path d="M6 2h7v11l8 3.5c1 .5 1.5 1.500 1.500 2.500v2H6z"/></svg></button>
-<div id="pad"><button data-d="0" aria-label="Block left"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button><button data-d="1" aria-label="Block right"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button><button data-d="2" aria-label="Block overhead"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button><button data-d="3" aria-label="Block thrust"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button></div>
+<div id="pad"><button data-d="0" aria-label="Block left"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button><button data-d="1" aria-label="Block right"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button><button data-d="2" aria-label="Block overhead and thrust"><svg viewBox="0 0 24 24"><path d="M3 2h18v10c0 6-5 9-9 11-4-2-9-5-9-11z"/></svg></button></div>
+<button id="bJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 2l9 10h-6v9H9v-9H3z"/></svg></button>
 <button id="bLock" aria-label="Switch target"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 100 22 11 11 0 000-22zm0 3a8 8 0 110 16 8 8 0 010-16zm0 4a4 4 0 100 8 4 4 0 000-8z"/></svg></button></div></div>
 <div id="stick" hidden><i></i></div>
 <section class="scr" id="s-menu" hidden><h1>Warbanner</h1><p>Read the swing, raise the shield, find the opening.</p>
@@ -3816,6 +3818,8 @@ three/build/three.module.js:
    Yonler saldiranin kendi gozunden: 0=sol 1=sag 2=yukari 3=durtme
    ============================================================ */
 const MIRROR = [1, 0, 2, 3];
+const GUARD = [1, 0, 2, 2];        // hangi vurusu hangi blok tutar: ust blok hem yukaridan vurusu hem durtmeyi
+const gdir = d => d === 3 ? 2 : d;
 const DIR_NAMES = ['Left', 'Right', 'Overhead', 'Thrust'];
 
 /* --- Denge ayarlari: sayilari buradan degistir --- */
@@ -3823,25 +3827,28 @@ const WEAPONS = {
   sword:    { name: 'Sword',        reach: 2.35, wind: .42, rel: .22, rec: .36, dmg: 24, stam: 12, arc: 1.0, pierce: .10, brk: 1.0, thrust: 1.0,  slash: 1.0, two: false, len: .95, note: 'Balanced and quick' },
   axe:      { name: 'Battle Axe', reach: 2.25, wind: .48, rel: .22, rec: .42, dmg: 28, stam: 15, arc: 1.0, pierce: .15, brk: 1.55, thrust: .55, slash: 1.0, two: false, len: .78, note: 'Wears shields down' },
   mace:     { name: 'Mace',        reach: 2.25, wind: .46, rel: .22, rec: .40, dmg: 26, stam: 14, arc: .9,  pierce: .65, brk: 1.3, thrust: .55, slash: 1.0, two: false, len: .72, note: 'Punches through armor' },
-  spear:    { name: 'Spear',       reach: 3.10, wind: .46, rel: .22, rec: .42, dmg: 24, stam: 12, arc: .8,  pierce: .35, brk: 1.0, thrust: 1.15,slash: .72,  two: false, len: 1.55, note: 'Long reach, best on the thrust' },
-  great:    { name: 'Greatsword', reach: 2.90, wind: .56, rel: .25, rec: .48, dmg: 33, stam: 20, arc: 1.25,pierce: .20, brk: 1.2, thrust: 1.0,  slash: 1.0, two: true,  len: 1.35, note: 'Wide sweeps, hits several foes' },
-  halberd:  { name: 'Halberd',        reach: 3.25, wind: .62, rel: .25, rec: .58, dmg: 33, stam: 23, arc: 1.0, pierce: .30, brk: 1.1, thrust: .9,  slash: 1.0, two: true,  len: 1.75, note: 'Heavy cuts from long range', pole: true },
+  spear:    { name: 'Spear',       reach: 3.10, wind: .46, rel: .22, rec: .42, dmg: 23, stam: 12, arc: .8,  pierce: .35, brk: 1.05, thrust: 1.15,slash: .72,  two: false, len: 1.55, note: 'Long reach, best on the thrust' },
+  great:    { name: 'Greatsword', reach: 2.90, wind: .56, rel: .25, rec: .48, dmg: 31, stam: 20, arc: 1.25,pierce: .20, brk: 1.1, thrust: 1.0,  slash: 1.0, two: true,  len: 1.35, note: 'Wide sweeps, hits several foes' },
+  halberd:  { name: 'Halberd',        reach: 3.25, wind: .62, rel: .25, rec: 0.56, dmg: 33, stam: 21, arc: 1.0, pierce: .30, brk: 1.2, thrust: .9,  slash: 1.0, two: true,  len: 1.75, note: 'Heavy cuts from long range', pole: true },
   hammer:   { name: 'Warhammer',  reach: 2.10, wind: .47, rel: .22, rec: .41, dmg: 25, stam: 14, arc: .9,  pierce: .50, brk: 1.6, thrust: .55, slash: 1.0, two: false, len: .74, note: 'Crushes armor and shields', blunt: true },
-  greataxe: { name: 'Greataxe', reach: 2.70, wind: .60, rel: .25, rec: .60, dmg: 32, stam: 21, arc: 1.2, pierce: .20, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Wide sweeps that split shields', grip: .36 },
-  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 38, stam: 28, arc: .9,  pierce: .70, brk: 1.4, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes guards and plate, slowest swing', grip: .36, blunt: true },
-  pike:     { name: 'Pike',         reach: 3.60, wind: .58, rel: .24, rec: .54, dmg: 32, stam: 17, arc: .7,  pierce: .40, brk: 1.0, thrust: 1.15,slash: .55, two: true,  len: 2.05, note: 'Longest reach, weak cuts', pole: true }
+  greataxe: { name: 'Greataxe', reach: 2.70, wind: .60, rel: .25, rec: .60, dmg: 33, stam: 21, arc: 1.2, pierce: .20, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Wide sweeps that split shields', grip: .36 },
+  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 38, stam: 28, arc: .9,  pierce: .70, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes plate and tires shields, slowest swing', grip: .36, blunt: true },
+  pike:     { name: 'Pike',         reach: 3.60, wind: .58, rel: .24, rec: 0.5, dmg: 32, stam: 16, arc: .7,  pierce: .40, brk: 1.15, thrust: 1.15,slash: .55, two: true,  len: 2.05, note: 'Longest reach, weak cuts', pole: true }
 };
 const SHIELDS = {
-  none:   { name: 'No Shield',      cover: 0,   cost: 1.0, speed: 1.05, note: 'Weapon guard only, faster feet' },
-  round:  { name: 'Round Shield', cover: .50, cost: .57, speed: 1.0, note: 'Light' },
-  heater: { name: 'Heater Shield', cover: .60, cost: .50, speed: .97, note: 'Sturdy all-rounder' },
-  kite:   { name: 'Kite Shield',   cover: .65, cost: .54, speed: .90, note: 'Wide cover, heavy' }
+  none:   { name: 'No Shield',      cover: 0,   cost: 1.0, speed: 1.05, note: 'Weapon guard, you must match the side' },
+  round:  { name: 'Round Shield', cover: .50, cost: .70, speed: 1.0, note: 'Light' },
+  heater: { name: 'Heater Shield', cover: .60, cost: .62, speed: .97, note: 'Sturdy all-rounder' },
+  kite:   { name: 'Kite Shield',   cover: .65, cost: .64, speed: .90, note: 'Covers your flanks too, heavy' }
 };
 const ARMORS = {
   cloth: { name: 'Gambeson', red: .06, speed: 1.0, note: 'Light and nimble' },
   mail:  { name: 'Mail',   red: .20, speed: .96, note: 'Balanced' },
   plate: { name: 'Plate',    red: .29, speed: .90, note: 'Heavy protection, slow feet' }
 };
+const MOUNTS = { none: { name: 'On Foot', note: 'Nimble, can kick and turn fast' }, horse: { name: 'Warhorse', note: 'Fast charge, tramples foes. Fear the thrust' } };
+const HORSE = { hp: 95, trot: 5, gallop: 9.2, arena: 7.2, acc: 5.5, brake: 9, r: .8, reach: .35, charge: .3, trample: 5.2 };
+const JUMP = { v: 4.7, g: 13.5, stam: 14, cd: .35 };
 const T = { parry: .11, parryCd: .9, charge: .35, prime: .55, tire: 1.5, chamber: .26, kickWind: .24, kickRec: .42 };
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -3853,36 +3860,39 @@ class Fighter {
   constructor(o) {
     this.id = _uid++;
     this.name = o.name || 'Soldier'; this.team = o.team | 0;
-    this.equip(o); this.spN = 0; this.sgN = 0; this.pending = null; this.lag = 0;
+    this.mt = false; this.equip(o); this.spN = 0; this.sgN = 0; this.pending = null; this.lag = 0;
     this.skill = o.skill == null ? .4 : o.skill;
     this.tempo = o.tempo || 1;                          // acemi rakipler daha yavas hazirlanir
     this.maxHp = o.hp || 100; this.isPlayer = !!o.isPlayer; this.look = o.look;
     this.kills = 0; this.deaths = 0; this.immortal = !!o.immortal;
-    this.inp = { mx: 0, mz: 0, yaw: 0, sprint: false, atk: false, atkEdge: false, atkDir: 0, block: false, blockDir: 0, kick: false };
+    this.inp = { mx: 0, mz: 0, yaw: 0, sprint: false, atk: false, atkEdge: false, atkDir: 0, block: false, blockDir: 0, kick: false, jump: false };
     this.ai = this.isPlayer ? null : new Brain(this);
     this.spawn(o.x || 0, o.z || 0, o.yaw || 0);
   }
   equip(o) {
     this.wk = o.weapon || 'sword'; this.w = WEAPONS[this.wk];
     this.sk = this.w.two ? 'none' : (o.shield || 'round'); this.s = SHIELDS[this.sk];
-    this.ak = o.armor || 'cloth'; this.a = ARMORS[this.ak];
+    this.ak = o.armor || 'cloth'; this.a = ARMORS[this.ak]; this.mk = o.mount === 'horse' ? 'horse' : 'none';
   }
   spawn(x, z, yaw) {
     this.spN++;
-    this.x = x; this.z = z; this.yaw = yaw; this.inp.yaw = yaw;
+    this.x = x; this.z = z; this.y = 0; this.vy = 0; this.landT = 9; this.mt = this.mk === 'horse'; this.hh = this.mt ? HORSE.hp : 0; this.hy = yaw; this.hs = 0; this.trT = -9; this.yaw = yaw; this.inp.yaw = yaw;
     this.vx = 0; this.vz = 0; this.hp = this.maxHp; this.stam = 100; this.stamDelay = 0;
     this.st = 'free'; this.t = 0; this.dur = 0; this.dir = 0; this.blockDir = 0;
     this.blockT = 9; this.lastParryTry = 9; this.swing = this.swing | 0; this.hitSet = null;
     this.windDur = .4; this.charge = this.tired = 0; this.riposte = 0; this.chain = 0; this.buf = 0; this.bufDir = 0;
     this.deadT = 0; this.sprinting = false; this.hurtT = 9;
-    this.inp.atk = this.inp.block = this.inp.atkEdge = this.inp.kick = false;
+    this.inp.atk = this.inp.block = this.inp.atkEdge = this.inp.kick = this.inp.jump = false;
     if (this.ai) this.ai.reset();
   }
+  get kit() { return { weapon: this.wk, shield: this.sk === 'none' && this.w.two ? 'round' : this.sk, armor: this.ak, mount: this.mk }; }
+  get r() { return this.mt ? HORSE.r : .43; }
   get alive() { return this.st !== 'dead'; }
   set(st, dur) { this.st = st; this.t = 0; this.dur = dur || 0; }
   spend(n) { this.stam = Math.max(0, this.stam - n); this.stamDelay = .55; }
 
   update(dt, sim) {
+    if (this.y > 0 || this.vy > 0) { this.y += this.vy * dt; this.vy -= JUMP.g * dt; if (this.y <= 0) { this.y = this.vy = 0; this.landT = 0; } } else this.landT += dt;
     if (this.st === 'dead') { this.deadT += dt; this.vx = this.vz = 0; return; }
     const i = this.inp, w = this.w;
     this.t += dt; this.blockT += dt; this.lastParryTry += dt; this.hurtT += dt;
@@ -3892,7 +3902,10 @@ class Fighter {
 
     if (i.atkEdge) { this.buf = .32; this.bufDir = i.atkDir; i.atkEdge = false; }
     else this.buf = Math.max(0, this.buf - dt);
-    const kick = i.kick; i.kick = false;
+    i.blockDir = gdir(i.blockDir);
+    const kick = i.kick && !this.y && !this.mt; i.kick = false;
+    if (i.jump && !this.y && this.landT > JUMP.cd && this.stam >= JUMP.stam && ['free', 'block', 'wind'].includes(this.st)) { this.vy = JUMP.v; this.y = .001; this.spend(JUMP.stam); sim.ev('jump', this); }
+    i.jump = false;
 
     /* durum makinesi */
     switch (this.st) {
@@ -3943,10 +3956,12 @@ class Fighter {
 
     /* donus */
     const turn = { rel: 2.2, rec: 5, stagger: 1.5, kick: 3 }[this.st] || 13;
-    const d = angDiff(this.yaw, i.yaw); this.yaw += clamp(d, -turn * dt, turn * dt);
+    let wy = i.yaw; if (this.mt) wy = this.hy + clamp(angDiff(this.hy, wy), -2.1, 2.1);   // eyerde ne kadar donebilirsin
+    const d = angDiff(this.yaw, wy); this.yaw += clamp(d, -turn * dt, turn * dt);
 
     /* hareket */
     let mx = i.mx, mz = i.mz; const ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; }
+    if (this.mt) { this.ride(dt, sim, mx, mz, Math.min(1, ml), i.sprint); return; }
     const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     const fwd = ml > .05 ? (mx * fx + mz * fz) / Math.min(1, ml) : 0;
     let sp = 3.9 * this.a.speed * this.s.speed;
@@ -3955,11 +3970,22 @@ class Fighter {
       if (i.sprint && ml > .5 && fwd > .4 && this.stam > 2) { sp *= 1.6; this.sprinting = true; this.stam = Math.max(0, this.stam - 7 * dt); this.stamDelay = .3; }
     } else sp *= { wind: .7, block: .55, rel: .45, rec: .5, stagger: .08, kick: .1 }[this.st] || 1;
     sp *= fwd < -.3 ? .72 : 1;
-    const tx = mx * sp, tz = mz * sp, ac = 11;
+    if (this.landT < .25) sp *= .6;                                    // yere inince kisa yavaslama
+    const tx = mx * sp, tz = mz * sp, ac = this.y > 0 ? 1.6 : 11;      // havada yon degistirmek zor
     const k = 1 - Math.exp(-ac * dt);
     this.vx += (tx - this.vx) * k; this.vz += (tz - this.vz) * k;
     this.x += this.vx * dt; this.z += this.vz * dt;
   }
+  /* at: basilan yone doner, hizlanip yavaslamasi zaman alir */
+  ride(dt, sim, mx, mz, ml, run) {
+    const a = ml > .1 ? angDiff(this.hy, Math.atan2(mx, mz)) : 0; let top = ml > .1 ? (run ? HORSE.gallop : HORSE.trot) * ml * (.93 + this.a.speed * .07) : 0; if (sim.bound.r) top = Math.min(top, HORSE.arena);
+    this.sprinting = false;
+    if (Math.abs(a) > 2.3 && this.hs > 1.5) top = 0; else { const tr = lerp(3.4, 1.8, clamp(this.hs / HORSE.gallop, 0, 1)); this.hy += clamp(a, -tr * dt, tr * dt); }
+    top *= 1 - .4 * Math.min(1, Math.abs(a) / 1.6); if (this.st === 'stagger') top *= .5; if (this.y > 0) top = this.hs;
+    this.hs += clamp(top - this.hs, -HORSE.brake * dt, HORSE.acc * dt); this.vx = Math.sin(this.hy) * this.hs; this.vz = Math.cos(this.hy) * this.hs; this.x += this.vx * dt; this.z += this.vz * dt;
+  }
+  get windRef() { return this.w.wind * this.tempo; }
+  unhorse() { this.mt = false; this.hh = 0; this.hs = 0; this.vx *= .4; this.vz *= .4; this.stagger(1.15); }
   setGuard(d) {
     this.blockDir = d;
     if (this.lastParryTry > T.parryCd) { this.blockT = 0; this.lastParryTry = 0; }  // savusturma penceresi, art arda denenemez
@@ -3969,8 +3995,8 @@ class Fighter {
     this.windDur = this.w.wind * this.tempo * (this.riposte > 0 ? .6 : this.chain > 0 ? .85 : 1);
     this.charge = this.tired = 0; this.force = this.tap = false; this.set('wind'); sim.ev('wind', this);
   }
-  /* sarj: hazirlik sirasinda baslar, hazirlik bitince T.charge surede dolar, T.prime boyunca dolu kalir, sonra T.tire surede zayiflar */
-  hold() { const s = this.windDur * .3, full = this.windDur + T.charge; this.charge = clamp((this.t - s) / (full - s), 0, 1); this.tired = clamp((this.t - full - T.prime) / T.tire, 0, 1); }
+  /* sarj: basildigi anda baslar, hazirlik bittikten T.charge sonra dolar, T.prime boyunca dolu kalir, sonra T.tire surede zayiflar */
+  hold() { const full = this.windDur + T.charge; this.charge = clamp(this.t / full, 0, 1); this.tired = clamp((this.t - full - T.prime) / T.tire, 0, 1); }
   get power() { return 1 + this.charge * this.charge * .45 - this.tired * .85; }
   chambered() { this.windDur = this.t + .18; this.force = true; this.charge = this.tired = 0; }
   recoil(t) { this.set('rec', t); this.chain = 0; }
@@ -4011,13 +4037,13 @@ class Brain {
     for (const o of sim.fighters) {
       if (o.team === f.team || o.st !== 'wind' || this.seen[o.id] === o.swing) continue;
       const od = Math.hypot(o.x - f.x, o.z - f.z);
-      if (od > o.w.reach + 1.1 || Math.abs(angDiff(o.yaw, Math.atan2(f.x - o.x, f.z - o.z))) > .9) continue;
+      if (od > o.w.reach + 1.1 + (o.mt ? .35 + o.hs * .5 : 0) + (f.mt ? f.hs * .4 : 0) || Math.abs(angDiff(o.yaw, Math.atan2(f.x - o.x, f.z - o.z))) > .9) continue;
       this.seen[o.id] = o.swing;
       this.hist.push(o.dir); if (this.hist.length > 4) this.hist.shift();
       const rep = this.hist.filter(h => h === o.dir).length - 1;          // ayni yonu tekrarlarsan okunursun
       let acc = lerp(.34, .86, s) + rep * .07; if (o.riposte > 0 || o.chain > 0) acc -= .12;
-      const ok = Math.random() < acc; const need = MIRROR[o.dir];
-      this.react = { o, sw: o.swing, at: sim.time + lerp(.36, .17, s) * (.8 + Math.random() * .4), dir: ok ? need : (need + 1 + (Math.random() * 3 | 0)) % 4,
+      const ok = Math.random() < acc; const need = GUARD[o.dir];
+      this.react = { o, sw: o.swing, at: sim.time + lerp(.36, .17, s) * (.8 + Math.random() * .4), dir: ok ? need : (need + 1 + (Math.random() * 2 | 0)) % 3, cd: MIRROR[o.dir],
         parry: Math.random() < lerp(0, .34, s), chamber: ok && this.mode === 'fight' && Math.random() < lerp(-.06, .26, s) };
     }
     const r = this.react;
@@ -4026,7 +4052,7 @@ class Brain {
       if (!live) { this.react = null; this.guard = Math.min(this.guard, lerp(.45, .15, s)); }
       else if (sim.time >= r.at) {
         const left = r.o.windDur - r.o.t;
-        if (r.chamber) { if (f.st === 'free' && left + r.o.w.rel * .38 < .2 && f.stam > 20) { i.atkEdge = true; i.atkDir = r.dir; this.plan = null; this.cd = .5; this.guard = 0; this.react = null; } }
+        if (r.chamber) { if (f.st === 'free' && left + r.o.w.rel * .38 < .2 && f.stam > 20) { i.atkEdge = true; i.atkDir = r.cd; this.plan = null; this.cd = .5; this.guard = 0; this.react = null; } }
         else if (!r.parry || left + r.o.w.rel * .38 < .095) { this.guard = .4; this.gdir = r.dir; if (f.st === 'wind' && f.t > f.windDur * .7) this.guard = 0; }
       }
     }
@@ -4036,19 +4062,22 @@ class Brain {
     this.cd -= dt; this.sideT -= dt;
     if (this.sideT <= 0) { this.sideT = 1 + Math.random() * 2; if (Math.random() < .5) this.side *= -1; }
     const reach = f.w.reach;
-    if (f.st === 'wind' && this.plan) {
-      if (this.plan.feint && f.t > f.windDur * .75) { this.gdir = Math.random() * 4 | 0; i.block = true; i.blockDir = this.gdir; this.guard = 0; this.plan = null; this.cd = .12; i.atk = false; }
+    if (t.mt && f.st === 'wind') { this.guard = 0; i.block = false; if (dist < reach + .3 + t.hs * .1 || f.t > f.windDur + 1) i.atk = false; }   // ata karsi: silahi kaldir, menzile girince birak
+    else if (f.st === 'wind' && this.plan) {
+      if (this.plan.feint && f.t > f.windDur * .75) { this.gdir = Math.random() * 3 | 0; i.block = true; i.blockDir = this.gdir; this.guard = 0; this.plan = null; this.cd = .12; i.atk = false; }
       else if (f.t > f.windDur + this.plan.hold) i.atk = false;
     } else if (f.st !== 'wind') i.atk = false;
 
+    if (f.mt) { this.rideAI(dt, sim, t, dist, dx, dz); return; }
+    if (t.mt && t.hs > 3 && f.s.cover && reach < 2.7 && f.st === 'free') this.cd = Math.max(this.cd, .75);   // kisa silah + kalkan: hucumu once blokla
     const open = t.st === 'stagger' || t.st === 'rec' || (t.st === 'wind' && t.tired > .15);
-    if (this.mode === 'turtle') { this.guard = 1; i.block = true; i.blockDir = this.gdir = (sim.time / 1.6 | 0) % 4; }
-    else if (f.st === 'free' && !i.block && (this.cd <= 0 || (open && Math.random() < s * dt * 14)) && dist < reach + .1 && f.stam > 26 && (sim.engaged(t, f) < 2 || dist < 1.5)) {
+    if (this.mode === 'turtle') { this.guard = 1; i.block = true; i.blockDir = this.gdir = (sim.time / 1.6 | 0) % 3; }
+    else if (f.st === 'free' && !i.block && (this.cd <= 0 || (t.mt && this.cd < .7) || (open && Math.random() < s * dt * 14)) && dist < reach + .1 + (t.mt ? t.hs * f.windRef * (Math.cos(angDiff(t.hy, Math.atan2(f.x - t.x, f.z - t.z)))) * 1.05 + .4 : 0) && f.stam > 26 && (sim.engaged(t, f) < 2 || dist < 1.5)) {
       if (t.st === 'block' && dist < 1.75 && Math.random() < lerp(.15, .45, s)) { i.kick = true; this.cd = .35; }
       else {
         let d = Math.random() * 4 | 0;
-        if (f.w.thrust > 1 && Math.random() < .45) d = 3;
-        if (t.st === 'block' && d === MIRROR[t.blockDir] && Math.random() < s) d = (d + 1 + (Math.random() * 3 | 0)) % 4;
+        if (f.w.thrust > 1 && Math.random() < .45) d = 3; if (t.mt && Math.random() < .45 + s * .5) d = 3;   // ata durtme
+        if (t.st === 'block' && GUARD[d] === t.blockDir && Math.random() < s) d = [1, 0, 2][t.blockDir] === 2 ? Math.random() * 2 | 0 : [1 - d, 2, 3][Math.random() * 3 | 0];
         i.atkEdge = true; i.atk = true; i.atkDir = d;
         const slow = this.mode === 'slow';
         this.plan = { hold: slow ? .45 : Math.random() < .25 ? Math.random() * .5 : 0, feint: !slow && Math.random() < lerp(-.02, .24, s) };
@@ -4061,8 +4090,21 @@ class Brain {
     const want = t.st === 'block' && t.t > .8 ? 1.5 : this.cd > .35 || f.stam < 30 ? reach + .45 : reach - .45;
     let fw = clamp((dist - want) * 1.6, -1, 1), sd = this.side * (dist < 5 ? .55 : .1);
     if (f.st === 'wind') { fw = dist > reach - .5 ? 1 : 0; sd *= .3; }
-    this.steer(sim, dx * fw + dz * sd, dz * fw - dx * sd);
+    let sx = dx * fw + dz * sd, sz = dz * fw - dx * sd;
+    if (t.mt && t.hs > 3.5 && dist < 7) { const c = Math.cos(t.hy), n = Math.sin(t.hy), lat = (f.x - t.x) * c - (f.z - t.z) * n, g = lat >= 0 ? 1 : -1; if (Math.abs(lat) < 1.6) { sx = c * g; sz = -n * g; } else { sx *= .3; sz *= .3; } }   // hucum hattindan cekil
+    this.steer(sim, sx, sz);
     if (dist > 6) i.sprint = f.stam > 45;
+  }
+  /* atli bot: yandan gecerek vurur, uzaklasir, doner */
+  rideAI(dt, sim, t, dist, dx, dz) {
+    const f = this.f, i = f.inp, sm = !!sim.bound.r; this.away = (this.away || 0) - dt;
+    if (this.away > 0) { i.mx = this.ax; i.mz = this.az; i.sprint = true; if (f.st === 'wind') i.atk = false; this.steer(sim, i.mx, i.mz); if (sm && Math.hypot(f.x, f.z) > sim.bound.r - 1.5) this.away = 0; return; }
+    const off = Math.min(1.35, dist * .5); let mx = dx * dist + dz * this.side * off, mz = dz * dist - dx * this.side * off; const l = Math.hypot(mx, mz) || 1; mx /= l; mz /= l;
+    i.sprint = Math.abs(angDiff(f.hy, Math.atan2(dx, dz))) < .9 || dist > 9;
+    if (f.st === 'wind') { if (dist < f.w.reach + .1 + f.hs * .1 || f.t > f.windDur + .7) i.atk = false; }
+    else { i.atk = false; if (!i.block && (f.st === 'free') && this.cd <= 0 && f.stam > 24 && dist < f.w.reach + f.hs * f.windRef + .3) { i.atkEdge = i.atk = true; i.atkDir = f.w.thrust > 1 && Math.random() < .5 ? 3 : this.side > 0 ? 0 : 1; this.cd = lerp(1.8, 1, f.skill); } }
+    if (dist < 1.9 && f.hs > 3) { this.away = sm ? .8 : 1.5; this.ax = Math.sin(f.hy); this.az = Math.cos(f.hy); }
+    this.steer(sim, mx, mz);
   }
   goFlag(dt, sim) {
     const f = this.f, i = f.inp; this.goalT -= dt;
@@ -4108,13 +4150,20 @@ class Sim {
     for (const f of ord) f.update(dt, this);
     for (let a = 0; a < F.length; a++) if (F[a].alive) for (let b = a + 1; b < F.length; b++) if (F[b].alive) {
       const p = F[a], q = F[b]; let dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz);
-      if (d < .86) { if (d < .001) { dx = 1; dz = 0; d = 1; } const m = (.86 - d) / 2 / d; p.x -= dx * m; p.z -= dz * m; q.x += dx * m; q.z += dz * m; }
+      const R = p.r + q.r; if (d < R) { if (d < .001) { dx = 1; dz = 0; d = 1; } const m = (R - d) / d, k = p.mt === q.mt ? .5 : p.mt ? .15 : .85; p.x -= dx * m * k; p.z -= dz * m * k; q.x += dx * m * (1 - k); q.z += dz * m * (1 - k); }
     }
+    for (const f of F) if (f.alive && f.mt && f.hs > HORSE.trample && f.y < .3) this.trample(f);
     for (const f of F) if (f.alive) this.confine(f);
+  }
+  trample(a) {
+    const px = a.x + Math.sin(a.hy) * .9, pz = a.z + Math.cos(a.hy) * .9;
+    for (const d of this.fighters) if (d.alive && d.team !== a.team && !d.mt && d.y < .5 && this.time - d.trT > 1.4 && Math.hypot(d.x - px, d.z - pz) < .95) {
+      d.trT = this.time; const s = a.hs; a.hs *= .72; this.ev('trample', d, { b: a }); this.hurt(a, d, 3 + s * .7, true); if (d.alive) { d.stagger(.5); const y = a.hy; d.vx = Math.sin(y) * 5; d.vz = Math.cos(y) * 5; }
+    }
   }
   confine(f) {
     {
-      for (const o of this.obs) { const dx = f.x - o.x, dz = f.z - o.z, d = Math.hypot(dx, dz), r = o.r + .4; if (d < r) { const k = d < .001 ? 0 : r / d; f.x = o.x + (k ? dx * k : r); f.z = o.z + dz * k; } }
+      for (const o of this.obs) { const dx = f.x - o.x, dz = f.z - o.z, d = Math.hypot(dx, dz), r = o.r + (f.mt ? .75 : .4); if (d < r) { if (f.mt) f.hs *= .93; const k = d < .001 ? 0 : r / d; f.x = o.x + (k ? dx * k : r); f.z = o.z + dz * k; } }
       const B = this.bound;
       if (B.r) { const d = Math.hypot(f.x, f.z); if (d > B.r) { f.x *= B.r / d; f.z *= B.r / d; } }
       else { f.x = clamp(f.x, -B.x, B.x); f.z = clamp(f.z, -B.z, B.z); }
@@ -4125,8 +4174,8 @@ class Sim {
     for (const d of this.fighters) {
       if (a.st !== 'rel') return;
       if (d.team === a.team || !d.alive || a.hitSet.includes(d.id)) continue;
-      const dist = Math.hypot(d.x - a.x, d.z - a.z); if (dist > w.reach + (thrust ? .15 : 0)) continue;
-      if (dist > .9 && Math.abs(angDiff(a.yaw, Math.atan2(d.x - a.x, d.z - a.z))) > arc) continue;
+      const dist = Math.hypot(d.x - a.x, d.z - a.z); if (dist > w.reach + (thrust ? .15 : 0) + (a.mt ? HORSE.reach : 0) + (d.mt ? .3 : 0)) continue;
+      if (dist > .9 && Math.abs(angDiff(a.yaw, Math.atan2(d.x - a.x, d.z - a.z))) > arc + (a.mt || d.mt ? .25 : 0)) continue;
       if (thrust || a.dir === 2) { if (a.hitSet.length) continue; }
       a.hitSet.push(d.id); this.resolve(a, d);
     }
@@ -4134,20 +4183,24 @@ class Sim {
   resolve(a, d) {
     const w = a.w, front = Math.abs(angDiff(d.yaw, Math.atan2(a.x - d.x, a.z - d.z)));
     let dmg = w.dmg * (a.dir === 3 ? w.thrust : w.slash) * a.power * (a.riposte > 0 ? 1.25 : 1) * (a.dir === 2 ? 1.15 : 1);
+    if (a.mt) dmg *= 1 + HORSE.charge * clamp(a.hs / HORSE.gallop, 0, 1);                 // hucum hasari
+    if (d.mt && !a.mt && a.dir === 3) {                                                   // yayanin durtmesi ata girer, bloklanamaz
+      const h = Math.round(dmg * (w.thrust > 1 ? 1.75 : 1.1)); d.hh -= h; d.hs *= .35; this.ev('horse', d, { b: a, dmg: h });
+      if (d.hh <= 0) { d.unhorse(); this.ev('unhorse', d, { b: a }); this.hurt(a, d, 8, false); } return;
+    }
     /* chamber: ayni yandan, tam zamaninda baslatilan vurus gelen darbeyi karsilar ve hemen cikar */
     if (d.st === 'wind' && front < 1.35 && d.dir === MIRROR[a.dir] && d.t < T.chamber + d.lag) {
       d.chambered(); a.recoil(.08); d.spend(8); a.spend(6); this.ev('chamber', d, { b: a }); return;
     }
-    if (d.st === 'block' && front < 1.35) {
-      const match = d.blockDir === MIRROR[a.dir];
+    if (d.st === 'block' && front < 1.2 + d.s.cover * .55) {
+      const match = d.blockDir === GUARD[a.dir];
       if (match && d.blockT < T.parry + Math.min(.04, d.lag)) {
         a.stagger(.8); a.spend(12); d.riposte = 1.1; d.stam = Math.min(100, d.stam + 14); d.blockT = 9; this.ev('parry', d, { b: a }); return;
       }
       if (match || d.s.cover > 0) {
-        d.spend(dmg * w.brk * d.s.cost * (match ? .72 : 1.15));
-        if (d.stam <= 0) { d.stagger(1.05); this.ev('break', d, { b: a }); this.hurt(a, d, dmg * .35, false); a.set('rec', w.rec); return; }
-        if (match) { this.ev('block', d, { b: a, shield: d.s.cover > 0 }); a.set('rec', w.rec * 1.25); a.chain = 0; return; }
-        this.ev('block', d, { b: a, shield: true, chip: true }); this.hurt(a, d, dmg * (1 - d.s.cover), false); return;
+        d.spend(dmg * w.brk * d.s.cost * (match ? .7 : 1.25));         // kalkan her yonu tutar; dogru yon daha az yorar
+        const dry = d.stam <= 0;                                       // yorgun kol: gard kirilmaz ama darbenin bir kismi gecer
+        { this.ev('block', d, { b: a, shield: d.s.cover > 0 }); a.set('rec', w.rec * 1.25); a.chain = 0; if (dry) this.hurt(a, d, dmg * .4, false); return; }
       }
     }
     const back = front > 2.1; if (back) dmg *= 1.35;
@@ -4159,17 +4212,18 @@ class Sim {
     if (d.immortal && d.hp < 25) d.hp = 25;
     this.ev('hit', d, { b: a, dmg, full, back: !!back });
     if (d.hp <= 0) {
-      d.hp = 0; d.set('dead'); d.deadT = 0; d.deaths++; a.kills++;
+      d.hp = 0; d.mt = false; d.set('dead'); d.deadT = 0; d.deaths++; a.kills++;
       d.fall = Math.abs(angDiff(d.yaw, Math.atan2(a.x - d.x, a.z - d.z))) > 1.57 ? 1 : -1;
       this.ev('kill', d, { b: a }); return;
     }
-    if (full) { d.stagger(d.st === 'stagger' ? Math.max(.2, d.dur - d.t) : .32); const k = 2.2, y = Math.atan2(d.x - a.x, d.z - a.z); d.vx += Math.sin(y) * k; d.vz += Math.cos(y) * k; }
+    if (full) { d.stagger(d.st === 'stagger' ? Math.max(.2, d.dur - d.t) : d.mt ? .22 : .32); const k = 2.2, y = Math.atan2(d.x - a.x, d.z - a.z); d.vx += Math.sin(y) * k; d.vz += Math.cos(y) * k; }
   }
   kick(a) {
     for (const d of this.fighters) {
       if (d.team === a.team || !d.alive) continue;
       const y = Math.atan2(d.x - a.x, d.z - a.z);
       if (Math.hypot(d.x - a.x, d.z - a.z) > 1.8 || Math.abs(angDiff(a.yaw, y)) > .7) continue;
+      if (d.y > .4 || d.mt) continue;                                          // ziplayan tekmeden kurtulur
       const g = d.st === 'block'; d.spend(g ? 22 : 8); d.vx += Math.sin(y) * 6; d.vz += Math.cos(y) * 6;
       if (g) d.stagger(.85); else if (d.st !== 'wind' && d.st !== 'rel') d.stagger(.22);
       this.ev('kicked', d, { b: a, guard: g }); a.hitSet.push(d.id); return;
@@ -4201,7 +4255,7 @@ class Battle {
   death(f) { this.tk[f.team] -= 3; this.check(); }
   check() { for (const k of [0, 1]) if (this.tk[k] <= 0) { this.tk[k] = 0; if (this.over === null) this.over = 1 - k; } }
 }
-if (typeof module !== 'undefined') module.exports = { Fighter, Sim, Battle, WEAPONS, SHIELDS, ARMORS, MIRROR, clamp, angDiff };
+if (typeof module !== 'undefined') module.exports = { Fighter, Sim, Battle, WEAPONS, SHIELDS, ARMORS, MIRROR, GUARD, HORSE, clamp, angDiff };
 
 /* ============================================================
    2) CIZIM: karakterler, haritalar, efektler
@@ -4261,6 +4315,32 @@ function weaponMesh(k) {
   else p.push(part(cyl(.019, .021, 2.1, 7), WOOD, 0, 0, .45, 0), axeHead(.27, .3, 0xc4cacf, 1.3), part(blade(.32, .06, 1.42), 0xd3d9dd, 1), part(cone(.03, .17, 5), STEEL, 1, 0, 1.3, -.08, -Math.PI / 2), part(box(.05, .24, .06), DARKSTEEL, 1, 0, 1.32, 0));
   return mesh(p, MATD);
 }
+/* ---------- at ---------- */
+const COATS = [[0x5b3620, 'Bay'], [0x211d1a, 'Black'], [0xd6d0c4, 'White'], [0x8a4a24, 'Chestnut'], [0x7f8385, 'Grey']];
+class Horse {
+  constructor(scene, coat, cloth, trim, armor) {
+    this.scene = scene; const c = COATS[coat][0], dk = coat === 2 ? 0x9b958a : coat === 1 ? 0x0f0d0c : 0x1e1510, g = this.g = new THREE.Group(); this.ph = Math.random() * 6; this.t = 0; scene.add(g);
+    const b = [part(sph(.33, 14, 10), c, 0, 0, 1.15, 0, 0, 0, 0, .92, 1, 1.95), part(sph(.3, 12, 9), c, 0, 0, 1.14, .46, 0, 0, 0, .95, 1.08, 1), part(sph(.32, 12, 9), c, 0, 0, 1.19, -.46, 0, 0, 0, .98, 1, 1.05), part(box(.3, .07, .42), LEATHER, 0, 0, 1.49, -.02), part(box(.26, .14, .06), LEATHER, 0, 0, 1.55, -.24), part(box(.16, .1, .06), LEATHER, 0, 0, 1.54, .2)];
+    if (armor === 'cloth') b.push(part(cyl(.345, .36, .56, 16, true), cloth, 0, 0, 1.16, -.03, Math.PI / 2, 0, 0, .95, 1, 1)); else b.push(part(cyl(.31, .43, .7, 18, true), cloth, 0, 0, 1.05, 0, 0, 0, 0, 1.03, 1, 2.05), part(sph(.31, 16, 8), cloth, 0, 0, 1.33, 0, 0, 0, 0, 1.04, .62, 2.06), part(cyl(.43, .437, .06, 18, true), trim, 0, 0, .73, 0, 0, 0, 0, 1.03, 1, 2.05));
+    for (const s of [-1, 1]) b.push(part(cyl(.012, .012, .52, 5), LEATHER, 0, s * .36, 1.18, .08), part(box(.05, .03, .12), DARKSTEEL, 1, s * .38, .9, .08));
+    this.body = mesh(b, MATD); g.add(this.body);
+    const n = [part(cyl(.11, .2, .66, 10), c, 0, 0, .21, .2, .75, 0, 0, .82, 1, 1), part(sph(.12, 10, 8), c, 0, 0, .47, .46, 0, 0, 0, .85, 1.05, 1.1), part(cyl(.062, .1, .36, 9), c, 0, 0, .4, .65, 2.05, 0, 0, .9, 1, 1), part(sph(.066, 8, 6), dk, 0, 0, .315, .81, 0, 0, 0, .95, .9, 1), part(box(.015, .015, .5), LEATHER, 0, .1, .36, .5, .5), part(box(.015, .015, .5), LEATHER, 0, -.1, .36, .5, .5)];
+    for (const s of [-1, 1]) n.push(part(cone(.032, .12, 5), c, 0, s * .055, .62, .42, -.2, 0, s * -.15), part(sph(.017, 5, 4), 0x0b0908, 0, s * .088, .47, .55)); for (let i = 0; i < 8; i++) n.push(part(box(.035, .13, .1), dk, 0, 0, .06 + i * .066, -.04 + i * .056, .75));
+    if (armor === 'plate') n.push(part(cyl(.074, .108, .32, 8), STEEL, 1, 0, .425, .655, 2.05, 0, 0, .95, 1, 1.02), part(cone(.02, .12, 6), GOLD, 1, 0, .55, .62, .5)); if (armor !== 'cloth') n.push(part(cyl(.14, .235, .5, 12, true), cloth, 0, 0, .15, .14, .75, 0, 0, .86, 1, 1));
+    this.neck = mesh(n, MATD); this.neck.position.set(0, 1.3, .56); g.add(this.neck);
+    this.tail = mesh([part(cone(.075, .75, 7), dk, 0, 0, -.36, 0, Math.PI)]); this.tail.position.set(0, 1.32, -.78); g.add(this.tail);
+    this.legs = [[.16, .46], [-.16, .46], [.16, -.52], [-.16, -.52]].map(([x, z], i) => { const u = mesh([part(cyl(i < 2 ? .1 : .13, .055, .5, 8), c, 0, 0, -.25, 0), part(sph(.06, 7, 5), c, 0, 0, -.5, 0)]), l = mesh([part(cyl(.05, .037, .4, 7), c, 0, 0, -.2, 0), part(cyl(.045, .065, .1, 8), dk, 0, 0, -.43, .01)]); u.position.set(x, .98, z); l.position.y = -.5; u.add(l); g.add(u); return [u, l]; });
+  }
+  dispose() { this.scene.remove(this.g); this.g.traverse(o => o.geometry && o.geometry.dispose()); }
+  /* ziplama/bobbing yuksekligini dondurur */
+  update(dt, x, y, z, yaw, sp) {
+    this.t += dt; this.ph += dt * (sp > .2 ? 3 + sp * .95 : 0); const G2 = clamp((sp - 5) / 3, 0, 1), am = Math.min(.72, sp * .13), p = this.ph, bob = Math.abs(Math.sin(p)) * .06 * Math.min(1, sp / 4) + (y > .02 ? 0 : 0);
+    this.g.position.set(x, y + bob, z); this.g.rotation.set(Math.sin(p) * .05 * G2 - (y > .02 ? .16 : 0), yaw, 0, 'YXZ');
+    this.legs.forEach(([u, l], i) => { const tr = i === 0 || i === 3 ? 0 : Math.PI, ga = i < 2 ? i * .5 : Math.PI * .85 + (i - 2) * .5, q = p + lerp(tr, ga, G2); u.rotation.x = y > .02 ? (i < 2 ? -.9 : .8) : Math.sin(q) * am; l.rotation.x = y > .02 ? (i < 2 ? 1.5 : .5) : Math.max(0, -Math.cos(q)) * am * 1.6; });
+    this.neck.rotation.x = Math.sin(p + .6) * .07 * Math.min(1, sp / 4) + G2 * .22 + Math.sin(this.t * .8) * .02; this.tail.rotation.x = .25 + Math.min(.85, sp * .1) + Math.sin(this.t * 2.1) * .06; return bob;
+  }
+}
+
 /* ---------- karakter gorunumu ----------
    look = sayi dizisi; sirasi LOOKF ile ayni. Aga da bu dizi gider. */
 const PAL = [[0xa32a26, 'Red'], [0x2d5f94, 'Blue'], [0x3f6b3a, 'Green'], [0x24272c, 'Black'], [0xe4dcc6, 'White'], [0xc99a48, 'Gold'], [0x5c3a78, 'Purple'], [0xb8612a, 'Orange'], [0x5a3d28, 'Brown'], [0x2f7470, 'Teal'], [0x7d8488, 'Grey'], [0x6e1420, 'Crimson']];
@@ -4269,11 +4349,11 @@ const LOOKF = [
   ['outfit', 'Outfit', ['Knight', 'Spartan', 'Raider']], ['helmet', 'Helmet', ['Match armor', 'None', 'Kettle', 'Nasal', 'Great helm', 'Corinthian', 'Hood']],
   ['crest', 'Crest', ['None', 'Plume', 'Crest', 'Side crest']], ['crestC', 'Crest color', PAL], ['cape', 'Cape', ['None', 'Short', 'Long', 'Fur collar']], ['capeC', 'Cape color', PAL],
   ['main', 'Main color', [[0, 'Team color'], ...PAL]], ['accent', 'Accent color', PAL], ['emblem', 'Shield emblem', ['Quarters', 'Cross', 'Halves', 'Band', 'Lambda', 'Sunburst', 'Chevrons', 'Star']],
-  ['hair', 'Hair', ['Short', 'Long', 'Bald']], ['beard', 'Beard', ['None', 'Short', 'Full']], ['hairC', 'Hair color', HAIRC], ['skin', 'Skin', SKINS]
+  ['hair', 'Hair', ['Short', 'Long', 'Bald']], ['beard', 'Beard', ['None', 'Short', 'Full']], ['hairC', 'Hair color', HAIRC], ['skin', 'Skin', SKINS], ['coat', 'Horse coat', COATS]
 ];
-const PRESET = { Knight: [0, 0, 1, 0, 2, 0, 0, 4, 0, 0, 0, 0, 1], Spartan: [1, 5, 2, 0, 2, 0, 0, 5, 4, 1, 2, 0, 1], Raider: [2, 3, 0, 0, 3, 8, 0, 10, 2, 1, 2, 2, 0] };
+const PRESET = { Knight: [0, 0, 1, 0, 2, 0, 0, 4, 0, 0, 0, 0, 1, 0], Spartan: [1, 5, 2, 0, 2, 0, 0, 5, 4, 1, 2, 0, 1, 3], Raider: [2, 3, 0, 0, 3, 8, 0, 10, 2, 1, 2, 2, 0, 1], Cavalry: [0, 4, 1, 0, 2, 0, 0, 5, 1, 0, 0, 0, 1, 1] };
 function cleanLook(l) { return LOOKF.map((f, i) => { const v = Array.isArray(l) ? Math.floor(+l[i]) : NaN; return v >= 0 && v < f[2].length ? v : PRESET.Knight[i]; }); }
-function randLook(col) { const r = n => Math.random() * n | 0, o = [0, 0, 0, 1, 2][r(5)], c = r(PAL.length); return [o, o === 1 ? 5 : [0, 0, 1, 2, 3, 6][r(6)], o === 1 ? 2 + r(2) : r(5) ? 0 : 1, col || c, r(5) < 2 ? 1 + r(3) : 0, c, 0, [4, 5, 10, 3][r(4)], r(8), r(3), r(3), r(5), r(5)]; }
+function randLook(col) { const r = n => Math.random() * n | 0, o = [0, 0, 0, 1, 2][r(5)], c = r(PAL.length); return [o, o === 1 ? 5 : [0, 0, 1, 2, 3, 6][r(6)], o === 1 ? 2 + r(2) : r(5) ? 0 : 1, col || c, r(5) < 2 ? 1 + r(3) : 0, c, 0, [4, 5, 10, 3][r(4)], r(8), r(3), r(3), r(5), r(5), r(5)]; }
 const BRONZE = 0xb8803a, FUR = 0x6a5a48;
 
 /* kalkan yuzu: canvas dokusu, renk+amblem basina bir kez uretilir */
@@ -4313,7 +4393,7 @@ class Cape {
     this.o = new THREE.Mesh(g, MATD); this.o.castShadow = true; this.o.frustumCulled = false; scene.add(this.o);
   }
   dispose() { this.scene.remove(this.o); this.o.geometry.dispose(); }
-  update(dt, torso, root) {
+  update(dt, torso, root, floor) {
     const A = new V3(.2, .5, -.12).applyMatrix4(torso.matrixWorld), B = new V3(-.2, .5, -.12).applyMatrix4(torso.matrixWorld), S = A.clone().sub(B).multiplyScalar(.5), O = A.add(B).multiplyScalar(.5), inv = _m.copy(root.matrixWorld).invert(), p = this.p, v = this.v; this.time += dt;
     if (!this.init || O.distanceTo(p[0]) > 1.2) { this.init = true; for (let i = 0; i < this.n; i++) { p[i].copy(O); p[i].y -= i * this.seg; p[i].addScaledVector(new V3(0, 0, 1).transformDirection(root.matrixWorld), -.05 - .014 * i); v[i].set(0, 0, 0); } }
     const old = p.map(q => q.clone()); p[0].copy(O); const fwd = new V3(0, 0, 1).transformDirection(root.matrixWorld);
@@ -4321,7 +4401,7 @@ class Cape {
       v[i].y -= 11 * dt; v[i].addScaledVector(fwd, -Math.max(0, Math.sin(this.time * 1.7 + i * .4)) * .5 * dt * i / this.n); v[i].multiplyScalar(Math.exp(-4.5 * dt)); p[i].addScaledVector(v[i], dt);
       _d.set(0, 0, 0); // govdenin ittigi miktar hiza eklenmez, yoksa pelerin kendi kendine ucar
       _b.copy(p[i]).applyMatrix4(inv); const lim = -(.15 + .014 * i); if (_b.z > lim || Math.abs(_b.x) > .3) { _b.z = Math.min(_b.z, lim); _b.x = clamp(_b.x, -.3, .3); _b.applyMatrix4(root.matrixWorld); _d.copy(_b).sub(p[i]); p[i].copy(_b); }
-      _a.copy(p[i]).sub(p[i - 1]); _a.y = Math.min(_a.y, -.28 * Math.hypot(_a.x, _a.z) - .001); p[i].copy(p[i - 1]).addScaledVector(_a.normalize(), this.seg); if (p[i].y < .05) p[i].y = .05;
+      _a.copy(p[i]).sub(p[i - 1]); _a.y = Math.min(_a.y, -.28 * Math.hypot(_a.x, _a.z) - .001); p[i].copy(p[i - 1]).addScaledVector(_a.normalize(), this.seg); if (p[i].y < floor) p[i].y = floor;
       if (dt > .002) { v[i].copy(p[i]).sub(old[i]).sub(_d).divideScalar(dt); if (v[i].lengthSq() > 49) v[i].setLength(7); }
     }
     const P = this.o.geometry.attributes.position, sl = S.length() || 1; S.divideScalar(sl);
@@ -4376,6 +4456,7 @@ function buildBody(K, f) {
   K.sh = [0, 1].map(() => limb(.46, .068, .05, leg, lm, sp ? [part(cyl(.074, .06, .32, 10), BRONZE, 1, 0, -.23, .004), part(sph(.07, 8, 6), BRONZE, 1, 0, -.05, .018, 0, 0, 0, 1, 1.1, .9)] : [part(cyl(.066, .058, .26, 8), rd ? 0x6e5a44 : LEATHER, 0, 0, -.32, 0)]));
   K.ft = [0, 1].map(() => { const c = sp ? 0x6b4426 : 0x3a2a1d, o = mesh([part(box(.09, sp ? .03 : .075, .24), c, 0, 0, sp ? .015 : .037, .055), part(sph(.05, 7, 5), sp ? skin : c, 0, 0, .04, .15, 0, 0, 0, .9, .7, 1), ...(sp ? [part(box(.075, .05, .18), skin, 0, 0, .05, .04), part(box(.085, .02, .03), c, 0, 0, .078, .09)] : [])]); K.root.add(o); return o; });
   K.weapon = weaponMesh(f.wk); K.root.add(K.weapon); K.shield = f.sk === 'none' ? null : shieldMesh(f.sk, tc, ac === tc ? BONE : ac, Em, sp ? BRONZE : 0); if (K.shield) K.root.add(K.shield);
+  K.mkHorse = () => new Horse(K.scene, cleanLook(f.look)[13], tc, ac, A);
   K.cape = Cp ? new Cape(K.scene, Cp !== 1, PAL[CpC][0], ac) : null;
 }
 
@@ -4403,7 +4484,7 @@ class Knight {
     this.R = new V3(-.32, 1.05, .32); this.B = new V3(0, .8, .5); this.E = new V3(0, -1, .3); this.S = new V3(.32, 1.1, .36); this.SN = new V3(.3, 0, 1);
     this.tw = 0; this.ln = 0; this.cr = 0; this.ph = Math.random() * 6; this.mv = 0; this.time = Math.random() * 9; this.lastStep = 0;
   }
-  dispose() { if (this.cape) this.cape.dispose(); this.scene.remove(this.root); this.scene.remove(this.trail); this.root.traverse(o => o.geometry && o.geometry.dispose()); this.trail.geometry.dispose(); this.trail.material.dispose(); }
+  dispose() { if (this.horse) this.horse.dispose(); if (this.loose) this.loose.h.dispose(); if (this.cape) this.cape.dispose(); this.scene.remove(this.root); this.scene.remove(this.trail); this.root.traverse(o => o.geometry && o.geometry.dispose()); this.trail.geometry.dispose(); this.trail.material.dispose(); }
   place(o, from, dir) { o.position.copy(from); o.quaternion.copy(_q.setFromUnitVectors(DOWN, _d.copy(dir).normalize())); }
   /* iki kemikli IK; ulasilan ucu dondurur */
   ik(a, b, S, T, l1, l2, pole) {
@@ -4414,8 +4495,14 @@ class Knight {
     this.place(a, S, _a.copy(el).sub(S)); this.place(b, el, _a.copy(end).sub(el)); return end;
   }
   update(dt) {
-    const f = this.f, two = f.w.two, pole = !!f.w.pole, sp = Math.hypot(f.vx, f.vz); this.time += dt;
-    this.root.position.set(f.x, 0, f.z); this.root.rotation.set(0, f.yaw, 0);
+    const f = this.f, two = f.w.two, pole = !!f.w.pole, sp = f.mt ? 0 : Math.hypot(f.vx, f.vz); this.time += dt;
+    this.root.position.set(f.x, f.y || 0, f.z);
+    /* at: binince kurulur; at olurse yatar, binici duserse kacar */
+    if (f.mt && !this.horse) { this.horse = this.mkHorse(); if (this.loose) { this.loose.h.dispose(); this.loose = null; } }
+    if (!f.mt && this.horse) { this.loose = { h: this.horse, x: f.x, z: f.z, y: f.hy, dead: f.hh <= 0, t: 0 }; this.horse = null; }
+    this.rd = f.mt ? 1 : 0; const hd = angDiff(f.yaw, f.hy || 0), hc = Math.cos(hd), hsn = Math.sin(hd), spin = v => { const x = v.x; v.x = x * hc + v.z * hsn; v.z = v.z * hc - x * hsn; return v; };
+    if (this.horse) this.root.position.y += .6 + this.horse.update(dt, f.x, f.y || 0, f.z, f.hy, f.hs !== undefined ? Math.hypot(f.vx, f.vz) : 0);
+    if (this.loose) { const L = this.loose; L.t += dt; if (L.dead) { const e = Math.min(1, L.t / .6); L.h.update(0, L.x, 0, L.z, L.y, 0); L.h.g.rotation.z = 1.45 * e * e; L.h.g.position.y = .28 * e * e - Math.max(0, L.t - 4) * .3; } else { const v = Math.min(9, 3 + L.t * 5); L.x += Math.sin(L.y) * v * dt; L.z += Math.cos(L.y) * v * dt; L.h.update(dt, L.x, 0, L.z, L.y, v); } if (L.t > (L.dead ? 7 : 3)) { L.h.dispose(); this.loose = null; } } this.root.rotation.set(0, f.yaw, 0);
     /* hedef poz */
     let R = [-.32, 1.06 + Math.sin(this.time * 1.8) * .012, .34], B = f.wk === 'spear' ? [-.05, .35, .95] : [.12, .85, .5], E = [0, -.6, .7], S = [.32, 1.12, .36, .35, 0, 1], tw = -.12, ln = .06, cr = .05, rate = 13;
     if (pole) { R = [-.22, .98, .22]; B = [.25, .75, .6]; } else if (two) { R = [-.12, 1.02, .36]; B = [.05, .85, .5]; }
@@ -4434,6 +4521,8 @@ class Knight {
     else if (f.st === 'kick') { ln = -.2; }
     if (f.st === 'dead') { rate = 6; R = [-.6, .9, .1]; B = [-.8, .1, .3]; S = [.55, .8, .1, .9, 0, .3]; ln = 0; }
     if (f.st === 'wind' || f.st === 'rel') S = [.4, 1.12, .2, .6, 0, .8];
+    /* agiz her zaman savurma yonune bakar: namlunun donus tegeti */
+    if ((f.st === 'wind' || f.st === 'rel' || f.st === 'rec') && f.dir < 3) { const [bx, by, bz] = B; E = f.dir === 2 ? [0, -bz, by] : f.dir === 0 ? [-bz, 0, bx] : [bz, 0, -bx]; }
     const k = 1 - Math.exp(-rate * dt), k2 = 1 - Math.exp(-14 * dt), v = _a;
     this.R.lerp(v.set(...R), k); this.B.lerp(v.set(...B), k); if (this.B.lengthSq() < .02) this.B.set(0, .3, 1); this.E.lerp(v.set(...E), k);
     this.S.lerp(v.set(S[0], S[1], S[2]), k); this.SN.lerp(v.set(S[3], S[4], S[5]), k);
@@ -4451,10 +4540,13 @@ class Knight {
       const sg = s ? -1 : 1, p = this.ph + (s ? Math.PI : 0), base = s ? -.17 : .15; // sol ayak onde
       let fx = sg * (.13 + this.cr * .3) + dirx * Math.cos(p) * stride * this.mv, fz = base * (1 - this.mv * .7) + dirz * Math.cos(p) * stride * this.mv, fy = Math.max(0, -Math.sin(p)) * .16 * this.mv;
       let kick = 0; if (f.st === 'kick' && s) { kick = Math.sin(clamp(f.t / .45, 0, 1) * 3.14); fz = lerp(fz, .95, kick); fy = lerp(fy, .85, kick); fx = lerp(fx, -.05, kick); }
-      const H = new V3(sg * .095, hipY, 0), T2 = new V3(fx, fy + .08, fz), e = this.ik(this.th[s], this.sh[s], H, T2, .46, .46, _d.set(sg * .15, 0, 1).clone());
-      this.ft[s].position.set(e.x, e.y - .08, e.z); this.ft[s].rotation.set(-kick * 1.1 + fy * 1.5, sg * .15, 0);
+      if (f.y > .02 && f.st !== 'dead' && !f.mt) { const u = Math.min(1, f.y * 3); fx = lerp(fx, sg * .15, u); fz = lerp(fz, s ? -.24 : .2, u); fy = lerp(fy, s ? .3 : .2, u); } // havada bacaklar toplanir
+      const H = new V3(sg * .095, hipY, 0), T2 = new V3(fx, fy + .08, fz), po = new V3(sg * .15, 0, 1); if (f.mt) { T2.set(sg * .4, .36, .1); po.set(sg * .9, .2, 1); spin(H); spin(T2); spin(po); } const e = this.ik(this.th[s], this.sh[s], H, T2, .46, .46, po);
+      this.ft[s].position.set(e.x, e.y - .08, e.z); this.ft[s].rotation.set(f.mt ? -.15 : -kick * 1.1 + fy * 1.5, sg * .15 + (f.mt ? hd : 0), 0);
     }
-    if (this.mv > .5 && Math.floor(this.ph / Math.PI) !== this.lastStep) { this.lastStep = Math.floor(this.ph / Math.PI); FX.step(f, sp); }
+    if (f.mt) { const q = Math.floor(this.horse.ph / Math.PI); if (q !== this.lastStep && Math.hypot(f.vx, f.vz) > 1) { AU.at('hoof', f.x, f.z, .7); if (Math.hypot(f.vx, f.vz) > 5) FX.emit(f.x, .05, f.z, 4, 0x8a7a5e, 1.1, 1.1, 3, .5); } this.lastStep = q; }
+    if (this.air && !f.y) { FX.emit(f.x, .04, f.z, 7, 0x8a7a5e, 1.4, .9, 3, .45); AU.at('step', f.x, f.z, .9); } this.air = f.y > 0;
+    if (!f.y && this.mv > .5 && Math.floor(this.ph / Math.PI) !== this.lastStep) { this.lastStep = Math.floor(this.ph / Math.PI); FX.step(f, sp); }
     /* kollar */
     const sr = new V3(-.23, .46, 0).applyMatrix4(this.torso.matrix), sl = new V3(.23, .46, 0).applyMatrix4(this.torso.matrix);
     const hr = this.ik(this.ua[1], this.fa[1], sr, this.R, .29, .33, new V3(-.7, -.8, -.4)), bl = this.B.clone().normalize();
@@ -4467,7 +4559,7 @@ class Knight {
     /* olum */
     if (f.st === 'dead') { const e = Math.min(1, f.deadT / .55), q = e * e; this.root.rotation.set(0, f.yaw, 0); this.root.rotateX((f.fall || -1) * 1.5 * q); this.root.position.y = .13 * q - Math.max(0, f.deadT - 3.5) * .25; }
     this.root.updateMatrixWorld(true);
-    if (this.cape) this.cape.update(dt, this.torso, this.root);
+    if (this.cape) this.cape.update(dt, this.torso, this.root, this.rd ? f.y + 1.42 : .05);
     /* savurus izi */
     if (f.st === 'rel') {
       const p1 = hr.clone().addScaledVector(bl, f.w.len * .45).applyMatrix4(this.root.matrixWorld), p2 = hr.clone().addScaledVector(bl, f.w.len + .06).applyMatrix4(this.root.matrixWorld);
@@ -4556,20 +4648,36 @@ const World = {
     P.push(part(box(2.4, 3.6, 13), st, 0, x, 7.3, 0), part(box(1.4, 5.6, 12), 0x2a211a, 0, x, 2.8, 0)); for (let i = -5; i <= 5; i++) P.push(part(box(.18, 5.6, .18), 0x3a3d40, .6, x - dir * .9, 2.8, i * 1.1));
     for (const s of [-1, 1]) P.push(part(box(2, 6, 60), st, 0, x, 3, s * 55));
   },
+  /* Roma arenasi: kum zemin, podyum duvari, basamakli tribun, kemerli dis cephe, golgelikler */
   arena() {
-    const g = new THREE.Group(), P = [], R = 11.6, C = [new THREE.Color(0xa58a62), new THREE.Color(0x566039), new THREE.Color(0x6e6a44)];
-    g.add(this.ground((x, z, k) => { const d = Math.hypot(x, z) + Math.sin(x * 1.3) * .5 + Math.cos(z * 1.7) * .4; if (d < 13) k.copy(C[0]); else k.copy(C[1]).lerp(C[2], srnd(0, 1)); if (d < 13) k.offsetHSL(0, 0, srnd(-.03, .03)); }));
-    for (let i = 0; i < 44; i++) { const a = i / 44 * 6.283, h = 1.25 + srnd(-.08, .08); P.push(part(cyl(.1, .12, h, 6), WOOD, 0, Math.sin(a) * R, h / 2, Math.cos(a) * R, srnd(-.04, .04), 0, srnd(-.04, .04))); for (const y of [.5, 1]) P.push(part(box(1.7, .1, .06), 0x7d5a3a, 0, Math.sin(a + .071) * R, y, Math.cos(a + .071) * R, 0, a + .071, 0)); }
-    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39, r = 13, c = i % 2 ? TEAM_COL[0] : TEAM_COL[1], x = Math.sin(a) * r, z = Math.cos(a) * r; P.push(part(cyl(.06, .08, 6, 6), WOOD, 0, x, 3, z), part(box(1.1, 2.4, .04), c, 0, x, 4.5, z, 0, a, 0), part(box(.2, 2.4, .05), BONE, 0, x, 4.5, z, 0, a, 0)); }
-    for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283 + .2, r = srnd(24, 33); this.tent(P, Math.sin(a) * r, Math.cos(a) * r, a, TEAM_COL[i % 2]); }
-    for (let i = 0; i < 60; i++) { const a = srnd(0, 6.283), r = srnd(42, 100); this.tree(P, Math.sin(a) * r, Math.cos(a) * r, srnd(1, 1.9)); }
-    const sm = new THREE.Mesh(THREE.mergeGeometries(P), MATD); sm.castShadow = sm.receiveShadow = true; g.add(sm);
-    g.add(this.grass(1600, (x, z) => Math.hypot(x, z) > 13.5, [42, 42]));
+    const g = new THREE.Group(), P = [], Q = [], R = 15.2, N = 64, TRV = 0xcdb994, TRD = 0xa8926c, TRL = 0xddcdae, DK = 0x2a2018, RED = 0x9b2420, W2 = 6.2832;
+    const S = [new THREE.Color(0xbfa272), new THREE.Color(0xa98a5c), new THREE.Color(0x9c8a68)];
+    g.add(this.ground((x, z, k) => { const d = Math.hypot(x, z); if (d < 17) k.copy(S[0]).lerp(S[1], clamp(.4 + Math.sin(x * .7 + z * .4) * Math.cos(z * .6) * .5 + srnd(-.2, .2), 0, 1)); else k.copy(S[2]); }));
+    const ring = (o, r0, r1, h0, h1, c, n = N) => o.push(part(cyl(r1, r0, h1 - h0, n, true), c, 0, 0, (h0 + h1) / 2, 0)), flat = (o, r0, r1, h, c) => o.push(part(new THREE.RingGeometry(r0, r1, N, 1), c, 0, 0, h, 0, -Math.PI / 2)), at = (o, geo, c, m, a, r, y, ry = 0, rx = 0) => { const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, a + ry, 0, 'YXZ'))); o.push(part(geo, c, m, Math.sin(a) * r, y, Math.cos(a) * r, e.x, e.y, e.z)); };
+    const gate = a => Math.min(Math.abs(angDiff(a, 0)), Math.abs(angDiff(a, Math.PI))) < .17, box0 = a => Math.abs(angDiff(a, Math.PI / 2)) < .2; // kapilar iki uçta, loca yanda
+    /* podyum duvari */
+    ring(P, R, R, 0, 2.5, TRV); ring(P, R - .12, R - .12, 0, .35, TRD); ring(P, R - .16, R - .16, 2.38, 2.62, TRL); flat(P, R - .16, R + 1, 2.62, TRL);
+    for (let i = 0; i < 32; i++) { const a = i / 32 * W2; if (gate(a)) continue; at(P, cyl(.13, .15, 2, 8), TRL, 0, a, R - .06, 1.36); const b = a + W2 / 64; if (!gate(b)) { if (i % 4 === 1) { at(P, box(1.05, 1.55, .05), RED, 0, b, R - .1, 1.45); at(P, new THREE.TorusGeometry(.27, .045, 5, 14), GOLD, 1, b, R - .15, 1.55); } else at(P, box(1.5, .95, .05), TRD, 0, b, R - .03, 1.45); } }
+    for (const a of [0, Math.PI]) { at(P, box(3.7, 3.5, .5), TRL, 0, a, R + .05, 1.75); at(P, box(2.5, 2.5, .1), DK, 0, a, R - .22, 1.25); at(P, new THREE.CircleGeometry(1.25, 16), DK, 0, a, R - .275, 2.45, Math.PI); for (let i = -2; i <= 2; i++) at(P, box(.08, 3, .08), 0x4a4d50, .8, a + i * .034, R - .32, 1.5); for (const y of [.8, 1.6, 2.4]) at(P, box(2.4, .08, .06), 0x4a4d50, .8, a, R - .34, y); at(P, box(4.1, .35, .8), TRV, 0, a, R, 3.62); }
+    /* basamaklar */
+    const rows = 9, r0 = R + 1, dr = 1.05, h0 = 2.62, dh = .72; for (let k = 0; k < rows; k++) { const r = r0 + k * dr, h = h0 + k * dh; ring(Q, r, r, h, h + dh, k % 2 ? 0xb9a47e : 0xc3ae88); flat(Q, r, r + dr, h + dh, k % 2 ? 0xd2c09b : 0xc9b590); if (k === 4) { ring(Q, r - .02, r - .02, h, h + .25, RED); } }
+    for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * W2; for (let k = 0; k < rows; k++) at(Q, box(1, .36, .55), 0x8f7c5a, 0, a, r0 + k * dr - .22, h0 + k * dh + .18); }
+    /* kemerli ust galeri */
+    const Ro = r0 + rows * dr, Ho = h0 + rows * dh; ring(Q, Ro + 1.6, Ro + 1.6, Ho, Ho + 5.2, 0xb6a07a); ring(Q, Ro + .1, Ro + .1, Ho + 3.9, Ho + 5.2, TRV); flat(Q, Ro + .1, Ro + 1.7, Ho + 3.9, TRD); flat(Q, Ro - .1, Ro + 1.9, Ho + 5.2, TRL); ring(Q, Ro - .1, Ro - .1, Ho + 4.95, Ho + 5.2, TRL);
+    for (let i = 0; i < 40; i++) { const a = i / 40 * W2; at(Q, cyl(.21, .25, 3.9, 9), TRL, 0, a, Ro + .1, Ho + 1.95); at(Q, box(.62, .22, .62), TRL, 0, a, Ro + .1, Ho + 3.8); at(Q, box(.62, .2, .62), TRD, 0, a, Ro + .1, Ho + .1); at(Q, box(2.1, 2.6, .05), 0x5d4c36, 0, a + W2 / 80, Ro + 1.52, Ho + 1.3); at(Q, new THREE.CircleGeometry(1.05, 12), 0x5d4c36, 0, a + W2 / 80, Ro + 1.5, Ho + 2.6, Math.PI); }
+    /* heykeller, direkler ve golgelik bezleri */
+    for (let i = 0; i < 20; i++) { const a = (i + .5) / 20 * W2; if (i % 2) { at(Q, box(.7, .5, .7), TRD, 0, a, Ro + .8, Ho + 5.45); at(Q, cyl(.2, .34, 1.3, 8), 0x7a6a42, .7, a, Ro + .8, Ho + 6.3); at(Q, sph(.24, 8, 6), 0x7a6a42, .7, a, Ro + .8, Ho + 7.05); at(Q, sph(.16, 8, 6), 0x7a6a42, .7, a, Ro + .8, Ho + 7.38); at(Q, cyl(.03, .03, 2.4, 5), 0x7a6a42, .7, a + .018, Ro + .8, Ho + 6.7); } else at(Q, cyl(.09, .12, 4, 6), WOOD, 0, a, Ro + 1.3, Ho + 7); }
+    for (let i = 0; i < 20; i += 2) { const a = (i + .5) / 20 * W2, b = a + W2 / 10, m = (a + b) / 2, v = (q, r, y) => [Math.sin(q) * r, y, Math.cos(q) * r]; if (i % 4 === 0 && i !== 8) continue; const n = 6, T = [], ra = Ro + 1.2, rb = Ro - 6.5; for (let u = 0; u < n; u++) for (let w = 0; w < 5; w++) { const p = (x, y) => { const q = lerp(a + (m - a) * .12 * y, b - (b - m) * .12 * y, x), r = lerp(ra, rb, y); return v(q, r, Ho + 8.4 - y * 1.7 - Math.sin(x * Math.PI) * .5 - Math.sin(y * Math.PI) * .7); }, A = p(u / n, w / 5), B = p((u + 1) / n, w / 5), C = p((u + 1) / n, (w + 1) / 5), D = p(u / n, (w + 1) / 5); const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute([...A, ...B, ...C, ...A, ...C, ...D], 3)); ge.computeVertexNormals(); Q.push(part(ge, u % 2 ? 0xe2d6ba : RED, 0)); } }
+    /* imparator locasi */
+    const L = Math.PI / 2; at(P, box(6.4, .5, 3), TRL, 0, L, R + 1.1, 2.8); at(P, box(6.4, .9, .16), RED, 0, L, R - .3, 2.55); at(P, new THREE.TorusGeometry(.3, .05, 6, 16), GOLD, 1, L, R - .42, 2.6); for (const q of [-.17, -.085, .085, .17]) { at(P, cyl(.15, .18, 3, 10), 0xe8dfca, 0, L + q, R + .1, 4.5); at(P, box(.42, .16, .42), GOLD, 1, L + q, R + .1, 6.05); } at(P, box(6.6, .3, 3.2), TRL, 0, L, R + 1.2, 6.25); at(P, box(6.2, 2.9, .06), 0x7c1c1a, 0, L, R + 2.4, 4.6); at(P, box(1.1, 1.7, .6), GOLD, 1, L, R + 1.9, 3.9); for (const q of [-.2, .2]) at(P, box(.7, 2.6, .05), RED, 0, L + q, R - .05, 4.9);
+    /* mangallar */
+    const fire = []; for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; at(P, cyl(.36, .18, .3, 10), 0x5a4a30, .8, a, R + .35, 2.95); at(P, cyl(.07, .12, .3, 6), 0x5a4a30, .8, a, R + .35, 2.72); fire.push(new THREE.ConeGeometry(.26, .8, 7).translate(Math.sin(a) * (R + .35), 3.45, Math.cos(a) * (R + .35))); }
+    const near = new THREE.Mesh(THREE.mergeGeometries(P), MATD), far = new THREE.Mesh(THREE.mergeGeometries(Q), MATD); near.receiveShadow = far.receiveShadow = true; near.castShadow = true; // tribun golge dusurmez, yoksa alcak guneste kum tamamen kararir
+    this.fire = new THREE.Mesh(THREE.mergeGeometries(fire), new THREE.MeshBasicMaterial({ color: 0xffa23c, transparent: true, opacity: .85 })); g.add(near, far, this.fire);
     /* seyirciler */
-    const b = THREE.mergeGeometries([part(cyl(.15, .27, 1.3, 8), 0xffffff, 0, 0, .7, 0), part(sph(.19, 8, 6), 0xffffff, 0, 0, 1.3, 0, 0, 0, 0, 1.2, .6, .8), part(sph(.12, 8, 6), 0xd9b090, 0, 0, 1.58, 0), part(cyl(.05, .04, .5, 5), 0xffffff, 0, .25, 1.45, .05, 0, 0, -.5), part(cyl(.05, .04, .5, 5), 0xffffff, 0, -.25, 1.45, .05, 0, 0, .5)]);
-    const n = 110, m = new THREE.InstancedMesh(b, MAT, n), pal = [0x6b4a36, 0x59624a, 0x7a6a4a, 0x4c5866, 0x833c33, 0x8a7a62]; this.crowd = { m, d: [], hype: 0 };
-    for (let i = 0; i < n; i++) { const a = srnd(0, 6.283), r = 12.9 + (i % 3) * 1.1 + srnd(0, .4); this.crowd.d.push([Math.sin(a) * r, Math.cos(a) * r, a + Math.PI, srnd(0, 6), srnd(.92, 1.08)]); m.setColorAt(i, new THREE.Color(pal[i % 6])); }
-    m.castShadow = false; m.frustumCulled = false; g.add(m); g.visible = false; this.scene.add(g); return { g, obs: [], bound: { r: R - .7 } };
+    const b = THREE.mergeGeometries([part(cyl(.17, .27, .95, 6), 0xffffff, 0, 0, .5, 0), part(sph(.19, 6, 4), 0xffffff, 0, 0, .98, 0, 0, 0, 0, 1.2, .6, .8), part(sph(.125, 6, 5), 0xc99a78, 0, 0, 1.26, 0), part(cyl(.045, .04, .5, 4), 0xd9b090, 0, .25, 1.15, .05, 0, 0, -.5), part(cyl(.045, .04, .5, 4), 0xd9b090, 0, -.25, 1.15, .05, 0, 0, .5)]);
+    const pal = [0xe8dfca, 0xe8dfca, 0xd8c9a4, 0xb0432f, 0x7d8a5c, 0xc79a4b, 0x5c728a, 0x8a5a3c], D = []; for (let k = 0; k < rows; k++) { const r = r0 + k * dr + .62, n = Math.floor(W2 * r / 1.75); for (let i = 0; i < n; i++) { const a = i / n * W2 + srnd(-.02, .02); if (srnd() < .14 || (k < 3 && box0(a)) || (k < 2 && gate(a))) continue; D.push([Math.sin(a) * r, Math.cos(a) * r, a + Math.PI, srnd(0, 6), srnd(.9, 1.08), h0 + (k + 1) * dh]); } }
+    const m = new THREE.InstancedMesh(b, MAT, D.length); this.crowd = { m, d: D, hype: 0, f: 0, first: true }; D.forEach((_, i) => m.setColorAt(i, new THREE.Color(pal[srnd(0, pal.length) | 0]))); m.frustumCulled = false; g.add(m); g.visible = false; this.scene.add(g); return { g, obs: [], bound: { r: R - 2.6 } };
   },
   field() {
     const g = new THREE.Group(), P = [], obs = [], C = { g: new THREE.Color(0x56613a), g2: new THREE.Color(0x727046), d: new THREE.Color(0x8b7655) };
@@ -4598,7 +4706,7 @@ const World = {
   show(n) { for (const k in this.maps) this.maps[k].g.visible = k === n; this.cur = n; },
   update(dt, time, cx, cz, sim) {
     this.sky.position.set(cx, 0, cz); const s = this.sun; this.light.position.set(cx + s.x * 45, s.y * 45, cz + s.z * 45); this.light.target.position.set(cx, 0, cz);
-    if (this.cur === 'arena') { const c = this.crowd, M = _m; c.hype = Math.max(0, c.hype - dt * .8); c.d.forEach((d, i) => { const j = Math.max(0, Math.sin(time * 7 + d[3])) * .28 * c.hype; M.makeRotationY(d[2]).scale(_a.set(1, d[4], 1)).setPosition(d[0], j + Math.sin(time * 1.4 + d[3]) * .01, d[1]); c.m.setMatrixAt(i, M); }); c.m.instanceMatrix.needsUpdate = true; }
+    if (this.cur === 'arena') { const c = this.crowd, M = _m; c.hype = Math.max(0, c.hype - dt * .8); const st = c.first ? 1 : 3; c.f = (c.f + 1) % 3; for (let i = c.first ? 0 : c.f; i < c.d.length; i += st) { const d = c.d[i], j = Math.max(0, Math.sin(time * 7 + d[3])) * .3 * Math.min(1.2, c.hype); M.makeRotationY(d[2]).scale(_a.set(1, d[4], 1)).setPosition(d[0], d[5] + j + Math.sin(time * 1.4 + d[3]) * .012, d[1]); c.m.setMatrixAt(i, M); } c.first = false; this.fire.scale.y = 1; this.fire.material.opacity = .72 + Math.sin(time * 13) * .1 + Math.sin(time * 7.3) * .08; c.m.instanceMatrix.needsUpdate = true; }
     else if (sim && sim.flags) sim.flags.forEach((f, i) => {
       const m = this.maps.field.flags[i], p = m.cloth.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k); p.setZ(k, Math.sin(time * 5 - x * 2.6 + i) * .13 * x); } p.needsUpdate = true; m.cloth.geometry.computeVertexNormals();
       const c = f.owner < 0 ? 0xcfc7b4 : TEAM_COL[f.owner]; m.cloth.material.color.setHex(c); m.ring.material.color.setHex(f.owner < 0 ? 0xe4dcc6 : f.owner ? 0x5b93cc : 0xd0473d); m.cloth.position.y = 1.9 + Math.abs(f.cap) * 4.6;
@@ -4622,6 +4730,8 @@ const AU = {
     else if (n === 'flesh') { this.noise(t, .13, 'lowpass', 1700, 260, 1.5, .85 * g); this.noise(t, .05, 'highpass', 2500, 1800, .7, .22 * g); this.tone(t, .1, 'sine', 120, 55, .4 * g); }
     else if (n === 'break') { this.play('thud', g); this.noise(t, .35, 'bandpass', 1400, 320, 2, .5 * g); }
     else if (n === 'step') this.noise(t, .07, 'lowpass', 420 * r, 160, 1, .32 * g);
+    else if (n === 'hoof') { this.noise(t, .06, 'lowpass', 700 * r, 220, 1.4, .5 * g); this.noise(t + .07, .05, 'lowpass', 560 * r, 200, 1.4, .36 * g); }
+    else if (n === 'neigh') { this.tone(t, .5, 'sawtooth', 900 * r, 380, .07 * g); this.tone(t + .06, .55, 'square', 1250 * r, 520, .03 * g); }
     else if (n === 'horn') for (const f of [146, 147.4, 220]) { const c = this.c, o = c.createOscillator(), l = c.createBiquadFilter(), a = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .94, t); o.frequency.linearRampToValueAtTime(f, t + .18); l.type = 'lowpass'; l.frequency.value = 850; a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(.13 * g, t + .16); a.gain.setValueAtTime(.13 * g, t + 1); a.gain.linearRampToValueAtTime(.0001, t + 1.5); o.connect(l); l.connect(a); a.connect(this.out); o.start(t); o.stop(t + 1.6); }
     else if (n === 'cheer') this.noise(t, 1.5, 'bandpass', 700, 950, .8, .2 * g);
     else if (n === 'ui') this.tone(t, .06, 'triangle', 420, 300, .12 * g);
@@ -4632,12 +4742,12 @@ const AU = {
    4) ONLINE: PeerJS ile oda sahibi yetkili P2P
    Oda sahibi simulasyonu calistirir; digerleri girdi yollar, kendi karakterini tahmin eder.
    ============================================================ */
-const PROTO = 5, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note', 'rend'];
-const NET = { role: null, kind: null, code: '', peer: null, conns: new Map(), host: null, evq: [], n: { a: 0, k: 0 }, ad: 0, seq: 0, hist: [], rtt: 0, sendT: 0, rosterDirty: false, last: 0, token: 0, lastFlags: '' };
+const PROTO = 8, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note', 'rend', 'jump', 'trample', 'horse', 'unhorse'];
+const NET = { role: null, kind: null, code: '', peer: null, conns: new Map(), host: null, evq: [], n: { a: 0, k: 0, j: 0 }, ad: 0, seq: 0, hist: [], rtt: 0, sendT: 0, rosterDirty: false, last: 0, token: 0, lastFlags: '' };
 const num = (v, a, b, d = 0) => { v = +v; return Number.isFinite(v) ? clamp(v, a, b) : d; }, has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const cleanName = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 14) || 'Soldier';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const cleanKit = d => ({ weapon: has(WEAPONS, d.w) ? d.w : 'sword', shield: has(SHIELDS, d.s) ? d.s : 'round', armor: has(ARMORS, d.a) ? d.a : 'cloth' });
+const cleanKit = d => ({ weapon: has(WEAPONS, d.w) ? d.w : 'sword', shield: has(SHIELDS, d.s) ? d.s : 'round', armor: has(ARMORS, d.a) ? d.a : 'cloth', mount: d.h === 'horse' ? 'horse' : 'none' });
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
 const netMsg = (t, bad) => { const e = $('#netmsg'); e.textContent = t || ''; e.classList.toggle('bad', !!bad); };
 const netBusy = b => $$('#s-online button:not(.bk), #s-online input').forEach(e => e.disabled = b);
@@ -4657,7 +4767,7 @@ function tryJoin(peer, id) {
     let done = false; const fin = r => { if (done) return; done = true; clearTimeout(to); peer.off('error', er); if (r !== 'ok') try { c.close(); } catch (e) { } ok(r); };
     const er = e => { if (e.type === 'peer-unavailable') fin('none'); }; peer.on('error', er);
     const c = peer.connect(id, { reliable: true, serialization: 'json' }), to = setTimeout(() => fin('none'), 9000);
-    c.on('open', () => send(c, { t: 'h', v: PROTO, n: SV.name, w: SV.weapon, s: SV.shield, a: SV.armor, k: SV.look }));
+    c.on('open', () => send(c, { t: 'h', v: PROTO, n: SV.name, w: SV.weapon, s: SV.shield, a: SV.armor, h: SV.mount, k: SV.look }));
     c.on('data', d => { if (!d || typeof d !== 'object') return; if (!done) { if (d.t === 'w') { NET.host = c; NET.peer = peer; clientStart(d); fin('ok'); } else if (d.t === 'full') fin('full'); else if (d.t === 'ver') fin('version'); } else if (NET.host === c) clientData(d); });
     c.on('close', () => { fin('none'); if (NET.host === c) lost('The host closed the room.'); });
   });
@@ -4704,14 +4814,14 @@ function hostData(c, d) {
     const duel = NET.kind === 'duel', F = G.sim.fighters, bots = F.filter(f => f.ai); if (!bots.length) { send(c, { t: 'full' }); setTimeout(() => c.close(), 400); return; }
     const hum = [0, 1].map(t => F.filter(f => !f.ai && f.team === t).length), team = duel && G.dz.a !== G.dz.b ? (bots.some(f => f.team === G.me.team) ? G.me.team : 1 - G.me.team) : bots.some(f => f.team === 1) && (hum[1] <= hum[0] || !bots.some(f => f.team === 0)) ? 1 : 0;
     removeF(bots.find(f => f.team === team)); const f = addF(Object.assign({ name: cleanName(d.n), team, isPlayer: true, look: cleanLook(d.k) }, cleanKit(d), spawnPt(team)));
-    p = { c, f, last: performance.now(), a: 0, k: 0, seq: 0 }; NET.conns.set(c.peer, p);
+    p = { c, f, last: performance.now(), a: 0, k: 0, j: 0, seq: 0 }; NET.conns.set(c.peer, p);
     send(c, { t: 'w', kind: NET.kind, code: NET.code, you: f.id, z: G.dz, max: G.battle ? G.battle.max : 0, r: roster() }); NET.rosterDirty = true; emit({ type: 'note', s: f.name + ' joined' });
     if (duel) { if (solo()) G.score = [0, 0]; roundStart(); } return;
   }
   if (!p) return; p.last = performance.now();
   if (d.t === 'i') {
     const i = p.f.inp, live2 = G.phase === 'fight' || G.phase === 'done'; p.seq = num(d.q, 0, 1e9); i.mx = num(d.x, -1, 1); i.mz = num(d.z, -1, 1); i.yaw = num(d.y, -1e4, 1e4); const fl = num(d.f, 0, 7) | 0; i.sprint = !!(fl & 1); i.atk = !!(fl & 2); i.block = !!(fl & 4); i.blockDir = num(d.b, 0, 3) | 0; p.f.lag = num(d.r, 0, .1);
-    const a = num(d.a, 0, 1e9), k = num(d.k, 0, 1e9); if (live2 && a > p.a) { i.atkEdge = true; i.atkDir = num(d.e, 0, 3) | 0; } if (live2 && k > p.k) i.kick = true; p.a = a; p.k = k;
+    const a = num(d.a, 0, 1e9), k = num(d.k, 0, 1e9); if (live2 && a > p.a) { i.atkEdge = true; i.atkDir = num(d.e, 0, 3) | 0; } if (live2 && k > p.k) i.kick = true; p.a = a; p.k = k; const j = num(d.j, 0, 1e9); if (live2 && j > p.j) i.jump = true; p.j = j;
   } else if (d.t === 'l') p.f.pending = cleanKit(d);
   else if (d.t === 'tm') { if (!switchTeam(p.f)) send(c, { t: 'n', s: TEAM_WAIT }); }
   else if (d.t === 'bye') drop(c);
@@ -4721,13 +4831,13 @@ function drop(c) {
   const f = p.f; removeF(f); emit({ type: 'note', s: f.name + ' left' });
   addF(duelBot(f.team)); if (NET.kind === 'duel') { if (solo()) G.score = [0, 0]; roundStart(); } NET.rosterDirty = true;
 }
-const roster = () => G.sim.fighters.map(f => [f.id, f.name, f.team, f.wk, f.sk, f.ak, f.look, f.ai ? 1 : 0, f.maxHp]);
+const roster = () => G.sim.fighters.map(f => [f.id, f.name, f.team, f.wk, f.sk, f.ak, f.look, f.ai ? 1 : 0, f.maxHp, f.mk]);
 function hostSend(now) {
   for (const p of [...NET.conns.values()]) if (now - p.last > 12000) drop(p.c);
   if (!NET.conns.size) { NET.evq = []; NET.rosterDirty = false; return; }
   if (NET.rosterDirty) { NET.rosterDirty = false; const r = { t: 'r', r: roster() }; for (const p of NET.conns.values()) send(p.c, r); }
   if (now - NET.sendT < 45 && !NET.evq.some(e => e[0] !== 0)) return; NET.sendT = now;
-  const f = G.sim.fighters.map(f => [f.id, r2(f.x), r2(f.z), r2(f.yaw % 6.283185), r2(f.vx), r2(f.vz), STATES.indexOf(f.st), r3(Math.min(f.t, 99)), r3(f.dur), f.dir, f.blockDir, Math.round(f.hp), Math.round(f.stam), f.swing, r3(f.windDur), r2(f.riposte), f.kills, f.deaths, r2(f.respawn || 0), f.fall || -1, f.spN, f.sgN, r2(Math.min(f.blockT, 9))]);
+  const f = G.sim.fighters.map(f => [f.id, r2(f.x), r2(f.z), r2(f.yaw % 6.283185), r2(f.vx), r2(f.vz), STATES.indexOf(f.st), r3(Math.min(f.t, 99)), r3(f.dur), f.dir, f.blockDir, Math.round(f.hp), Math.round(f.stam), f.swing, r3(f.windDur), r2(f.riposte), f.kills, f.deaths, r2(f.respawn || 0), f.fall || -1, f.spN, f.sgN, r2(Math.min(f.blockT, 9)), r2(f.y), f.mt ? 1 : 0, r2(f.hy % 6.283185), Math.round(f.hh)]);
   const s = { t: 's', p: G.phase, u: r2(G.phaseT), o: G.score, k: G.battle ? G.battle.tk.map(r2) : 0, g: G.sim.flags ? G.sim.flags.map(g => [g.owner, r2(g.cap)]) : 0, f, e: NET.evq }; NET.evq = [];
   for (const p of NET.conns.values()) { s.q = p.seq; send(p.c, s); }
 }
@@ -4735,7 +4845,7 @@ function packEv(e) { const y = EVS.indexOf(e.type); if (y < 0) return; const x =
 
 /* ---------- katilan ---------- */
 function clientStart(d) {
-  NET.role = 'client'; NET.kind = d.kind === 'duel' ? 'duel' : 'battle'; NET.code = typeof d.code === 'string' ? d.code.replace(/[^A-Z]/g, '').slice(0, 5) : ''; NET.n = { a: 0, k: 0 }; NET.seq = 0; NET.hist = []; NET.rtt = .08; NET.last = performance.now();
+  NET.role = 'client'; NET.kind = d.kind === 'duel' ? 'duel' : 'battle'; NET.code = typeof d.code === 'string' ? d.code.replace(/[^A-Z]/g, '').slice(0, 5) : ''; NET.n = { a: 0, k: 0, j: 0 }; NET.seq = 0; NET.hist = []; NET.rtt = .08; NET.last = performance.now();
   clearWorld(); G.mode = NET.kind; G.score = [0, 0]; G.dz = cleanDz(d.z); G.solo = NET.kind === 'duel' && G.dz.a + G.dz.b === 2; const b = NET.kind === 'battle', M = World.maps[b ? 'field' : 'arena']; World.show(b ? 'field' : 'arena');
   G.sim = new Sim({ bound: M.bound, obs: M.obs, flags: b ? mkFlags() : null }); G.sim.sweep = G.sim.kick = () => { }; if (b) G.battle = new Battle(G.sim, num(d.max, 1, 5000, 260));
   NET.you = d.you; applyRoster(d.r); if (!G.me) { G.me = addF(mine()); } G.phase = 'count'; G.phaseT = 1; G.camYaw = G.me.yaw; netMsg(''); play(); netInfo();
@@ -4743,10 +4853,10 @@ function clientStart(d) {
 function applyRoster(r) {
   if (!Array.isArray(r)) return; const ids = new Set();
   for (const q of r.slice(0, 32)) {
-    const id = num(q[0], 1, 1e9), kit = cleanKit({ w: q[3], s: q[4], a: q[5] }), name = cleanName(q[1]); ids.add(id); let f = G.sim.fighters.find(o => o.id === id);
+    const id = num(q[0], 1, 1e9), kit = cleanKit({ w: q[3], s: q[4], a: q[5], h: q[9] }), name = cleanName(q[1]); ids.add(id); let f = G.sim.fighters.find(o => o.id === id);
     if (!f) { f = addF(Object.assign({ name, team: q[2] ? 1 : 0, look: cleanLook(q[6]), isPlayer: true, hp: num(q[8], 1, 999, 100) }, kit)); f.id = id; f.bot = !!q[7]; f.spN = -1; }
     else if (f.team !== (q[2] ? 1 : 0)) { f.team = q[2] ? 1 : 0; reKit(f, kit); if (G.lock && G.lock.team === (G.me && G.me.team)) G.lock = null; }
-    else if (f.wk !== kit.weapon || f.sk !== (f.w.two && WEAPONS[kit.weapon].two ? 'none' : kit.shield) || f.ak !== kit.armor) reKit(f, kit);
+    else if (f.wk !== kit.weapon || f.sk !== (f.w.two && WEAPONS[kit.weapon].two ? 'none' : kit.shield) || f.ak !== kit.armor || f.mk !== kit.mount) reKit(f, kit);
     if (id === NET.you) G.me = f;
   }
   for (const f of [...G.sim.fighters]) if (!ids.has(f.id)) removeF(f); refreshOp(); G.scoreKey = '';
@@ -4761,32 +4871,33 @@ function clientData(d) {
     f.hp = v[11]; f.kills = v[16]; f.deaths = v[17]; f.respawn = v[18]; f.fall = v[19];
     if (sp) { f.spawn(v[1], v[2], v[3]); f.spN = v[20]; f.sgN = v[21]; f.hp = v[11]; f.nx = v[1]; f.nz = v[2]; if (f === G.me) { G.camYaw = v[3]; G.lock = null; NET.hist = []; } }
     if (st === 'dead') { if (f.alive) { f.set('dead'); f.deadT = 0; } } else if (!f.alive) { f.spawn(v[1], v[2], v[3]); f.spN = v[20]; f.hp = v[11]; }
+    f.hh = v[26]; if (f.mt && !v[24]) f.mt = false; else if (!f.mt && v[24] && f.alive) { f.mt = true; f.hy = v[25]; f.hs = 0; }
     if (f === G.me) { // tahmini duzelt
       f.stam += (v[12] - f.stam) * .3; if (v[15] > f.riposte + .3) f.riposte = v[15];
       if (v[21] !== f.sgN) { f.sgN = v[21]; if (st === 'stagger') { f.stagger(v[8]); f.sgN = v[21]; f.t = v[7]; } }
       if (h && !sp) { const ex = v[1] - h.x, ez = v[2] - h.z, e = Math.hypot(ex, ez), k = e > 3 ? 1 : e > .05 ? .16 : 0; f.x += ex * k; f.z += ez * k; for (const o of NET.hist) { o.x += ex * k; o.z += ez * k; } }
     } else {
       f.nx = v[1]; f.nz = v[2]; f.ny = v[3]; f.vx = v[4]; f.vz = v[5]; f.stam = v[12]; f.age = 0; f.sgN = v[21];
-      if (st !== 'dead') { if (f.st !== st || f.swing !== v[13] || Math.abs(f.t - v[7]) > .15) { f.st = st; f.t = v[7]; } f.dur = v[8]; f.dir = v[9] & 3; f.blockDir = v[10] & 3; f.swing = v[13]; f.windDur = v[14] || .4; f.riposte = v[15]; f.blockT = v[22]; f.sprinting = st === 'free' && Math.hypot(f.vx, f.vz) > 4.8; }
+      if (st !== 'dead') { if (f.st !== st || f.swing !== v[13] || Math.abs(f.t - v[7]) > .15) { f.st = st; f.t = v[7]; } f.dur = v[8]; f.dir = v[9] & 3; f.blockDir = v[10] & 3; f.swing = v[13]; f.windDur = v[14] || .4; f.riposte = v[15]; f.blockT = v[22]; f.ty = v[23] || 0; f.nhy = v[25]; f.sprinting = st === 'free' && Math.hypot(f.vx, f.vz) > 4.8; }
     }
   }
   if (h) NET.hist = NET.hist.filter(o => o.q >= d.q);
-  if (Array.isArray(d.e)) for (const e of d.e.slice(0, 100)) { const a = G.sim.fighters.find(f => f.id === e[1]) || null, b = G.sim.fighters.find(f => f.id === e[2]) || null, x = e[3] || {}, type = EVS[e[0]]; if (!type || (a === G.me && a && ['whoosh', 'wind', 'feint'].includes(type))) continue; if (!a && !['flag', 'round', 'go', 'win', 'note', 'rend'].includes(type)) continue; if (!b && ['parry', 'block', 'break', 'hit', 'kill', 'kicked', 'chamber'].includes(type)) continue; const ev = { type, a, b, k: num(x.k, 0, 2, 1), dmg: num(x.dmg, 0, 999), full: !!x.full, back: !!x.back, shield: !!x.shield, chip: !!x.chip, guard: !!x.guard, team: x.team ? 1 : 0, n: num(x.n, 0, 99), s: typeof x.s === 'string' ? x.s.slice(0, 80) : '' }; if (type === 'flag') { ev.g = G.sim.flags && G.sim.flags[x.gi]; if (!ev.g) continue; } if (type === 'chamber' && a === G.me && a.st === 'wind') a.chambered(); if (b === G.me && b.st === 'rel' && (type === 'chamber' || (type === 'block' && !ev.chip))) b.recoil(type === 'chamber' ? .06 : b.w.rec * 1.1); fx(ev); }
+  if (Array.isArray(d.e)) for (const e of d.e.slice(0, 100)) { const a = G.sim.fighters.find(f => f.id === e[1]) || null, b = G.sim.fighters.find(f => f.id === e[2]) || null, x = e[3] || {}, type = EVS[e[0]]; if (!type || (a === G.me && a && ['whoosh', 'wind', 'feint', 'jump'].includes(type))) continue; if (!a && !['flag', 'round', 'go', 'win', 'note', 'rend'].includes(type)) continue; if (!b && ['parry', 'block', 'break', 'hit', 'kill', 'kicked', 'chamber', 'trample', 'horse', 'unhorse'].includes(type)) continue; const ev = { type, a, b, k: num(x.k, 0, 2, 1), dmg: num(x.dmg, 0, 999), full: !!x.full, back: !!x.back, shield: !!x.shield, chip: !!x.chip, guard: !!x.guard, team: x.team ? 1 : 0, n: num(x.n, 0, 99), s: typeof x.s === 'string' ? x.s.slice(0, 80) : '' }; if (type === 'flag') { ev.g = G.sim.flags && G.sim.flags[x.gi]; if (!ev.g) continue; } if (type === 'chamber' && a === G.me && a.st === 'wind') a.chambered(); if (b === G.me && b.st === 'rel' && (type === 'chamber' || (type === 'block' && !ev.chip))) b.recoil(type === 'chamber' ? .06 : b.w.rec * 1.1); fx(ev); }
 }
 function clientStep(dt) {
   const s = G.sim, m = G.me; s.time += dt; if (m.alive) m.update(dt, s); else m.deadT += dt;
   for (const f of s.fighters) if (f !== m) {
-    f.t += dt; f.age = (f.age || 0) + dt; f.blockT += dt; f.hurtT += dt; if (f.st === 'dead') { f.deadT += dt; continue; } if (f.st === 'wind') f.hold(); if (f.st === 'rel' && f.t > f.w.rel) f.t = f.w.rel;
-    const k = 1 - Math.exp(-14 * dt), ag = Math.min(f.age, .15); if (f.nx !== undefined) { f.x += (f.nx + f.vx * ag - f.x) * k; f.z += (f.nz + f.vz * ag - f.z) * k; } if (f.ny !== undefined) f.yaw += angDiff(f.yaw, f.ny) * k;
-    if (m.alive) { const dx = m.x - f.x, dz = m.z - f.z, d = Math.hypot(dx, dz); if (d < .86 && d > .01) { m.x += dx / d * (.86 - d) * .5; m.z += dz / d * (.86 - d) * .5; } }
+    f.t += dt; f.age = (f.age || 0) + dt; f.blockT += dt; f.hurtT += dt; f.y = Math.abs((f.ty || 0) - f.y) < .02 ? f.ty || 0 : f.y + ((f.ty || 0) - f.y) * (1 - Math.exp(-22 * dt)); if (f.st === 'dead') { f.y = 0; f.deadT += dt; continue; } if (f.st === 'wind') f.hold(); if (f.st === 'rel' && f.t > f.w.rel) f.t = f.w.rel;
+    const k = 1 - Math.exp(-14 * dt), ag = Math.min(f.age, .15); if (f.nx !== undefined) { f.x += (f.nx + f.vx * ag - f.x) * k; f.z += (f.nz + f.vz * ag - f.z) * k; } if (f.mt && f.nhy !== undefined) { f.hy += angDiff(f.hy, f.nhy) * k; f.hs = Math.hypot(f.vx, f.vz); } if (f.ny !== undefined) f.yaw += angDiff(f.yaw, f.ny) * k;
+    if (m.alive) { const dx = m.x - f.x, dz = m.z - f.z, d = Math.hypot(dx, dz); const R = m.r + f.r, q = m.mt === f.mt ? .5 : m.mt ? .15 : .85; if (d < R && d > .01) { m.x += dx / d * (R - d) * q; m.z += dz / d * (R - d) * q; } }
   }
   s.confine(m); const ev = s.events; s.events = []; for (const e of ev) fx(e);
 }
 function clientSend(now) {
   if (now - NET.last > 12000) { lost('Connection to the host was lost.'); return; }
-  const i = G.me.inp, f = (i.sprint ? 1 : 0) | (i.atk ? 2 : 0) | (i.block ? 4 : 0), key = [f, i.blockDir, NET.n.a, NET.n.k].join(); if (now - NET.sendT < 45 && key === NET.lastFlags) return; NET.sendT = now; NET.lastFlags = key; NET.seq++;
+  const i = G.me.inp, f = (i.sprint ? 1 : 0) | (i.atk ? 2 : 0) | (i.block ? 4 : 0), key = [f, i.blockDir, NET.n.a, NET.n.k, NET.n.j].join(); if (now - NET.sendT < 45 && key === NET.lastFlags) return; NET.sendT = now; NET.lastFlags = key; NET.seq++;
   NET.hist.push({ q: NET.seq, x: G.me.x, z: G.me.z, at: now }); if (NET.hist.length > 80) NET.hist.shift();
-  send(NET.host, { t: 'i', q: NET.seq, x: r2(i.mx), z: r2(i.mz), y: r3(i.yaw), f, b: i.blockDir, e: NET.ad, a: NET.n.a, k: NET.n.k, r: r3(NET.rtt) });
+  send(NET.host, { t: 'i', q: NET.seq, x: r2(i.mx), z: r2(i.mz), y: r3(i.yaw), f, b: i.blockDir, e: NET.ad, a: NET.n.a, k: NET.n.k, j: NET.n.j, r: r3(NET.rtt) });
 }
 function netTick() { if (!NET.role || !G.me) return; const n = performance.now(); if (NET.role === 'host') hostSend(n); else clientSend(n); }
 function netInfo() { const e = $('#netinfo'); e.hidden = !NET.role; e.textContent = NET.role ? (NET.code ? 'Room ' + NET.code : 'Public room') + (NET.role === 'client' ? '  ' + Math.round(NET.rtt * 1000) + ' ms' : '  ' + (NET.conns.size + 1) + (NET.conns.size ? ' players' : ' player')) : ''; }
@@ -4818,7 +4929,7 @@ const DIFF = { easy: [.14, 1.4], normal: [.42, 1.16], hard: [.76, 1] };
 
 /* --- Kayit --- */
 const KEY = 'warbanner_v1';
-const SV = { name: 'Knight' + (100 + Math.random() * 900 | 0), weapon: 'sword', shield: 'round', armor: 'cloth', look: PRESET.Knight.slice(), dz: { a: 2, b: 6, need: 2, diff: 'normal' }, beat: 0, tut: false, kills: 0,
+const SV = { name: 'Knight' + (100 + Math.random() * 900 | 0), weapon: 'sword', shield: 'round', armor: 'cloth', mount: 'none', look: PRESET.Knight.slice(), dz: { a: 2, b: 6, need: 2, diff: 'normal' }, beat: 0, tut: false, kills: 0,
   set: { diff: 'normal', size: 5, ind: true, auto: false, cam: 0, sens: 1, vol: .7, blood: true, hi: true, keys: {}, pad: false, lefty: false, bsize: 1, inv: false, tl: false, pos: {} } };
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { const s = Object.assign({}, SV.set, d.set); Object.assign(SV, d); SV.set = s; for (const k of ['keys', 'pos']) if (!s[k] || typeof s[k] !== 'object') s[k] = {}; SV.look = cleanLook(SV.look); } } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) { } };
@@ -4836,10 +4947,11 @@ addEventListener('resize', resize); resize();
 /* --- Oyun durumu --- */
 const G = { mode: null, sim: null, me: null, kn: new Map(), battle: null, state: 'menu', slow: 0, floats: [], lock: null, noLock: false, camYaw: 0, camPitch: .1, cp: new THREE.Vector3(0, 3, 8), cl: new THREE.Vector3(0, 1, 0), dir: 1, time: 0, foe: 0, score: [0, 0], phaseT: 0, phase: '', paused: false };
 window.WARBANNER = G;
-const mine = () => ({ name: SV.name, team: 0, weapon: SV.weapon, shield: SV.shield, armor: SV.armor, isPlayer: true, look: SV.look });
+const mine = () => ({ name: SV.name, team: 0, weapon: SV.weapon, shield: SV.shield, armor: SV.armor, mount: SV.mount, isPlayer: true, look: SV.look });
 function clearWorld() { for (const k of G.kn.values()) k.dispose(); G.kn.clear(); G.floats = []; G.sim = null; G.me = null; G.battle = null; G.lock = null; G.tut = null; }
 function removeF(f) { const k = G.kn.get(f); if (k) k.dispose(); G.kn.delete(f); G.sim.fighters = G.sim.fighters.filter(o => o !== f); f.st = 'dead'; if (G.lock === f) G.lock = null; }
 function reKit(f, kit) { f.equip(kit); const k = G.kn.get(f); if (k) k.dispose(); G.kn.set(f, new Knight(f, scene)); }
+function menuKit(kit) { const f = G.sim.fighters[0]; reKit(f, kit); f.spawn(0, 0, .5); }
 function respawnF(f, p) { if (f.pending) { reKit(f, f.pending); f.pending = null; NET.rosterDirty = true; } f.spawn(p.x, p.z, p.yaw); if (f === G.me) { G.camYaw = p.yaw; G.lock = null; } }
 function addF(o) { const f = G.sim.add(new Fighter(o)); G.kn.set(f, new Knight(f, scene)); return f; }
 
@@ -4853,7 +4965,7 @@ function startDuel(i) {
   G.me = addF(mine()); G.op = addF(Object.assign({ team: 1 }, FOES[i], { look: FOE_LOOK[i] })); play(); roundStart();
 }
 function roundStart() {
-  for (const t of [0, 1]) { const L = G.sim.fighters.filter(f => f.team === t); L.forEach((f, i) => respawnF(f, { x: (i - (L.length - 1) / 2) * 1.55 * (t ? -1 : 1), z: t ? 4.8 : -4.8, yaw: t ? Math.PI : 0 })); } refreshOp();
+  for (const t of [0, 1]) { const L = G.sim.fighters.filter(f => f.team === t); L.forEach((f, i) => respawnF(f, { x: (i - (L.length - 1) / 2) * 1.55 * (t ? -1 : 1), z: t ? 6 : -6, yaw: t ? Math.PI : 0 })); } refreshOp();
   G.view = null; G.lock = G.noLock ? null : G.op; G.phase = 'count'; G.phaseT = 2.6; emit({ type: 'round', n: G.score[0] + G.score[1] + 1 });
 }
 /* --- Takim duellosu: iki tarafta 1-8 kisi, bos yerler bot --- */
@@ -4863,7 +4975,7 @@ function refreshOp() { if (G.mode === 'duel') G.op = G.sim.fighters.length === 2
 function duelBot(t) { if (G.mode === 'duel' && solo()) return { name: 'Sparring bot', team: t, weapon: 'sword', shield: 'heater', armor: 'mail', skill: DIFF[G.dz.diff][0], tempo: DIFF[G.dz.diff][1], look: PRESET.Raider }; return botKit(t); }
 function fillDuel() {
   for (const t of [0, 1]) { const k = t ? 'b' : 'a', L = () => G.sim.fighters.filter(f => f.team === t); while (L().length > G.dz[k]) { const b = L().find(f => f.ai); if (!b) break; removeF(b); } while (L().length < G.dz[k]) addF(duelBot(t)); G.dz[k] = L().length; }
-  const s = solo(); if (G.solo !== s) { G.solo = s; for (const f of G.sim.fighters) reKit(f, { weapon: f.wk, shield: f.sk, armor: f.ak }); }
+  const s = solo(); if (G.solo !== s) { G.solo = s; for (const f of G.sim.fighters) reKit(f, f.kit); }
 }
 function setupDuel(dz) { clearWorld(); G.mode = 'duel'; G.foe = -1; G.op = null; G.dz = cleanDz(dz); G.solo = solo(); G.score = [0, 0]; World.show('arena'); G.sim = new Sim({ bound: World.maps.arena.bound }); G.me = addF(mine()); fillDuel(); play(); roundStart(); }
 function applySetup() { // acik odada veya macta kadroyu degistir
@@ -4883,13 +4995,13 @@ const TEAM_WAIT = 'That team has no free slot, or you switched a moment ago.';
 function switchTeam(f) {
   if ((G.mode !== 'battle' && (G.mode !== 'duel' || solo())) || G.phase === 'over' || G.time - (f.swT || -99) < 8) return false;
   const old = f.team, b = G.sim.fighters.find(o => o.ai && o.team !== old); if (!b) return false;
-  removeF(b); f.team = 1 - old; f.swT = G.time; reKit(f, f.pending || { weapon: f.wk, shield: f.sk, armor: f.ak }); f.pending = null; respawnF(f, spawnPt(f.team)); addF(duelBot(old)); NET.rosterDirty = true; if (G.mode === 'duel') { fillDuel(); roundStart(); }
+  removeF(b); f.team = 1 - old; f.swT = G.time; reKit(f, f.pending || f.kit); f.pending = null; respawnF(f, spawnPt(f.team)); addF(duelBot(old)); NET.rosterDirty = true; if (G.mode === 'duel') { fillDuel(); roundStart(); }
   emit({ type: 'note', s: f.name + ' joined the ' + TEAM_NAME[f.team] }); return true;
 }
 function askTeam() { if (NET.role === 'client') send(NET.host, { t: 'tm' }); else if (!switchTeam(G.me)) note(TEAM_WAIT); pause(false); }
 function botKit(t) {
   const [s, tp] = t !== G.me.team && (!NET.role || G.mode === 'duel') ? DIFF[G.mode === 'duel' ? G.dz.diff : SV.set.diff] : [.42, 1.12], used = G.sim.fighters.map(f => f.name);
-  return Object.assign({ name: pick(BOTN.filter(n => !used.includes(n))) || 'Soldier', team: t, weapon: pick(Object.keys(WEAPONS)), shield: pick(['round', 'heater', 'kite']), armor: pick(['cloth', 'cloth', 'mail', 'mail', 'plate']), skill: clamp(s + rnd(-.13, .13), 0, 1), tempo: tp, look: randLook() }, spawnPt(t));
+  return Object.assign({ name: pick(BOTN.filter(n => !used.includes(n))) || 'Soldier', team: t, weapon: pick(Object.keys(WEAPONS)), shield: pick(['round', 'heater', 'kite']), armor: pick(['cloth', 'cloth', 'mail', 'mail', 'plate']), skill: clamp(s + rnd(-.13, .13), 0, 1), tempo: tp, look: randLook(), mount: G.mode === 'battle' && Math.random() < .2 ? 'horse' : 'none' }, spawnPt(t));
 }
 function newBattle() { // online: savas bitince ayni odada yenisi
   G.battle = new Battle(G.sim, G.battle.max); for (const g of G.sim.flags) { g.cap = 0; g.owner = -1; } for (const f of G.sim.fighters) { f.kills = f.deaths = 0; respawnF(f, spawnPt(f.team)); } G.phase = 'fight'; emit({ type: 'note', s: 'A new battle begins' });
@@ -4899,7 +5011,7 @@ const TUT = [
   { t: 'Approach the master', d: () => isTouch ? 'Drag on the left half of the screen to walk.' : `Walk with ${keyName('fwd')} ${keyName('left')} ${keyName('back')} ${keyName('right')}.`, ai: 'dummy', n: 1 },
   { t: 'Strike from all four sides', d: () => isTouch ? 'Swipe left, right, up or down on the right half. Down is a thrust.' : `Move the mouse in a direction and press ${keyName('atk')}. Down is a thrust. Direct keys: ${['aL', 'aR', 'aU', 'aD'].map(keyName).join(', ')}.`, ai: 'dummy', n: 4 },
   { t: 'Heavy strike', d: () => isTouch ? 'Swipe and keep your finger down. Release while your arc is gold. Hold too long and the blow weakens.' : `Hold ${keyName('atk')} and release while your arc is gold. Hold too long and the blow weakens.`, ai: 'dummy', n: 2 },
-  { t: 'Block', d: () => isTouch ? (SV.set.pad ? 'Hold the shield button on the same side as the red arc.' : 'Hold the shield button and drag it toward the red arc.') : `Hold ${keyName('blk')} and move the mouse toward the red arc. Direct keys: ${['bL', 'bR', 'bU', 'bD'].map(keyName).join(', ')}.`, ai: 'slow', n: 3 },
+  { t: 'Block', d: () => isTouch ? (SV.set.pad ? 'Hold the shield button on the same side as the red arc.' : 'Hold the shield button and drag it toward the red arc.') : `Hold ${keyName('blk')} and move the mouse toward the red arc. Direct keys: ${['bL', 'bR', 'bU'].map(keyName).join(', ')}.`, ai: 'slow', n: 3 },
   { t: 'Parry', d: () => 'Keep your guard down, then raise the correct block right as the blade comes at you. A guard already up only blocks.', ai: 'slow', n: 2 },
   { t: 'Chamber', d: () => 'As the blow comes in, start your own strike from the side of the red arc. You catch his blade and strike at once.', ai: 'slow', n: 2 },
   { t: 'Feint', d: () => 'Block while winding up a strike. The strike is cancelled and your foe defends thin air.', ai: 'dummy', n: 2 },
@@ -4924,7 +5036,7 @@ function finish(title, sub, extra) {
 }
 
 /* --- Olaylar: simulasyondan ses ve goruntuye --- */
-function float(f, s, c, big) { G.floats.push({ x: f.x, y: 2.05, z: f.z, s, c, t: 0, big, ox: rnd(-16, 16) }); }
+function float(f, s, c, big) { G.floats.push({ x: f.x, y: f.mt ? 2.8 : 2.05, z: f.z, s, c, t: 0, big, ox: rnd(-16, 16) }); }
 function emit(e) { fx(e); if (NET.role === 'host') packEv(e); }
 /* kurallar: yalnizca oyunu yoneten tarafta calisir */
 function rules(e) {
@@ -4938,10 +5050,13 @@ function fx(e) {
     case 'whoosh': AU.at('whoosh', a.x, a.z, e.k); break;
     case 'block': AU.at(e.shield ? 'thud' : 'clang', mx, mz); if (e.shield) AU.at('clang', mx, mz, .35); FX.emit(mx, 1.3, mz, e.shield ? 6 : 11, 0xffc46b, 3, 2.4, 9, .4); if (inv) { G.slow = .05; FX.shake = Math.max(FX.shake, a === me ? .4 : .22); } if (b === me && !e.chip) float(a, 'Blocked', '#cfd6da'); break;
     case 'parry': AU.at('parry', mx, mz, 1.1); FX.emit(mx, 1.4, mz, 22, 0xffdf9a, 4.5, 3.4, 9, .55); if (inv) { G.slow = .13; FX.shake = .5; float(a, a === me ? 'Parry' : 'Parried', a === me ? '#f0c465' : '#e8e2d2', true); World.crowd.hype = 1; } break;
-    case 'break': AU.at('break', a.x, a.z, 1.1); FX.emit(a.x, 1.2, a.z, 14, 0xb59a72, 3.4, 2.6, 9, .6); if (inv) { G.slow = .08; FX.shake = .7; float(a, 'Guard broken', '#f0915a', true); } break;
     case 'hit': AU.at('flesh', a.x, a.z); if (b.w.blunt) AU.at('thud', a.x, a.z, b.w.two ? 1.1 : .7); if (SV.set.blood) FX.emit(a.x, 1.25, a.z, e.full ? 13 : 5, 0x7a1512, 2.2, 2.6, 9, .7);
       if (inv) { G.slow = Math.max(G.slow, .07); FX.shake = Math.max(FX.shake, a === me ? .75 : .3); float(a, String(e.dmg), a === me ? '#ff8a78' : '#f4efe2', e.dmg > 30); if (a === me) { const v = $('#hurt'); v.classList.remove('on'); void v.offsetWidth; v.classList.add('on'); if (navigator.vibrate) try { navigator.vibrate(35); } catch (x) { } } } World.crowd.hype = Math.max(World.crowd.hype, .5); break;
     case 'kicked': AU.at('thud', a.x, a.z, .8); if (inv) { FX.shake = .4; if (e.guard) float(a, 'Guard opened', '#f0915a', true); } break;
+    case 'trample': AU.at('break', a.x, a.z); FX.emit(a.x, .5, a.z, 12, 0x8a7a5e, 2.6, 2.2, 5, .6); if (inv) { FX.shake = .7; float(a, 'Trampled', '#f0915a', true); } break;
+    case 'horse': AU.at('flesh', a.x, a.z); AU.at('neigh', a.x, a.z); if (SV.set.blood) FX.emit(a.x, 1.1, a.z, 10, 0x7a1512, 2, 2, 9, .6); if (inv) float(a, 'Horse ' + e.dmg, '#e0b27a'); break;
+    case 'unhorse': AU.at('neigh', a.x, a.z, 1.2); AU.at('break', a.x, a.z); World.crowd.hype = 1.3; if (inv) { FX.shake = .8; float(a, 'Unhorsed', '#f0915a', true); } break;
+    case 'jump': AU.at('whoosh', a.x, a.z, .35); break;
     case 'chamber': AU.at('parry', mx, mz, .8); AU.at('clang', mx, mz, .8); FX.emit(mx, 1.4, mz, 20, 0xffe2b0, 4.5, 3.2, 9, .5); if (inv) { G.slow = .07; FX.shake = .5; float(a, a === me ? 'Chamber' : 'Chambered', a === me ? '#f0c465' : '#e8e2d2', true); } World.crowd.hype = 1; break;
     case 'kill': AU.at('break', a.x, a.z); if (b === me) { SV.kills++; save(); }
       World.crowd.hype = 1.6; if (World.cur === 'arena') AU.play('cheer');
@@ -4967,13 +5082,13 @@ function inputReset() { for (const k in HD) HD[k] = false; DB.length = 0; $$('#p
 const live = () => G.state === 'play' && !G.paused && G.me;
 /* Esc'ten hemen sonra tarayici imleci kilitlemeyi reddedebilir; bir kez daha dene */
 function tryLock(again) { try { const p = cvs.requestPointerLock && cvs.requestPointerLock(); if (p && p.catch) p.catch(() => { if (!again) setTimeout(() => { if (live() && !document.pointerLockElement) tryLock(true); }, 1300); }); } catch (e) { } }
-const atkStart = (d, keep) => { if (!live()) return; if (!keep) G.dir = d; const i = G.me.inp; i.atkDir = d; i.atkEdge = true; i.atk = true; NET.n.a++; NET.ad = d; }, doKick = () => { G.me.inp.kick = true; NET.n.k++; }, atkEnd = () => { if (G.me) G.me.inp.atk = false; };
+const atkStart = (d, keep) => { if (!live()) return; if (!keep) G.dir = d; const i = G.me.inp; i.atkDir = d; i.atkEdge = true; i.atk = true; NET.n.a++; NET.ad = d; }, doJump = () => { G.me.inp.jump = true; NET.n.j++; }, doKick = () => { G.me.inp.kick = true; NET.n.k++; }, atkEnd = () => { if (G.me) G.me.inp.atk = false; };
 /* --- Tus atamalari: hepsi Controls ekranindan degistirilebilir --- */
 const BINDS = [
-  ['Direct blocks', [['bL', 'Block left', 'Digit1'], ['bR', 'Block right', 'Digit2'], ['bU', 'Block overhead', 'Digit3'], ['bD', 'Block thrust', 'Digit4']]],
+  ['Direct blocks', [['bL', 'Block left', 'Digit1'], ['bR', 'Block right', 'Digit2'], ['bU', 'Block overhead and thrust', 'Digit3']]],
   ['Direct strikes', [['aL', 'Strike from left', 'ArrowLeft'], ['aR', 'Strike from right', 'ArrowRight'], ['aU', 'Strike overhead', 'ArrowUp'], ['aD', 'Thrust', 'ArrowDown']]],
   ['Mouse-aimed', [['atk', 'Strike chosen side', 'Mouse0'], ['blk', 'Block chosen side', 'Mouse2'], ['kick', 'Kick', 'KeyF']]],
-  ['Movement', [['fwd', 'Forward', 'KeyW'], ['back', 'Back', 'KeyS'], ['left', 'Left', 'KeyA'], ['right', 'Right', 'KeyD'], ['sprint', 'Sprint', 'ShiftLeft']]],
+  ['Movement', [['fwd', 'Forward', 'KeyW'], ['back', 'Back', 'KeyS'], ['left', 'Left', 'KeyA'], ['right', 'Right', 'KeyD'], ['jump', 'Jump', 'Space'], ['sprint', 'Sprint', 'ShiftLeft']]],
   ['Other', [['target', 'Switch target', ''], ['lock', 'Lock on or off', ''], ['cam', 'Change camera', 'KeyV'], ['board', 'Online scoreboard', 'Tab']]]
 ];
 const ALLB = BINDS.flatMap(g => g[1]), keyOf = a => { const k = SV.set.keys[a]; return typeof k === 'string' ? k : ALLB.find(b => b[0] === a)[2]; };
@@ -4985,7 +5100,7 @@ function press(code) {
   for (const [a] of ALLB) if (keyOf(a) === code) {
     hit = true; HD[a] = true;
     if (/^a[LRUD]$/.test(a)) atkStart(DI[a[1]]); else if (/^b[LRUD]$/.test(a)) { const d = DI[a[1]]; if (!DB.includes(d)) DB.push(d); }
-    else if (a === 'atk') atkStart(SV.set.inv && G.dir < 2 ? 1 - G.dir : G.dir, true); else if (a === 'kick') doKick(); else if (a === 'target') nextLock(); else if (a === 'lock') { G.noLock = !G.noLock; if (G.noLock) G.lock = null; } else if (a === 'cam') camMode();
+    else if (a === 'atk') atkStart(SV.set.inv && G.dir < 2 ? 1 - G.dir : G.dir, true); else if (a === 'kick') doKick(); else if (a === 'jump') doJump(); else if (a === 'target') nextLock(); else if (a === 'lock') { G.noLock = !G.noLock; if (G.noLock) G.lock = null; } else if (a === 'cam') camMode();
   } return hit;
 }
 function release(code) { for (const [a] of ALLB) if (keyOf(a) === code) { HD[a] = false; if (/^a[LRUD]$|^atk$/.test(a)) atkEnd(); else if (/^b[LRUD]$/.test(a)) { const i = DB.indexOf(DI[a[1]]); if (i >= 0) DB.splice(i, 1); } } }
@@ -5031,17 +5146,17 @@ addEventListener('pointerup', pend); addEventListener('pointercancel', pend);
   b.addEventListener('pointermove', e => { if (!TB.on) return; let dx = e.clientX - ax, dy = e.clientY - ay; const l = Math.hypot(dx, dy); if (l > 15) { G.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 0) : (dy < 0 ? 2 : 3); knob.style.transform = `translate(${OFF[G.dir][0]}px,${OFF[G.dir][1]}px)`; } if (l > 22) { ax += dx * (1 - 22 / l); ay += dy * (1 - 22 / l); } });
   const up = () => { TB.on = false; b.classList.remove('on'); knob.style.transform = ''; }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
   const tap = (s, f) => $(s).addEventListener('pointerdown', e => { e.preventDefault(); if (live()) f(); });
-  tap('#bKick', doKick); tap('#bLock', () => nextLock()); }
+  tap('#bKick', doKick); tap('#bJump', doJump); tap('#bLock', () => nextLock()); }
 /* dort yonlu blok dugmeleri */
 $$('#pad button').forEach(b => { const d = +b.dataset.d; b.addEventListener('pointerdown', e => { if (!live()) return; b.setPointerCapture(e.pointerId); if (!DB.includes(d)) DB.push(d); b.classList.add('on'); }); const u = () => { const i = DB.indexOf(d); if (i >= 0) DB.splice(i, 1); b.classList.remove('on'); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); });
 /* dokunmatik yerlesim */
-const TBT = ['bBlock', 'pad', 'bKick', 'bLock'], ori = () => H > W ? 'p' : 'l';
+const TBT = ['bBlock', 'pad', 'bKick', 'bJump', 'bLock'], ori = () => H > W ? 'p' : 'l';
 function layout() {
   const S = SV.set, t = $('#touch'); t.classList.toggle('lefty', S.lefty); t.classList.toggle('usepad', S.pad); t.style.setProperty('--k', S.bsize);
   for (const id of TBT) { const e = $('#' + id), p = S.pos[ori() + id]; Object.assign(e.style, p ? { left: `clamp(0px, calc(${p[0] * 100}% - ${e.offsetWidth / 2}px), calc(100% - ${e.offsetWidth}px))`, top: `clamp(0px, calc(${p[1] * 100}% - ${e.offsetHeight / 2}px), calc(100% - ${e.offsetHeight}px))`, right: 'auto', bottom: 'auto' } : { left: '', top: '', right: '', bottom: '' }); }
 }
 addEventListener('resize', layout);
-{ let cur = null; const T0 = $('#touch'); T0.addEventListener('pointerdown', e => { if (G.edit) { cur = e.target.closest('#bBlock,#pad,#bKick,#bLock'); if (cur) { e.stopPropagation(); e.preventDefault(); } } }, true);
+{ let cur = null; const T0 = $('#touch'); T0.addEventListener('pointerdown', e => { if (G.edit) { cur = e.target.closest('#bBlock,#pad,#bKick,#bJump,#bLock'); if (cur) { e.stopPropagation(); e.preventDefault(); } } }, true);
   addEventListener('pointermove', e => { if (G.edit && cur) { SV.set.pos[ori() + cur.id] = [clamp(e.clientX / W, 0, 1), clamp(e.clientY / H, 0, 1)]; layout(); } }); addEventListener('pointerup', () => { if (cur) { cur = null; save(); } }); }
 $('#bPause').onclick = () => pause(true);
 function nextLock() { if (G.noLock) return; const m = G.me; const c = G.sim.fighters.filter(f => f.alive && f.team !== m.team && Math.hypot(f.x - m.x, f.z - m.z) < 16).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z)); if (c.length) G.lock = c[(c.indexOf(G.lock) + 1) % c.length]; }
@@ -5066,15 +5181,16 @@ function playerInput(dt) {
 const CAMS = [[4.1, 2.55, 1.15, 1.25], [6.2, 4.3, .8, 1.0], [8, 10, 0, .4]], _p = new THREE.Vector3(), _l = new THREE.Vector3();
 function camera(dt) {
   const port = H > W; cam.fov = port ? 74 : 58;
-  if (G.state === 'menu') { const f = G.sim.fighters[0], ch = !$('#s-char').hidden, a = ch ? .5 + (G.spin || 0) : .5 + Math.sin(G.time * .22) * .22, wide = W > 700; _p.set(f.x + Math.sin(a) * 3.1, 1.45, f.z + Math.cos(a) * 3.1); const sx = wide ? 1.05 : 0; _l.set(f.x + Math.cos(a) * -sx, port ? .55 : 1.12, f.z + Math.sin(a) * sx); cam.fov = port ? 62 : 46; if (ch) { const d = port ? 4.6 : 3.5; _p.set(f.x + Math.sin(a) * d, port ? 1.2 : 1.35, f.z + Math.cos(a) * d); const q = wide && !port ? .95 : port ? 0 : .8; _l.set(f.x + Math.cos(a) * -q, port ? .1 : 1.02, f.z + Math.sin(a) * q); cam.fov = port ? 52 : 44; } G.cp.copy(_p); G.cl.copy(_l); }
+  if (G.state === 'menu') { const f = G.sim.fighters[0], ch = !$('#s-char').hidden, a = ch ? .5 + (G.spin || 0) : .5 + Math.sin(G.time * .22) * .22, wide = W > 700; const md = f.mt ? 5.2 : 3.1; _p.set(f.x + Math.sin(a) * md, f.mt ? 1.8 : 1.45, f.z + Math.cos(a) * md); const sx = wide ? (f.mt ? 1.7 : 1.05) : 0; _l.set(f.x + Math.cos(a) * -sx, port ? .55 : 1.12, f.z + Math.sin(a) * sx); cam.fov = port ? 62 : 46; if (ch) { const d = (port ? 4.6 : 3.5) * (f.mt ? 1.55 : 1); _p.set(f.x + Math.sin(a) * d, port ? 1.2 : 1.35, f.z + Math.cos(a) * d); const q = (wide && !port ? .95 : port ? 0 : .8) * (f.mt ? 1.5 : 1); _l.set(f.x + Math.cos(a) * -q, port ? .1 : 1.02, f.z + Math.sin(a) * q); cam.fov = port ? 52 : 44; } G.cp.copy(_p); G.cl.copy(_l); }
   else {
     if (G.me.alive) G.view = G.me; else if (G.mode === 'duel' && !G.op && G.me.deadT > 1.6 && (!G.view || !G.view.alive || G.view === G.me)) { const al = G.sim.fighters.filter(f => f.alive && f.team === G.me.team); G.view = al.find(f => !f.ai && !f.bot) || al[0] || G.view; if (G.view) G.camYaw = G.view.yaw; }
-    const m = G.view || G.me, [D, Y, S, L] = CAMS[SV.set.cam], k = port ? 1.12 : 1; let tx = m.x, tz = m.z;
+    let _bk = 0; const m = G.view || G.me, [D, Y, S, L] = CAMS[SV.set.cam], k = port ? 1.12 : 1; let tx = m.x, tz = m.z;
     if (G.lock) { const y = Math.atan2(G.lock.x - m.x, G.lock.z - m.z), d = Math.hypot(G.lock.x - m.x, G.lock.z - m.z); if (d > .5) G.camYaw += angDiff(G.camYaw, y) * (1 - Math.exp(-7 * dt)); G.camPitch += (.1 - G.camPitch) * dt * 3; }
-    const s = Math.sin(G.camYaw), c = Math.cos(G.camYaw), sd = port ? S * .72 : S; let dist = D * k;
+    const s = Math.sin(G.camYaw), c = Math.cos(G.camYaw), sd = port ? S * .72 : S; const mu = G.mup = (G.mup || 0) + ((m.mt ? 1 : 0) - (G.mup || 0)) * (1 - Math.exp(-4 * dt)); let dist = D * k + mu * 1.7;
     for (const o of G.sim.obs) if (o.tall && SV.set.cam < 2) { const ox = o.x - tx, oz = o.z - tz, al = -(ox * s + oz * c), pr = Math.abs(ox * c - oz * s); if (al > 0 && pr < o.r + .3) { const h = al - Math.sqrt((o.r + .3) ** 2 - pr * pr); if (h > 0 && h < dist) dist = Math.max(1.2, h); } }
-    _p.set(tx - s * dist - c * sd, Y * k + G.camPitch * 3, tz - c * dist + s * sd);
-    const f = G.lock ? Math.min(3, Math.hypot(G.lock.x - tx, G.lock.z - tz) * .6) : 3; _l.set(tx + s * f, L - (G.lock ? 0 : G.camPitch * 2), tz + c * f);
+    _p.set(tx - s * dist - c * sd, Y * k + G.camPitch * 3 + m.y * .55 + mu * .95, tz - c * dist + s * sd);
+    if (G.sim.bound.r && _p.y < 5) { const q = Math.hypot(_p.x, _p.z), mx = G.sim.bound.r + 2.1; if (q > mx) { _p.x *= mx / q; _p.z *= mx / q; _bk = Math.min(1, (q - mx) / 2); _p.y += _bk * .55; } } // kamera arena duvarina girmesin
+    const f = _bk && !G.lock ? lerp(3, 2.2, _bk) : G.lock ? Math.min(3, Math.hypot(G.lock.x - tx, G.lock.z - tz) * .6) : 3; _l.set(tx + s * f, L - (G.lock ? 0 : G.camPitch * 2) + m.y * .55 + mu * .75, tz + c * f);
     const e = 1 - Math.exp(-13 * dt); G.cp.lerp(_p, e); G.cl.lerp(_l, e); if (G.cp.distanceTo(_p) > 14) { G.cp.copy(_p); G.cl.copy(_l); }
   }
   cam.position.copy(G.cp); const q = FX.shake * FX.shake * .09; cam.position.x += rnd(-q, q); cam.position.y += rnd(-q, q); cam.lookAt(G.cl); cam.updateProjectionMatrix(); AU.lx = G.me ? G.me.x : 0; AU.lz = G.me ? G.me.z : 0;
@@ -5084,19 +5200,24 @@ function camera(dt) {
 const _s = new THREE.Vector3(); const proj = (x, y, z) => { _s.set(x, y, z).project(cam); return _s.z < 1 && _s.z > -1 ? [(_s.x + 1) / 2 * W, (1 - _s.y) / 2 * H] : null; };
 const SCRA = [Math.PI, 0, -Math.PI / 2, Math.PI / 2]; // ekranda sol sag ust alt
 function wedge(x, y, r, d, w, col, a) { hx.globalAlpha = a; hx.lineCap = 'butt'; hx.strokeStyle = 'rgba(10,12,14,.65)'; hx.lineWidth = w + 3; hx.beginPath(); hx.arc(x, y, r, SCRA[d] - .57, SCRA[d] + .57); hx.stroke(); hx.strokeStyle = col; hx.lineWidth = w; hx.beginPath(); hx.arc(x, y, r, SCRA[d] - .54, SCRA[d] + .54); hx.stroke(); hx.globalAlpha = 1; }
+/* bas ustu can isareti: can azaldikca yukaridan asagi bosalan elmas. Dusman kirmizi, dost yesil */
+function gem(x, y, h, k, foe) {
+  const w = h * .3, t = y - h * .5, m = t + h * .34, b = t + h, path = o => { hx.beginPath(); hx.moveTo(x, t - o); hx.lineTo(x + w + o * .8, m); hx.lineTo(x, b + o * 1.3); hx.lineTo(x - w - o * .8, m); hx.closePath(); };
+  path(1.8); hx.fillStyle = 'rgba(12,12,13,.85)'; hx.fill(); path(0); hx.fillStyle = foe ? '#3a1513' : '#15301a'; hx.fill();
+  hx.save(); path(0); hx.clip(); const y0 = b - h * clamp(k, 0, 1); hx.fillStyle = foe ? '#e02f22' : '#3fbf4c'; hx.fillRect(x - w, y0, w * 2, b - y0); hx.fillStyle = 'rgba(0,0,0,.24)'; hx.fillRect(x, t, w, h); hx.fillStyle = 'rgba(255,255,255,.2)'; hx.beginPath(); hx.moveTo(x, t); hx.lineTo(x, m); hx.lineTo(x - w, m); hx.closePath(); hx.fill(); hx.restore();
+}
 function drawHud(dt) {
   hx.setTransform(hd, 0, 0, hd, 0, 0); hx.clearRect(0, 0, W, H); if (G.state !== 'play' || !G.me) return; const m = G.me; hx.textAlign = 'center';
   if (G.battle) for (const f of G.sim.flags) { const p = proj(f.x, 8.6, f.z); if (!p) continue; const d = Math.hypot(f.x - m.x, f.z - m.z), s = d < 10 ? 0 : 13; if (!s) continue; const py = Math.max(p[1], 118), col = f.owner < 0 ? '#d9d2bf' : TEAM_CSS[f.owner]; hx.fillStyle = 'rgba(12,15,17,.75)'; hx.beginPath(); hx.moveTo(p[0] - s, py - s); hx.lineTo(p[0] + s, py - s); hx.lineTo(p[0] + s, py + 5); hx.lineTo(p[0], py + s + 3); hx.lineTo(p[0] - s, py + 5); hx.closePath(); hx.fill(); hx.strokeStyle = col; hx.lineWidth = 2; hx.stroke(); hx.fillStyle = col; hx.font = '800 15px "Alegreya Sans"'; hx.fillText(f.name, p[0], py + 4); hx.fillStyle = '#e9e4d6'; hx.font = '500 12px "Alegreya Sans"'; hx.fillText(Math.round(d) + ' m', p[0], py + 31); }
-  for (const f of G.sim.fighters) if (f !== m && f.alive && f !== G.lock) { const d = Math.hypot(f.x - m.x, f.z - m.z); if (d > 22) continue; const p = proj(f.x, 2.2, f.z); if (!p) continue; const w = clamp(260 / d, 18, 46); if (NET.role && !f.ai && !f.bot) { hx.fillStyle = '#ece6d6'; hx.font = '800 13px "Alegreya Sans"'; hx.fillText(f.name, p[0], p[1] - 6); } hx.fillStyle = 'rgba(10,12,14,.6)'; hx.fillRect(p[0] - w / 2 - 1, p[1] - 1, w + 2, 5); hx.fillStyle = TEAM_CSS[f.team]; hx.fillRect(p[0] - w / 2, p[1], w * f.hp / f.maxHp, 3); }
+  for (const f of G.sim.fighters) if (f !== m && f.alive) { const d = Math.hypot(f.x - m.x, f.z - m.z); if (d > 26) continue; const p = proj(f.x, (f.mt ? 3 : 2.28) + (f.y || 0), f.z); if (!p) continue; const h = clamp(150 / Math.max(3, cam.position.distanceTo(_s.set(f.x, 2, f.z))), 13, 34); gem(p[0], p[1], h, f.hp / f.maxHp, f.team !== m.team); if ((NET.role && !f.ai && !f.bot) || f === G.lock) { hx.fillStyle = '#ece6d6'; hx.strokeStyle = 'rgba(10,12,14,.75)'; hx.lineWidth = 3; hx.font = '800 13px "Alegreya Sans"'; hx.strokeText(f.name, p[0], p[1] - h * .55 - 5); hx.fillText(f.name, p[0], p[1] - h * .55 - 5); } }
   const L = G.lock && G.lock.alive ? G.lock : null; let cx = W / 2, cy = H * .42, r = Math.min(54, W * .13);
-  if (L) { const p = proj(L.x, 1.25, L.z); if (p) { cx = p[0]; cy = p[1]; const d = Math.max(1.5, cam.position.distanceTo(_s.set(L.x, 1.2, L.z))); r = clamp(H * .42 / d, 34, 64); }
-    if (!G.op) { const n = proj(L.x, 2.25, L.z); if (n) { const w = 74; hx.fillStyle = 'rgba(10,12,14,.7)'; hx.fillRect(n[0] - w / 2 - 1, n[1] - 1, w + 2, 9); hx.fillStyle = TEAM_CSS[L.team]; hx.fillRect(n[0] - w / 2, n[1], w * L.hp / L.maxHp, 4); hx.fillStyle = '#d8b25c'; hx.fillRect(n[0] - w / 2, n[1] + 5, w * L.stam / 100, 2); hx.fillStyle = '#e9e4d6'; hx.font = '500 13px "Alegreya Sans"'; hx.fillText(L.name, n[0], n[1] - 6); } } }
+  if (L) { const p = proj(L.x, L.mt ? 1.9 : 1.25, L.z); if (p) { cx = p[0]; cy = p[1]; const d = Math.max(1.5, cam.position.distanceTo(_s.set(L.x, 1.2, L.z))); r = clamp(H * .42 / d, 34, 64); } }
   /* kilit yokken: kendi halkan ekranda sabit, bakilan rakibin gardi yine gorunur */
   let F = L; if (!L) { let bs = 9; for (const o of G.sim.fighters) if (o.team !== m.team && o.alive) { const d = Math.hypot(o.x - m.x, o.z - m.z), an = Math.abs(angDiff(G.camYaw, Math.atan2(o.x - m.x, o.z - m.z))); if (d < 6 && an < .7 && d + an * 3 < bs) { bs = d + an * 3; F = o; } } }
   /* dis halka rakip (kirmizi vurus, gri gard), ic halka sen */
-  if (SV.set.ind) for (const o of G.sim.fighters) { if (o.team === m.team || !o.alive) continue; const near = Math.hypot(o.x - m.x, o.z - m.z) < o.w.reach + 2; if (o !== F && !(near && o.st === 'wind')) continue; let x = cx, y = cy, q = r + 9; if (o !== L) { const p = proj(o.x, 1.25, o.z); if (!p) continue; x = p[0]; y = p[1]; q = r * .8; }
-    if (o.st === 'wind') { const k = clamp(o.t / o.windDur, 0, 1); wedge(x, y, q + (1 - k) * 12, MIRROR[o.dir], 5 + k * 5, '#ff4a36', .45 + k * .55); } else if (o.st === 'rel') wedge(x, y, q, MIRROR[o.dir], 11, '#ffb09f', 1); else if (o.st === 'block') wedge(x, y, q, MIRROR[o.blockDir], 6, '#c3ccd2', .9); }
-  if (m.alive) { const a = m.st === 'wind' || m.st === 'rel', bl = m.st === 'block'; if (a) wedge(cx, cy, r - 6, m.dir, 5 + m.charge * 5 - m.tired * 7, m.tired > .02 ? (m.tired > .45 ? '#a8574a' : '#d99a5c') : m.charge > .98 ? '#ffd277' : '#f4efe2', 1 - m.tired * .3); else if (bl) wedge(cx, cy, r - 6, m.blockDir, 7, m.blockT < T.parry ? '#ffd277' : '#8fc0e8', 1); else if (L || !isTouch) wedge(cx, cy, r - 6, G.dir, 3, '#f4efe2', .55); }
+  if (SV.set.ind) for (const o of G.sim.fighters) { if (o.team === m.team || !o.alive) continue; const near = Math.hypot(o.x - m.x, o.z - m.z) < o.w.reach + 2; if (o !== F && !(near && o.st === 'wind')) continue; let x = cx, y = cy, q = r + 9; if (o !== L) { const p = proj(o.x, o.mt ? 1.9 : 1.25, o.z); if (!p) continue; x = p[0]; y = p[1]; q = r * .8; }
+    if (o.st === 'wind') { const k = clamp(o.t / o.windDur, 0, 1); wedge(x, y, q + (1 - k) * 12, MIRROR[o.dir], 5 + k * 5, '#ff4a36', .45 + k * .55); } else if (o.st === 'rel') wedge(x, y, q, MIRROR[o.dir], 11, '#ffb09f', 1); else if (o.st === 'block') { if (o.s.cover) for (let d = 0; d < 4; d++) if (gdir(d) !== MIRROR[o.blockDir]) wedge(x, y, q, d, 3, '#c3ccd2', .55); wedge(x, y, q, MIRROR[o.blockDir], 6, '#c3ccd2', .9); if (o.blockDir === 2) wedge(x, y, q, 3, 6, '#c3ccd2', .9); } }
+  if (m.alive) { const a = m.st === 'wind' || m.st === 'rel', bl = m.st === 'block'; if (a) { if (m.st === 'wind') { const c = SCRA[m.dir], h = .54; hx.lineWidth = 4; hx.strokeStyle = 'rgba(244,239,226,.3)'; hx.beginPath(); hx.arc(cx, cy, r - 18, c - h, c + h); hx.stroke(); hx.strokeStyle = m.tired > .02 ? '#d9744c' : '#ffd277'; hx.beginPath(); const u = h * (m.tired > .02 ? 1 - m.tired : m.charge); hx.arc(cx, cy, r - 18, c - u, c + u); hx.stroke(); } wedge(cx, cy, r - 6, m.dir, 5 + m.charge * 5 - m.tired * 7, m.tired > .02 ? (m.tired > .45 ? '#a8574a' : '#d99a5c') : m.charge > .98 ? '#ffd277' : '#f4efe2', 1 - m.tired * .3); } else if (bl) { if (m.s.cover) for (let d = 0; d < 4; d++) if (gdir(d) !== m.blockDir) wedge(cx, cy, r - 6, d, 3, '#8fc0e8', .5); if (m.blockDir === 2) wedge(cx, cy, r - 6, 3, 7, '#8fc0e8', 1); wedge(cx, cy, r - 6, m.blockDir, 7, m.blockT < T.parry ? '#ffd277' : '#8fc0e8', 1); } else if (L || !isTouch) wedge(cx, cy, r - 6, G.dir, 3, '#f4efe2', .55); }
   for (const f of G.floats) { f.t += dt; const p = proj(f.x, f.y + f.t * .7, f.z); if (!p) continue; hx.globalAlpha = clamp(1.6 - f.t * 1.7, 0, 1); hx.font = `800 ${f.big ? 24 : 19}px "Alegreya Sans"`; hx.lineWidth = 4; hx.lineJoin = 'round'; hx.strokeStyle = 'rgba(10,12,14,.8)'; hx.strokeText(f.s, p[0] + f.ox, p[1]); hx.fillStyle = f.c; hx.fillText(f.s, p[0] + f.ox, p[1]); } hx.globalAlpha = 1; G.floats = G.floats.filter(f => f.t < 1);
 }
 function buildScore() {
@@ -5108,7 +5229,7 @@ const duelNeed = () => G.dz ? G.dz.need : 2;
 function dom() {
   const m = G.me, sk = G.mode + G.score + (G.op ? G.op.name : G.mode === 'duel' ? G.sim.fighters.map(f => +f.alive) : '') + duelNeed(); if (sk !== G.scoreKey) { G.scoreKey = sk; buildScore(); }
   const bd = NET.role && (G.phase === 'over' || HD.board || G.paused); $('#board').hidden = !bd; if (bd && G.time - (G.boardT || 0) > .4) { G.boardT = G.time; board(); }
-  $('#hpb').style.transform = `scaleX(${m.hp / m.maxHp})`; $('#stb').style.transform = `scaleX(${m.stam / 100})`; $('#stb').classList.toggle('low', m.stam < 25);
+  $('#hpb').style.transform = `scaleX(${m.hp / m.maxHp})`; $('#stb').style.transform = `scaleX(${m.stam / 100})`; $('#stb').classList.toggle('low', m.stam < 25); $('#hhb').parentElement.hidden = !m.mt; $('#hhb').style.transform = `scaleX(${Math.max(0, m.hh / HORSE.hp)})`;
   if (G.mode === 'duel' && G.op) { $('#fh').style.transform = `scaleX(${G.op.hp / G.op.maxHp})`; $('#fs').style.transform = `scaleX(${G.op.stam / 100})`; }
   if (G.battle) { for (const k of [0, 1]) { $('#t' + k).textContent = Math.ceil(G.battle.tk[k]); $('#b' + k).style.transform = `scaleX(${G.battle.tk[k] / G.battle.max})`; } G.sim.flags.forEach((f, i) => { $('#f' + i).className = f.owner < 0 ? '' : 't' + f.owner; }); }
   const dd = G.mode === 'duel' && !G.op && G.phase === 'fight'; $('#dead').hidden = m.alive || !(G.mode === 'battle' || dd); if (!m.alive && dd) $('#dead').textContent = G.view && G.view !== m ? 'You fell. Watching ' + G.view.name : 'You fell'; if (!m.alive && G.mode === 'battle') $('#dead').textContent = 'You fell. Back in ' + Math.max(1, Math.ceil(m.respawn || 0)) + 's';
@@ -5116,7 +5237,7 @@ function dom() {
 
 /* --- Dongu --- */
 let last = 0, acc = 0, fps = 60, fpsT = 0;
-const freeze = i => { i.mx = i.mz = 0; i.block = i.atk = i.atkEdge = i.kick = false; };
+const freeze = i => { i.mx = i.mz = 0; i.block = i.atk = i.atkEdge = i.kick = i.jump = false; };
 function logic(dt) {
   if (G.state !== 'play' && G.state !== 'end') return;
   if (G.state === 'play') playerInput(dt); else if (G.me) freeze(G.me.inp);
@@ -5154,16 +5275,16 @@ function tick(raw) {
 function show(n) { $$('.scr').forEach(e => e.hidden = e.id !== 's-' + n); $('#play').hidden = n !== 'play' && n !== 'pause'; $('#touch').hidden = !isTouch || (n !== 'play' && n !== 'lay'); G.edit = n === 'lay'; for (const q of ['me', 'bPause', 'banner', 'feed']) $('#' + q).hidden = G.edit; $('#score').hidden = G.edit || G.mode === 'tut'; if (G.edit) $('#play').hidden = false; if (!$('#touch').hidden) layout(); CAP = null; if (n === 'help') controls(); $('#board').hidden = true; if (n === 'online') { $('#nick').value = SV.name; $('#kit').textContent = kitText(); } if (n === 'pause') { $('#pinv').hidden = !NET.code; $('#pquit').textContent = NET.role ? 'Leave room' : 'Main menu'; $('#pt').textContent = NET.role ? (NET.code ? 'Room ' + NET.code : 'Public room') : 'Paused'; $('#pkit').hidden = G.mode === 'tut'; $('#pteam').hidden = G.mode !== 'battle' && (G.mode !== 'duel' || solo()); $('#psetup').hidden = G.mode !== 'duel' || G.foe >= 0 || NET.role === 'client' || (NET.role === 'host' && !NET.code); if (G.me) $('#pteam').textContent = 'Join ' + TEAM_NAME[1 - G.me.team]; } if (n === 'duel') duelList(); if (n === 'setup') setup(); if (n === 'char') chars(); if (n === 'shop') shop(); if (n === 'set') setts(); }
 function pause(v) { if (G.state !== 'play') return; G.paused = v; inputReset(); atkEnd(); show(v ? 'pause' : 'play'); if (v && document.pointerLockElement) document.exitPointerLock(); if (!v && !isTouch) tryLock(); }
 function duelList() { $('#foes').innerHTML = FOES.map((f, i) => `<button class="foeb ${i < SV.beat ? 'won' : ''}" data-i="${i}" ${i > SV.beat ? 'disabled' : ''}><b>${f.name}</b><span>${WEAPONS[f.weapon].name}${f.shield !== 'none' ? ', ' + SHIELDS[f.shield].name.toLowerCase() : ''}</span><em>${i < SV.beat ? 'Defeated' : i > SV.beat ? 'Locked' : 'Challenge'}</em></button>`).join(''); $$('#foes button').forEach(b => b.onclick = () => { AU.play('ui'); startDuel(+b.dataset.i); }); }
-const kitText = () => WEAPONS[SV.weapon].name + (WEAPONS[SV.weapon].two ? '' : ', ' + SHIELDS[SV.shield].name) + ', ' + ARMORS[SV.armor].name;
+const kitText = () => WEAPONS[SV.weapon].name + (WEAPONS[SV.weapon].two ? '' : ', ' + SHIELDS[SV.shield].name) + ', ' + ARMORS[SV.armor].name + (SV.mount === 'horse' ? ', Warhorse' : '');
 function shop() {
   const two = WEAPONS[SV.weapon].two; $('#skit').textContent = G.state === 'play' ? (G.mode === 'duel' ? 'Applies next round' : 'Applies when you respawn') : 'Everything is free to use';
-  const st = (k, d) => k === 'weapon' ? [['Damage', d.dmg / 40], ['Speed', 1 - (d.wind - .36) / .36], ['Reach', (d.reach - 1.5) / 2.1], ['Guard break', d.brk / 1.7]] : k === 'shield' ? [['Cover', d.cover / .8], ['Stamina', 1.1 - d.cost]] : [['Armor', d.red / .36], ['Speed', (d.speed - .8) / .2]];
+  const st = (k, d) => k === 'weapon' ? [['Damage', d.dmg / 40], ['Speed', 1 - (d.wind - .36) / .36], ['Reach', (d.reach - 1.5) / 2.1], ['Shield wear', d.brk / 1.7]] : k === 'shield' ? [['Cover', d.cover / .8], ['Stamina', 1.1 - d.cost]] : k === 'mount' ? [['Speed', d === MOUNTS.horse ? 1 : .42], ['Turning', d === MOUNTS.horse ? .35 : 1]] : [['Armor', d.red / .36], ['Speed', (d.speed - .8) / .2]];
   const card = (k, id, d) => { const on = SV[k] === id, dis = k === 'shield' && two; return `<button class="item ${on && !dis ? 'on' : ''}" data-k="${k}" data-id="${id}" ${dis ? 'disabled' : ''}><b>${d.name}</b><span>${d.note}</span><i>${st(k, d).map(([n, v]) => `<small>${n}<u><q style="width:${clamp(v, .05, 1) * 100}%"></q></u></small>`).join('')}</i><em>${dis ? 'Needs a one-handed weapon' : on ? 'Equipped' : 'Equip'}</em></button>`; };
   const grid = (t, k, T, f) => `<h3>${t}</h3><div class="grid">${Object.entries(T).filter(([, d]) => !f || f(d)).map(([id, d]) => card(k, id, d)).join('')}</div>`;
-  $('#items').innerHTML = grid('Two-handed weapons', 'weapon', WEAPONS, d => d.two) + grid('One-handed weapons', 'weapon', WEAPONS, d => !d.two) + grid('Shields', 'shield', SHIELDS) + grid('Armor', 'armor', ARMORS);
+  $('#items').innerHTML = grid('Two-handed weapons', 'weapon', WEAPONS, d => d.two) + grid('One-handed weapons', 'weapon', WEAPONS, d => !d.two) + grid('Shields', 'shield', SHIELDS) + grid('Armor', 'armor', ARMORS) + grid('Mount', 'mount', MOUNTS);
   $$('#items .item').forEach(b => b.onclick = () => {
-    SV[b.dataset.k] = b.dataset.id; save(); AU.play('clang', .5); const y = $('#items').scrollTop, kit = { weapon: SV.weapon, shield: SV.shield, armor: SV.armor };
-    if (G.state === 'menu') reKit(G.sim.fighters[0], kit); else if (NET.role === 'client') send(NET.host, { t: 'l', w: kit.weapon, s: kit.shield, a: kit.armor }); else if (G.me) G.me.pending = kit;
+    SV[b.dataset.k] = b.dataset.id; save(); AU.play('clang', .5); const y = $('#items').scrollTop, kit = { weapon: SV.weapon, shield: SV.shield, armor: SV.armor, mount: SV.mount };
+    if (G.state === 'menu') menuKit(kit); else if (NET.role === 'client') send(NET.host, { t: 'l', w: kit.weapon, s: kit.shield, a: kit.armor, h: kit.mount }); else if (G.me) G.me.pending = kit;
     shop(); $('#items').scrollTop = y;
   });
 }
@@ -5178,8 +5299,8 @@ function setup() {
 function chars() {
   const L = SV.look, y = $('#charB').scrollTop, hex = c => '#' + c.toString(16).padStart(6, '0');
   $('#charB').innerHTML = `<h3>Style</h3><div class="chips">${Object.keys(PRESET).map(n => `<button data-p="${n}" class="big">${n}</button>`).join('')}<button data-p="?" class="big">Random</button></div>` + LOOKF.map(([, n, o], i) => `<h3>${n}</h3><div class="chips">${o.map((v, j) => Array.isArray(v) && !(i === 6 && !j) ? `<button data-i="${i}" data-j="${j}" class="sw ${L[i] === j ? 'on' : ''}" style="background:${hex(v[0])}" aria-label="${v[1]}" title="${v[1]}"></button>` : `<button data-i="${i}" data-j="${j}" class="${L[i] === j ? 'on' : ''}">${Array.isArray(v) ? v[1] : v}</button>`).join('')}</div>`).join('') + '<p class="hint">Your main color shows in 1v1 duels. Team fights use team colors, but your cape, crest and emblem stay. Armor pieces change with the armor you equip.</p>';
-  $('#charB').scrollTop = y; const up = () => { SV.look = cleanLook(SV.look); save(); AU.play('ui'); const f = G.sim.fighters[0]; if (G.state === 'menu' && f) { f.look = SV.look; reKit(f, { weapon: SV.weapon, shield: SV.shield, armor: SV.armor }); } chars(); };
-  $$('#charB [data-i]').forEach(b => b.onclick = () => { SV.look[+b.dataset.i] = +b.dataset.j; up(); }); $$('#charB [data-p]').forEach(b => b.onclick = () => { SV.look = b.dataset.p === '?' ? randLook().map((v, i) => i === 6 ? Math.random() * 13 | 0 : i === 4 ? Math.random() * 4 | 0 : v) : PRESET[b.dataset.p].slice(); up(); });
+  $('#charB').scrollTop = y; const up = () => { SV.look = cleanLook(SV.look); save(); AU.play('ui'); const f = G.sim.fighters[0]; if (G.state === 'menu' && f) { f.look = SV.look; menuKit({ weapon: SV.weapon, shield: SV.shield, armor: SV.armor, mount: SV.mount }); } chars(); };
+  $$('#charB [data-i]').forEach(b => b.onclick = () => { SV.look[+b.dataset.i] = +b.dataset.j; up(); }); $$('#charB [data-p]').forEach(b => b.onclick = () => { SV.look = b.dataset.p === '?' ? randLook().map((v, i) => i === 6 ? Math.random() * 13 | 0 : i === 4 ? Math.random() * 4 | 0 : v) : PRESET[b.dataset.p].slice(); if (b.dataset.p !== '?') SV.mount = b.dataset.p === 'Cavalry' ? 'horse' : 'none'; if (b.dataset.p === 'Cavalry' && WEAPONS[SV.weapon].two) SV.weapon = 'sword'; up(); });
 }
 { let sx = null; const c = $('#charV'); c.addEventListener('pointerdown', e => { sx = e.clientX; c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', e => { if (sx !== null) { G.spin = (G.spin || 0) - (e.clientX - sx) * .011; sx = e.clientX; } }); for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => sx = null); }
 function setts() {
@@ -5191,10 +5312,10 @@ function controls() {
   const S = SV.set, seg = (k, n, o) => `<div class="opt"><span>${n}</span><div>${o.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${S[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`, y = $('#ctl').scrollTop;
   const inv = seg('inv', isTouch ? 'Swipe right strikes' : 'Mouse right strikes', [[false, 'From the right'], [true, 'Toward the right']]);
   $('#ctl').innerHTML = isTouch
-    ? seg('pad', 'Block control', [[false, 'One button, drag'], [true, 'Four side buttons']]) + inv + seg('lefty', 'Layout', [[false, 'Right-handed'], [true, 'Left-handed']]) + seg('bsize', 'Button size', [[.85, 'Small'], [1, 'Medium'], [1.2, 'Large']]) + `<div class="cbtn"><button class="btn" id="mv">Move buttons</button><button class="btn" id="rst">Reset controls</button></div><h3>How to play</h3><dl>${[['Walk', 'Drag on the ' + (S.lefty ? 'right' : 'left') + ' half, pull further to sprint'], ['Strike', 'Swipe on the other half. Down is a thrust. Hold for a heavy strike'], ['Block', S.pad ? 'Hold the shield button for that side' : 'Hold the shield button and drag it to a side'], ['Boot button', 'Kick, opens a raised guard'], ['Ring button', 'Switch target']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`
+    ? seg('pad', 'Block control', [[false, 'One button, drag'], [true, 'Three side buttons']]) + inv + seg('lefty', 'Layout', [[false, 'Right-handed'], [true, 'Left-handed']]) + seg('bsize', 'Button size', [[.85, 'Small'], [1, 'Medium'], [1.2, 'Large']]) + `<div class="cbtn"><button class="btn" id="mv">Move buttons</button><button class="btn" id="rst">Reset controls</button></div><h3>How to play</h3><dl>${[['Walk', 'Drag on the ' + (S.lefty ? 'right' : 'left') + ' half, pull further to sprint'], ['Strike', 'Swipe on the other half. Down is a thrust. Hold for a heavy strike'], ['Block', S.pad ? 'Hold the shield button for that side' : 'Hold the shield button and drag it to a side'], ['Boot button', 'Kick, opens a raised guard'], ['Arrow button', 'Jump, clears a kick'], ['Ring button', 'Switch target']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`
     : '<p class="hint">Click a control, then press any key, mouse button or wheel. Esc cancels, Backspace clears.</p>' + `<div class="bgrid">${BINDS.map(([t, l]) => `<div><h3>${t}</h3>${l.map(([a, n]) => `<div class="bnd"><span>${n}</span><button data-b="${a}" class="${CAP === a ? 'cap' : ''} ${keyOf(a) ? '' : 'non'}">${CAP === a ? 'Press a key' : esc(keyName(a))}</button></div>`).join('')}</div>`).join('')}</div>` + inv + seg('tl', 'Target lock', [[false, 'Off'], [true, 'On']]) + '<div class="cbtn"><button class="btn" id="rst">Reset controls</button></div>';
-  $('#ctl').innerHTML += `<h3>Fighting</h3><p>The red arc shows which side of your screen the blow comes from. Block that same side. A grey arc is their guard, so strike elsewhere.</p>
-<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise a fresh block on the right side in the last tenth of a second. A guard you already hold only blocks. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike. Run out of stamina and your guard breaks.</p>`;
+  $('#ctl').innerHTML += `<h3>Fighting</h3><p>The red arc shows which side of your screen the blow comes from. The overhead block also stops thrusts, so there are three guards: left, right and high. A shield stops blows from every side. Blocking the correct side costs far less stamina and is the only way to parry. Without a shield you must match the side. Thin grey arcs all around a foe mean a shield guard: kick it open or wear it down.</p>
+<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise a fresh block on the right side in the last tenth of a second. A guard you already hold only blocks. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Cavalry:</b> pick a warhorse in the Armory. The horse turns toward the way you move, sprint makes it gallop, and strikes hit harder the faster you ride. Galloping into foes tramples them. On foot, a thrust strikes the horse itself and cannot be blocked. Spears and pikes bring it down fastest.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike. Blocking on empty stamina lets part of the blow through.</p>`;
   $('#ctl').scrollTop = y;
   $$('#ctl [data-k]').forEach(b => b.onclick = () => { S[b.dataset.k] = JSON.parse(b.dataset.v); if (b.dataset.k === 'lefty') S.pos = {}; if (b.dataset.k === 'tl') { G.noLock = !lockOn(); if (G.noLock) G.lock = null; } save(); AU.play('ui'); controls(); });
   $$('#ctl [data-b]').forEach(b => b.onclick = () => { CAP = b.dataset.b; controls(); });
