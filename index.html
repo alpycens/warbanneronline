@@ -96,7 +96,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;max-width:680px;marg
 <section class="scr pan" id="s-shop" hidden><div class="head"><button class="bk" data-go="back">Back</button><h2>Armory</h2><span class="gold" id="skit"></span></div><div class="sc" id="items"></div></section>
 <section class="scr pan" id="s-set" hidden><div class="head"><button class="bk" data-go="back">Back</button><h2>Settings</h2></div><div class="sc" id="opts"></div></section>
 <section class="scr pan" id="s-help" hidden><div class="head"><button class="bk" data-go="back">Back</button><h2>Controls</h2></div><div class="sc" id="ctl"></div></section>
-<section class="scr" id="s-pause" hidden><h2 id="pt">Paused</h2><div class="two"><button class="row pri" data-go="resume">Resume</button><button class="row" data-go="invite" id="pinv">Invite</button><button class="row" data-go="pshop" id="pkit">Armory</button><button class="row" data-go="phelp">Controls</button><button class="row" data-go="pset">Settings</button><button class="row" data-go="quit" id="pquit">Main menu</button></div></section>
+<section class="scr" id="s-pause" hidden><h2 id="pt">Paused</h2><div class="two"><button class="row pri" data-go="resume">Resume</button><button class="row" data-go="invite" id="pinv">Invite</button><button class="row" data-go="team" id="pteam">Switch team</button><button class="row" data-go="pshop" id="pkit">Armory</button><button class="row" data-go="phelp">Controls</button><button class="row" data-go="pset">Settings</button><button class="row" data-go="quit" id="pquit">Main menu</button></div></section>
 <section class="scr" id="s-lay" hidden><h2>Move buttons</h2><p>Drag each button where you want it.</p><button class="btn pri" data-go="layDone">Done</button></section>
 <section class="scr" id="s-end" hidden><h2 id="endT"></h2><p id="endS"></p><div id="endB"></div></section>
 <div id="nogl" hidden>WebGL is not available in this browser. Try another one.</div>
@@ -3813,15 +3813,15 @@ const DIR_NAMES = ['Left', 'Right', 'Overhead', 'Thrust'];
 /* --- Denge ayarlari: sayilari buradan degistir --- */
 const WEAPONS = {
   sword:    { name: 'Sword',        reach: 2.35, wind: .42, rel: .22, rec: .36, dmg: 24, stam: 12, arc: 1.0, pierce: .10, brk: 1.0, thrust: 1.0,  slash: 1.0, two: false, len: .95, note: 'Balanced and quick' },
-  axe:      { name: 'Battle Axe', reach: 2.15, wind: .48, rel: .22, rec: .42, dmg: 27, stam: 15, arc: 1.0, pierce: .15, brk: 1.55, thrust: .55, slash: 1.0, two: false, len: .78, note: 'Wears shields down' },
-  mace:     { name: 'Mace',        reach: 2.10, wind: .46, rel: .22, rec: .40, dmg: 26, stam: 14, arc: .9,  pierce: .65, brk: 1.3, thrust: .55, slash: 1.0, two: false, len: .72, note: 'Punches through armor' },
-  spear:    { name: 'Spear',       reach: 3.10, wind: .46, rel: .22, rec: .42, dmg: 26, stam: 12, arc: .8,  pierce: .35, brk: 1.0, thrust: 1.15,slash: .72,  two: false, len: 1.55, note: 'Long reach, best on the thrust' },
-  great:    { name: 'Greatsword', reach: 2.90, wind: .56, rel: .25, rec: .48, dmg: 37, stam: 18, arc: 1.25,pierce: .20, brk: 1.5, thrust: 1.0,  slash: 1.0, two: true,  len: 1.35, note: 'Wide sweeps, hits several foes' },
+  axe:      { name: 'Battle Axe', reach: 2.25, wind: .48, rel: .22, rec: .42, dmg: 28, stam: 15, arc: 1.0, pierce: .15, brk: 1.55, thrust: .55, slash: 1.0, two: false, len: .78, note: 'Wears shields down' },
+  mace:     { name: 'Mace',        reach: 2.25, wind: .46, rel: .22, rec: .40, dmg: 26, stam: 14, arc: .9,  pierce: .65, brk: 1.3, thrust: .55, slash: 1.0, two: false, len: .72, note: 'Punches through armor' },
+  spear:    { name: 'Spear',       reach: 3.10, wind: .46, rel: .22, rec: .42, dmg: 24, stam: 12, arc: .8,  pierce: .35, brk: 1.0, thrust: 1.15,slash: .72,  two: false, len: 1.55, note: 'Long reach, best on the thrust' },
+  great:    { name: 'Greatsword', reach: 2.90, wind: .56, rel: .25, rec: .48, dmg: 33, stam: 20, arc: 1.25,pierce: .20, brk: 1.2, thrust: 1.0,  slash: 1.0, two: true,  len: 1.35, note: 'Wide sweeps, hits several foes' },
   halberd:  { name: 'Halberd',        reach: 3.25, wind: .62, rel: .25, rec: .58, dmg: 33, stam: 23, arc: 1.0, pierce: .30, brk: 1.1, thrust: .9,  slash: 1.0, two: true,  len: 1.75, note: 'Heavy cuts from long range', pole: true },
   hammer:   { name: 'Warhammer',  reach: 2.10, wind: .47, rel: .22, rec: .41, dmg: 25, stam: 14, arc: .9,  pierce: .50, brk: 1.6, thrust: .55, slash: 1.0, two: false, len: .74, note: 'Crushes armor and shields', blunt: true },
   greataxe: { name: 'Greataxe', reach: 2.70, wind: .60, rel: .25, rec: .60, dmg: 32, stam: 21, arc: 1.2, pierce: .20, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Wide sweeps that split shields', grip: .36 },
-  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 39, stam: 28, arc: .9,  pierce: .70, brk: 1.4, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes guards and plate, slowest swing', grip: .36, blunt: true },
-  pike:     { name: 'Pike',         reach: 3.60, wind: .58, rel: .24, rec: .54, dmg: 30, stam: 18, arc: .7,  pierce: .40, brk: 1.0, thrust: 1.15,slash: .55, two: true,  len: 2.05, note: 'Longest reach, weak cuts', pole: true }
+  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 38, stam: 28, arc: .9,  pierce: .70, brk: 1.4, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes guards and plate, slowest swing', grip: .36, blunt: true },
+  pike:     { name: 'Pike',         reach: 3.60, wind: .58, rel: .24, rec: .54, dmg: 32, stam: 17, arc: .7,  pierce: .40, brk: 1.0, thrust: 1.15,slash: .55, two: true,  len: 2.05, note: 'Longest reach, weak cuts', pole: true }
 };
 const SHIELDS = {
   none:   { name: 'No Shield',      cover: 0,   cost: 1.0, speed: 1.05, note: 'Weapon guard only, faster feet' },
@@ -3834,7 +3834,7 @@ const ARMORS = {
   mail:  { name: 'Mail',   red: .20, speed: .96, note: 'Balanced' },
   plate: { name: 'Plate',    red: .29, speed: .90, note: 'Heavy protection, slow feet' }
 };
-const T = { parry: .20, parryCd: .55, charge: .70, prime: .55, tire: 1.5, chamber: .26, kickWind: .24, kickRec: .42 };
+const T = { parry: .11, parryCd: .9, charge: .35, prime: .55, tire: 1.5, chamber: .26, kickWind: .24, kickRec: .42 };
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -3893,7 +3893,7 @@ class Fighter {
         if (this.buf > 0 && this.stam >= w.stam * .6) { this.startWind(this.bufDir, sim); break; }
         if (i.block) {
           if (this.st !== 'block') { this.set('block'); this.setGuard(i.blockDir); }
-          else if (i.blockDir !== this.blockDir) this.setGuard(i.blockDir);
+          else if (i.blockDir !== this.blockDir) { this.blockDir = i.blockDir; this.blockT = 9; }  // acik gardda yon degistirmek parry sayilmaz
         } else if (this.st === 'block') this.set('free');
         break;
       case 'wind':
@@ -3906,6 +3906,8 @@ class Fighter {
           this.set('block'); this.setGuard(i.blockDir);
           break;
         }
+        if (this.t < this.windDur && !i.atk) this.tap = true;           // kisa basis: sarjsiz normal vurus
+        if (this.tap) this.charge = 0;
         if (this.t >= this.windDur && (!i.atk || this.force)) {
           this.set('rel', w.rel); this.hitSet = []; this.spend(w.stam * (1 + this.charge * .35));
           sim.ev('whoosh', this, { k: 1 });
@@ -3957,11 +3959,11 @@ class Fighter {
   startWind(d, sim) {
     this.dir = d; this.blockArm = !this.inp.block; this.swing++; this.buf = 0;
     this.windDur = this.w.wind * this.tempo * (this.riposte > 0 ? .6 : this.chain > 0 ? .85 : 1);
-    this.charge = this.tired = 0; this.force = false; this.set('wind'); sim.ev('wind', this);
+    this.charge = this.tired = 0; this.force = this.tap = false; this.set('wind'); sim.ev('wind', this);
   }
-  /* sarj: T.charge surede dolar, T.prime boyunca dolu kalir, sonra T.tire surede zayiflar */
-  hold() { const h = this.t - this.windDur; this.charge = clamp(h / T.charge, 0, 1); this.tired = clamp((h - T.charge - T.prime) / T.tire, 0, 1); }
-  get power() { return 1 + this.charge * .45 - this.tired * .85; }
+  /* sarj: hazirlik sirasinda baslar, hazirlik bitince T.charge surede dolar, T.prime boyunca dolu kalir, sonra T.tire surede zayiflar */
+  hold() { const s = this.windDur * .3, full = this.windDur + T.charge; this.charge = clamp((this.t - s) / (full - s), 0, 1); this.tired = clamp((this.t - full - T.prime) / T.tire, 0, 1); }
+  get power() { return 1 + this.charge * this.charge * .45 - this.tired * .85; }
   chambered() { this.windDur = this.t + .18; this.force = true; this.charge = this.tired = 0; }
   recoil(t) { this.set('rec', t); this.chain = 0; }
   stagger(d) { this.sgN++; this.set('stagger', d); this.buf = 0; }
@@ -3981,7 +3983,7 @@ class Brain {
     if (this.mode === 'dummy') { const p = sim.fighters.find(o => o.isPlayer); if (p) i.yaw = Math.atan2(p.x - f.x, p.z - f.z); i.block = false; return; }
 
     this.retarget -= dt;
-    if (this.retarget <= 0 || !this.target || !this.target.alive) {
+    if (this.retarget <= 0 || !this.target || !this.target.alive || this.target.team === f.team) {
       this.retarget = .5 + Math.random() * .4; let best = null, bd = 1e9;
       for (const o of sim.fighters) if (o.team !== f.team && o.alive) {
         let d = Math.hypot(o.x - f.x, o.z - f.z); if (o === this.target) d -= 1.5; d += sim.engaged(o, f) * 2;
@@ -4017,7 +4019,7 @@ class Brain {
       else if (sim.time >= r.at) {
         const left = r.o.windDur - r.o.t;
         if (r.chamber) { if (f.st === 'free' && left + r.o.w.rel * .38 < .2 && f.stam > 20) { i.atkEdge = true; i.atkDir = r.dir; this.plan = null; this.cd = .5; this.guard = 0; this.react = null; } }
-        else if (!r.parry || left < .06) { this.guard = .4; this.gdir = r.dir; if (f.st === 'wind' && f.t > f.windDur * .7) this.guard = 0; }
+        else if (!r.parry || left + r.o.w.rel * .38 < .095) { this.guard = .4; this.gdir = r.dir; if (f.st === 'wind' && f.t > f.windDur * .7) this.guard = 0; }
       }
     }
     this.guard -= dt; i.block = this.guard > 0; i.blockDir = this.gdir;
@@ -4130,7 +4132,7 @@ class Sim {
     }
     if (d.st === 'block' && front < 1.35) {
       const match = d.blockDir === MIRROR[a.dir];
-      if (match && d.blockT < T.parry + d.lag) {
+      if (match && d.blockT < T.parry + Math.min(.04, d.lag)) {
         a.stagger(.8); a.spend(12); d.riposte = 1.1; d.stam = Math.min(100, d.stam + 14); d.blockT = 9; this.ev('parry', d, { b: a }); return;
       }
       if (match || d.s.cover > 0) {
@@ -4549,7 +4551,7 @@ const AU = {
    4) ONLINE: PeerJS ile oda sahibi yetkili P2P
    Oda sahibi simulasyonu calistirir; digerleri girdi yollar, kendi karakterini tahmin eder.
    ============================================================ */
-const PROTO = 2, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note'];
+const PROTO = 4, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note'];
 const NET = { role: null, kind: null, code: '', peer: null, conns: new Map(), host: null, evq: [], n: { a: 0, k: 0 }, ad: 0, seq: 0, hist: [], rtt: 0, sendT: 0, rosterDirty: false, last: 0, token: 0, lastFlags: '' };
 const num = (v, a, b, d = 0) => { v = +v; return Number.isFinite(v) ? clamp(v, a, b) : d; }, has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const cleanName = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 14) || 'Soldier';
@@ -4631,6 +4633,7 @@ function hostData(c, d) {
     const i = p.f.inp, live2 = G.phase === 'fight' || G.phase === 'done'; p.seq = num(d.q, 0, 1e9); i.mx = num(d.x, -1, 1); i.mz = num(d.z, -1, 1); i.yaw = num(d.y, -1e4, 1e4); const fl = num(d.f, 0, 7) | 0; i.sprint = !!(fl & 1); i.atk = !!(fl & 2); i.block = !!(fl & 4); i.blockDir = num(d.b, 0, 3) | 0; p.f.lag = num(d.r, 0, .1);
     const a = num(d.a, 0, 1e9), k = num(d.k, 0, 1e9); if (live2 && a > p.a) { i.atkEdge = true; i.atkDir = num(d.e, 0, 3) | 0; } if (live2 && k > p.k) i.kick = true; p.a = a; p.k = k;
   } else if (d.t === 'l') p.f.pending = cleanKit(d);
+  else if (d.t === 'tm') { if (!switchTeam(p.f)) send(c, { t: 'n', s: TEAM_WAIT }); }
   else if (d.t === 'bye') drop(c);
 }
 function drop(c) {
@@ -4662,13 +4665,14 @@ function applyRoster(r) {
   for (const q of r.slice(0, 32)) {
     const id = num(q[0], 1, 1e9), kit = cleanKit({ w: q[3], s: q[4], a: q[5] }), name = cleanName(q[1]); ids.add(id); let f = G.sim.fighters.find(o => o.id === id);
     if (!f) { f = addF(Object.assign({ name, team: q[2] ? 1 : 0, look: num(q[6], 0, 20) | 0, isPlayer: true, hp: num(q[8], 1, 999, 100) }, kit)); f.id = id; f.bot = !!q[7]; f.spN = -1; }
+    else if (f.team !== (q[2] ? 1 : 0)) { f.team = q[2] ? 1 : 0; reKit(f, kit); if (G.lock && G.lock.team === (G.me && G.me.team)) G.lock = null; }
     else if (f.wk !== kit.weapon || f.sk !== (f.w.two && WEAPONS[kit.weapon].two ? 'none' : kit.shield) || f.ak !== kit.armor) reKit(f, kit);
     if (id === NET.you) G.me = f;
   }
   for (const f of [...G.sim.fighters]) if (!ids.has(f.id)) removeF(f); if (G.mode === 'duel') G.op = G.sim.fighters.find(f => f !== G.me) || G.op; G.scoreKey = '';
 }
 function clientData(d) {
-  NET.last = performance.now(); if (d.t === 'bye') { lost('The host closed the room.'); return; } if (d.t === 'r') { applyRoster(d.r); return; } if (d.t !== 's' || !G.sim || !Array.isArray(d.f)) return;
+  NET.last = performance.now(); if (d.t === 'bye') { lost('The host closed the room.'); return; } if (d.t === 'r') { applyRoster(d.r); return; } if (d.t === 'n') { note(String(d.s).slice(0, 80)); return; } if (d.t !== 's' || !G.sim || !Array.isArray(d.f)) return;
   if (['count', 'fight', 'done', 'over'].includes(d.p)) G.phase = d.p; G.phaseT = num(d.u, 0, 99); if (Array.isArray(d.o)) G.score = [num(d.o[0], 0, 99), num(d.o[1], 0, 99)];
   if (G.battle && Array.isArray(d.k)) G.battle.tk = [num(d.k[0], 0, 9999), num(d.k[1], 0, 9999)]; if (G.sim.flags && Array.isArray(d.g)) d.g.forEach((g, i) => { const o = G.sim.flags[i]; if (o) { o.owner = num(g[0], -1, 1) | 0; o.cap = num(g[1], -1, 1); } });
   const h = NET.hist.find(o => o.q === d.q); if (h) NET.rtt += (Math.min(1, (NET.last - h.at) / 1000) - NET.rtt) * .1;
@@ -4734,7 +4738,7 @@ const DIFF = { easy: [.14, 1.4], normal: [.42, 1.16], hard: [.76, 1] };
 /* --- Kayit --- */
 const KEY = 'warbanner_v1';
 const SV = { name: 'Knight' + (100 + Math.random() * 900 | 0), weapon: 'sword', shield: 'round', armor: 'cloth', beat: 0, tut: false, kills: 0,
-  set: { diff: 'normal', size: 5, ind: true, auto: false, cam: 0, sens: 1, vol: .7, blood: true, hi: true, keys: {}, pad: false, lefty: false, bsize: 1, inv: false, pos: {} } };
+  set: { diff: 'normal', size: 5, ind: true, auto: false, cam: 0, sens: 1, vol: .7, blood: true, hi: true, keys: {}, pad: false, lefty: false, bsize: 1, inv: false, tl: false, pos: {} } };
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { const s = Object.assign({}, SV.set, d.set); Object.assign(SV, d); SV.set = s; for (const k of ['keys', 'pos']) if (!s[k] || typeof s[k] !== 'object') s[k] = {}; } } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) { } };
 
@@ -4769,7 +4773,7 @@ function startDuel(i) {
 }
 function roundStart() {
   respawnF(G.op, { x: 0, z: 4.5, yaw: Math.PI }); respawnF(G.me, { x: 0, z: -4.5, yaw: 0 });
-  G.camYaw = 0; G.lock = G.op; G.phase = 'count'; G.phaseT = 2.6; emit({ type: 'round', n: G.score[0] + G.score[1] + 1 });
+  G.camYaw = 0; G.lock = G.noLock ? null : G.op; G.phase = 'count'; G.phaseT = 2.6; emit({ type: 'round', n: G.score[0] + G.score[1] + 1 });
 }
 function startBattle() {
   clearWorld(); G.mode = 'battle'; World.show('field'); const M = World.maps.field, n = SV.set.size;
@@ -4780,8 +4784,17 @@ function startBattle() {
 }
 const mkFlags = () => World.maps.field.flags.map(f => ({ x: f.x, z: f.z, name: f.name, r: 6, cap: 0, owner: -1, n: [0, 0] }));
 const pick = a => a[Math.random() * a.length | 0];
+/* takim degistir: karsi takimdaki bir botla yer degisir */
+const TEAM_WAIT = 'That team has no free slot, or you switched a moment ago.';
+function switchTeam(f) {
+  if (G.mode !== 'battle' || G.phase !== 'fight' || G.time - (f.swT || -99) < 8) return false;
+  const old = f.team, b = G.sim.fighters.find(o => o.ai && o.team !== old); if (!b) return false;
+  removeF(b); f.team = 1 - old; f.swT = G.time; reKit(f, f.pending || { weapon: f.wk, shield: f.sk, armor: f.ak }); f.pending = null; respawnF(f, spawnPt(f.team)); addF(botKit(old)); NET.rosterDirty = true;
+  emit({ type: 'note', s: f.name + ' joined the ' + TEAM_NAME[f.team] }); return true;
+}
+function askTeam() { if (NET.role === 'client') send(NET.host, { t: 'tm' }); else if (!switchTeam(G.me)) note(TEAM_WAIT); pause(false); }
 function botKit(t) {
-  const [s, tp] = t && !NET.role ? DIFF[SV.set.diff] : [.42, 1.12], used = G.sim.fighters.map(f => f.name);
+  const [s, tp] = t !== G.me.team && !NET.role ? DIFF[SV.set.diff] : [.42, 1.12], used = G.sim.fighters.map(f => f.name);
   return Object.assign({ name: pick(BOTN.filter(n => !used.includes(n))) || 'Soldier', team: t, weapon: pick(Object.keys(WEAPONS)), shield: pick(['round', 'heater', 'kite']), armor: pick(['cloth', 'cloth', 'mail', 'mail', 'plate']), skill: clamp(s + rnd(-.13, .13), 0, 1), tempo: tp, look: Math.random() * 7 | 0 }, spawnPt(t));
 }
 function newBattle() { // online: savas bitince ayni odada yenisi
@@ -4793,7 +4806,7 @@ const TUT = [
   { t: 'Strike from all four sides', d: () => isTouch ? 'Swipe left, right, up or down on the right half. Down is a thrust.' : `Move the mouse in a direction and press ${keyName('atk')}. Down is a thrust. Direct keys: ${['aL', 'aR', 'aU', 'aD'].map(keyName).join(', ')}.`, ai: 'dummy', n: 4 },
   { t: 'Heavy strike', d: () => isTouch ? 'Swipe and keep your finger down. Release while your arc is gold. Hold too long and the blow weakens.' : `Hold ${keyName('atk')} and release while your arc is gold. Hold too long and the blow weakens.`, ai: 'dummy', n: 2 },
   { t: 'Block', d: () => isTouch ? (SV.set.pad ? 'Hold the shield button on the same side as the red arc.' : 'Hold the shield button and drag it toward the red arc.') : `Hold ${keyName('blk')} and move the mouse toward the red arc. Direct keys: ${['bL', 'bR', 'bU', 'bD'].map(keyName).join(', ')}.`, ai: 'slow', n: 3 },
-  { t: 'Parry', d: () => 'Raise the correct block just before the blow lands. Your foe staggers and your counter comes faster.', ai: 'slow', n: 2 },
+  { t: 'Parry', d: () => 'Keep your guard down, then raise the correct block right as the blade comes at you. A guard already up only blocks.', ai: 'slow', n: 2 },
   { t: 'Chamber', d: () => 'As the blow comes in, start your own strike from the side of the red arc. You catch his blade and strike at once.', ai: 'slow', n: 2 },
   { t: 'Feint', d: () => 'Block while winding up a strike. The strike is cancelled and your foe defends thin air.', ai: 'dummy', n: 2 },
   { t: 'Open a guard', d: () => isTouch ? 'Step close while the master blocks and press the kick button.' : 'Step close while the master blocks and kick with ' + keyName('kick') + '.', ai: 'turtle', n: 2 }
@@ -4807,7 +4820,8 @@ function tutHit() {
   const t = G.tut; t.c++; tutUI();
   if (t.c >= TUT[t.i].n && !t.wait) { t.wait = true; AU.play('ui'); setTimeout(() => { if (G.tut !== t) return; t.wait = false; t.i++; t.c = 0; t.set.clear(); if (t.i >= TUT.length) { SV.tut = true; save(); t.i = TUT.length - 1; finish('Trained', 'You are ready to duel.', [['Start the ladder', () => startDuel(0)]]); return; } G.op.ai.mode = TUT[t.i].ai; G.op.ai.guard = 0; G.op.hp = G.op.maxHp; G.me.hp = G.me.maxHp; tutUI(); }, 700); }
 }
-function play() { G.state = 'play'; G.paused = false; show('play'); $('#tut').hidden = G.mode !== 'tut'; $('#score').hidden = G.mode === 'tut'; $('#feed').innerHTML = ''; G.scoreKey = ''; acc = 0; inputReset(); AU.start(); buildScore(); if (!isTouch) tryLock(); }
+const lockOn = () => isTouch || SV.set.tl; // farede hedef kilidi istege bagli
+function play() { G.noLock = !lockOn(); if (G.noLock) G.lock = null; G.state = 'play'; G.paused = false; show('play'); $('#tut').hidden = G.mode !== 'tut'; $('#score').hidden = G.mode === 'tut'; $('#feed').innerHTML = ''; G.scoreKey = ''; acc = 0; inputReset(); AU.start(); buildScore(); if (!isTouch) tryLock(); }
 function finish(title, sub, extra) {
   G.state = 'end'; if (document.pointerLockElement) document.exitPointerLock();
   $('#endT').textContent = title; $('#endS').textContent = sub; const b = $('#endB'); b.innerHTML = '';
@@ -4857,7 +4871,8 @@ let bT; function banner(a, b, ms) { const e = $('#banner'); e.innerHTML = '<b></
 const HD = {}, DB = [], MS = { x: 0, y: 0 }, TJ = { x: 0, y: 0, id: null, run: false }, TS = { id: null }, TB = { on: false, dir: 1 };
 function inputReset() { for (const k in HD) HD[k] = false; DB.length = 0; $$('#pad .on').forEach(e => e.classList.remove('on')); TJ.x = TJ.y = 0; TJ.id = TS.id = null; TJ.run = false; TB.on = false; $('#stick').hidden = true; }
 const live = () => G.state === 'play' && !G.paused && G.me;
-function tryLock() { try { const p = cvs.requestPointerLock && cvs.requestPointerLock(); if (p && p.catch) p.catch(() => { }); } catch (e) { } }
+/* Esc'ten hemen sonra tarayici imleci kilitlemeyi reddedebilir; bir kez daha dene */
+function tryLock(again) { try { const p = cvs.requestPointerLock && cvs.requestPointerLock(); if (p && p.catch) p.catch(() => { if (!again) setTimeout(() => { if (live() && !document.pointerLockElement) tryLock(true); }, 1300); }); } catch (e) { } }
 const atkStart = (d, keep) => { if (!live()) return; if (!keep) G.dir = d; const i = G.me.inp; i.atkDir = d; i.atkEdge = true; i.atk = true; NET.n.a++; NET.ad = d; }, doKick = () => { G.me.inp.kick = true; NET.n.k++; }, atkEnd = () => { if (G.me) G.me.inp.atk = false; };
 /* --- Tus atamalari: hepsi Controls ekranindan degistirilebilir --- */
 const BINDS = [
@@ -4865,7 +4880,7 @@ const BINDS = [
   ['Direct strikes', [['aL', 'Strike from left', 'ArrowLeft'], ['aR', 'Strike from right', 'ArrowRight'], ['aU', 'Strike overhead', 'ArrowUp'], ['aD', 'Thrust', 'ArrowDown']]],
   ['Mouse-aimed', [['atk', 'Strike chosen side', 'Mouse0'], ['blk', 'Block chosen side', 'Mouse2'], ['kick', 'Kick', 'KeyF']]],
   ['Movement', [['fwd', 'Forward', 'KeyW'], ['back', 'Back', 'KeyS'], ['left', 'Left', 'KeyA'], ['right', 'Right', 'KeyD'], ['sprint', 'Sprint', 'ShiftLeft']]],
-  ['Other', [['target', 'Switch target', 'KeyQ'], ['lock', 'Lock on or off', 'KeyR'], ['cam', 'Change camera', 'KeyV'], ['board', 'Online scoreboard', 'Tab']]]
+  ['Other', [['target', 'Switch target', ''], ['lock', 'Lock on or off', ''], ['cam', 'Change camera', 'KeyV'], ['board', 'Online scoreboard', 'Tab']]]
 ];
 const ALLB = BINDS.flatMap(g => g[1]), keyOf = a => { const k = SV.set.keys[a]; return typeof k === 'string' ? k : ALLB.find(b => b[0] === a)[2]; };
 const KN = { Mouse0: 'Left Mouse', Mouse1: 'Middle Mouse', Mouse2: 'Right Mouse', Mouse3: 'Mouse 4', Mouse4: 'Mouse 5', WheelUp: 'Wheel Up', WheelDown: 'Wheel Down', ArrowLeft: 'Left Arrow', ArrowRight: 'Right Arrow', ArrowUp: 'Up Arrow', ArrowDown: 'Down Arrow', ShiftLeft: 'Left Shift', ShiftRight: 'Right Shift', ControlLeft: 'Left Ctrl', ControlRight: 'Right Ctrl', AltLeft: 'Left Alt', AltRight: 'Right Alt' };
@@ -4892,8 +4907,9 @@ addEventListener('mousedown', e => { if (CAP) { e.preventDefault(); e.stopPropag
 let CAPM = false; addEventListener('click', e => { if (CAPM) { CAPM = false; e.preventDefault(); e.stopPropagation(); } }, true); addEventListener('mouseup', () => setTimeout(() => CAPM = false, 0));
 let whT = 0; addEventListener('wheel', e => { const c = e.deltaY < 0 ? 'WheelUp' : 'WheelDown'; if (CAP) { bindTo(c); return; } if (!live() || performance.now() - whT < 140) return; whT = performance.now(); if (press(c)) release(c); }, { passive: true });
 addEventListener('blur', () => { inputReset(); atkEnd(); });
-function gesture(dx, dy) { MS.x = MS.x * .72 + dx; MS.y = MS.y * .72 + dy; if (Math.hypot(MS.x, MS.y) > 9) G.dir = Math.abs(MS.x) > Math.abs(MS.y) * 1.1 ? (MS.x > 0 ? 1 : 0) : (MS.y < 0 ? 2 : 3); }
-addEventListener('mousemove', e => { if (!live() || isTouch) return; gesture(e.movementX, e.movementY); if (!G.lock) { G.camYaw -= e.movementX * .0026 * SV.set.sens; G.camPitch = clamp(G.camPitch + e.movementY * .0018 * SV.set.sens, -.25, .6); } });
+/* yon: son ~0.1 sn'deki toplam hareket. Zamana bagli, fare hizindan (125-8000 Hz) etkilenmez */
+function gesture(dx, dy) { const n = performance.now(), k = Math.exp(-(n - (MS.at || 0)) / 110); MS.at = n; MS.x = MS.x * k + dx; MS.y = MS.y * k + dy; if (Math.hypot(MS.x, MS.y) > 14) G.dir = Math.abs(MS.x) > Math.abs(MS.y) * 1.1 ? (MS.x > 0 ? 1 : 0) : (MS.y < 0 ? 2 : 3); }
+addEventListener('mousemove', e => { if (!live() || isTouch || Math.abs(e.movementX) > 350 || Math.abs(e.movementY) > 350) return; gesture(e.movementX, e.movementY); if (!G.lock) { G.camYaw -= e.movementX * .0026 * SV.set.sens; G.camPitch = clamp(G.camPitch + e.movementY * .0018 * SV.set.sens, -.25, .6); } });
 cvs.addEventListener('mousedown', e => { if (!live() || isTouch) return; AU.start(); if (!document.pointerLockElement) tryLock(); e.preventDefault(); press('Mouse' + e.button); });
 addEventListener('mouseup', e => { if (isTouch) return; if (e.button > 2) e.preventDefault(); release('Mouse' + e.button); });
 addEventListener('contextmenu', e => e.preventDefault());
@@ -4934,7 +4950,7 @@ addEventListener('resize', layout);
 { let cur = null; const T0 = $('#touch'); T0.addEventListener('pointerdown', e => { if (G.edit) { cur = e.target.closest('#bBlock,#pad,#bKick,#bLock'); if (cur) { e.stopPropagation(); e.preventDefault(); } } }, true);
   addEventListener('pointermove', e => { if (G.edit && cur) { SV.set.pos[ori() + cur.id] = [clamp(e.clientX / W, 0, 1), clamp(e.clientY / H, 0, 1)]; layout(); } }); addEventListener('pointerup', () => { if (cur) { cur = null; save(); } }); }
 $('#bPause').onclick = () => pause(true);
-function nextLock() { const m = G.me; G.noLock = false; const c = G.sim.fighters.filter(f => f.alive && f.team !== m.team && Math.hypot(f.x - m.x, f.z - m.z) < 16).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z)); if (c.length) G.lock = c[(c.indexOf(G.lock) + 1) % c.length]; }
+function nextLock() { if (G.noLock) return; const m = G.me; const c = G.sim.fighters.filter(f => f.alive && f.team !== m.team && Math.hypot(f.x - m.x, f.z - m.z) < 16).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z)); if (c.length) G.lock = c[(c.indexOf(G.lock) + 1) % c.length]; }
 function camMode() { SV.set.cam = (SV.set.cam + 1) % 3; save(); }
 
 function threat() { let best = null, bt = 9; const m = G.me; for (const o of G.sim.fighters) if (o.team !== m.team && (o.st === 'wind' || (o.st === 'rel' && o.t < o.w.rel * .5)) && Math.hypot(o.x - m.x, o.z - m.z) < o.w.reach + 1.4 && Math.abs(angDiff(o.yaw, Math.atan2(m.x - o.x, m.z - o.z))) < .9) { const l = o.st === 'rel' ? 0 : o.windDur - o.t; if (l < bt) { bt = l; best = o; } } return best; }
@@ -4948,7 +4964,7 @@ function playerInput(dt) {
   if (G.lock && (!G.lock.alive || Math.hypot(G.lock.x - m.x, G.lock.z - m.z) > (G.mode === 'battle' ? 13 : 99))) G.lock = null;
   if (!G.lock && !G.noLock && m.alive) { let bd = 9; for (const f of G.sim.fighters) if (f.team !== m.team && f.alive) { let d = Math.hypot(f.x - m.x, f.z - m.z); if (d < bd) { bd = d; G.lock = f; } } }
   const mv = Math.hypot(i.mx, i.mz), fight = m.st === 'wind' || m.st === 'rel' || m.st === 'block' || i.block;
-  if (G.lock && !(i.sprint && mv > .5 && !fight)) i.yaw = Math.atan2(G.lock.x - m.x, G.lock.z - m.z); else if (fight) i.yaw = G.camYaw; else if (mv > .1) i.yaw = Math.atan2(i.mx, i.mz);
+  if (G.lock && !(i.sprint && mv > .5 && !fight)) i.yaw = Math.atan2(G.lock.x - m.x, G.lock.z - m.z); else if (fight || (!isTouch && !(i.sprint && mv > .5))) i.yaw = G.camYaw; else if (mv > .1) i.yaw = Math.atan2(i.mx, i.mz);
   if (!G.lock && TJ.id !== null && TS.id === null) G.camYaw -= TJ.x * dt * 1.3;
 }
 
@@ -4980,10 +4996,12 @@ function drawHud(dt) {
   const L = G.lock && G.lock.alive ? G.lock : null; let cx = W / 2, cy = H * .42, r = Math.min(54, W * .13);
   if (L) { const p = proj(L.x, 1.25, L.z); if (p) { cx = p[0]; cy = p[1]; const d = Math.max(1.5, cam.position.distanceTo(_s.set(L.x, 1.2, L.z))); r = clamp(H * .42 / d, 34, 64); }
     if (G.mode === 'battle') { const n = proj(L.x, 2.25, L.z); if (n) { const w = 74; hx.fillStyle = 'rgba(10,12,14,.7)'; hx.fillRect(n[0] - w / 2 - 1, n[1] - 1, w + 2, 9); hx.fillStyle = TEAM_CSS[L.team]; hx.fillRect(n[0] - w / 2, n[1], w * L.hp / L.maxHp, 4); hx.fillStyle = '#d8b25c'; hx.fillRect(n[0] - w / 2, n[1] + 5, w * L.stam / 100, 2); hx.fillStyle = '#e9e4d6'; hx.font = '500 13px "Alegreya Sans"'; hx.fillText(L.name, n[0], n[1] - 6); } } }
+  /* kilit yokken: kendi halkan ekranda sabit, bakilan rakibin gardi yine gorunur */
+  let F = L; if (!L) { let bs = 9; for (const o of G.sim.fighters) if (o.team !== m.team && o.alive) { const d = Math.hypot(o.x - m.x, o.z - m.z), an = Math.abs(angDiff(G.camYaw, Math.atan2(o.x - m.x, o.z - m.z))); if (d < 6 && an < .7 && d + an * 3 < bs) { bs = d + an * 3; F = o; } } }
   /* dis halka rakip (kirmizi vurus, gri gard), ic halka sen */
-  if (SV.set.ind) for (const o of G.sim.fighters) { if (o.team === m.team || !o.alive) continue; const near = Math.hypot(o.x - m.x, o.z - m.z) < o.w.reach + 2; if (o !== L && !(near && o.st === 'wind')) continue; let x = cx, y = cy, q = r + 9; if (o !== L) { const p = proj(o.x, 1.25, o.z); if (!p) continue; x = p[0]; y = p[1]; q = r * .8; }
+  if (SV.set.ind) for (const o of G.sim.fighters) { if (o.team === m.team || !o.alive) continue; const near = Math.hypot(o.x - m.x, o.z - m.z) < o.w.reach + 2; if (o !== F && !(near && o.st === 'wind')) continue; let x = cx, y = cy, q = r + 9; if (o !== L) { const p = proj(o.x, 1.25, o.z); if (!p) continue; x = p[0]; y = p[1]; q = r * .8; }
     if (o.st === 'wind') { const k = clamp(o.t / o.windDur, 0, 1); wedge(x, y, q + (1 - k) * 12, MIRROR[o.dir], 5 + k * 5, '#ff4a36', .45 + k * .55); } else if (o.st === 'rel') wedge(x, y, q, MIRROR[o.dir], 11, '#ffb09f', 1); else if (o.st === 'block') wedge(x, y, q, MIRROR[o.blockDir], 6, '#c3ccd2', .9); }
-  if (m.alive) { const a = m.st === 'wind' || m.st === 'rel', bl = m.st === 'block'; if (a) wedge(cx, cy, r - 6, m.dir, 5 + m.charge * 5 - m.tired * 7, m.tired > .02 ? (m.tired > .45 ? '#a8574a' : '#d99a5c') : m.charge > .98 ? '#ffd277' : '#f4efe2', 1 - m.tired * .3); else if (bl) wedge(cx, cy, r - 6, m.blockDir, 7, m.blockT < T.parry ? '#ffd277' : '#8fc0e8', 1); else if (L) wedge(cx, cy, r - 6, G.dir, 3, '#f4efe2', .55); }
+  if (m.alive) { const a = m.st === 'wind' || m.st === 'rel', bl = m.st === 'block'; if (a) wedge(cx, cy, r - 6, m.dir, 5 + m.charge * 5 - m.tired * 7, m.tired > .02 ? (m.tired > .45 ? '#a8574a' : '#d99a5c') : m.charge > .98 ? '#ffd277' : '#f4efe2', 1 - m.tired * .3); else if (bl) wedge(cx, cy, r - 6, m.blockDir, 7, m.blockT < T.parry ? '#ffd277' : '#8fc0e8', 1); else if (L || !isTouch) wedge(cx, cy, r - 6, G.dir, 3, '#f4efe2', .55); }
   for (const f of G.floats) { f.t += dt; const p = proj(f.x, f.y + f.t * .7, f.z); if (!p) continue; hx.globalAlpha = clamp(1.6 - f.t * 1.7, 0, 1); hx.font = `800 ${f.big ? 24 : 19}px "Alegreya Sans"`; hx.lineWidth = 4; hx.lineJoin = 'round'; hx.strokeStyle = 'rgba(10,12,14,.8)'; hx.strokeText(f.s, p[0] + f.ox, p[1]); hx.fillStyle = f.c; hx.fillText(f.s, p[0] + f.ox, p[1]); } hx.globalAlpha = 1; G.floats = G.floats.filter(f => f.t < 1);
 }
 function buildScore() {
@@ -5022,7 +5040,7 @@ function logic(dt) {
     for (const f of G.sim.fighters) if (!f.alive) { f.respawn -= dt; if (f.respawn <= 0) respawnF(f, spawnPt(f.team)); }
     if (G.battle.over !== null) {
       if (NET.role) { G.phase = 'over'; G.phaseT = 9; emit({ type: 'win', team: G.battle.over }); return; }
-      const w = G.battle.over === 0; World.crowd.hype = 0; AU.play('horn'); finish(w ? 'Victory' : 'Defeat', `You felled ${G.me.kills} and died ${G.me.deaths} times.`, [['Fight again', startBattle]]);
+      const w = G.battle.over === G.me.team; World.crowd.hype = 0; AU.play('horn'); finish(w ? 'Victory' : 'Defeat', `You felled ${G.me.kills} and died ${G.me.deaths} times.`, [['Fight again', startBattle]]);
     }
   }
 }
@@ -5038,7 +5056,7 @@ function tick(raw) {
 }
 
 /* --- Menuler --- */
-function show(n) { $$('.scr').forEach(e => e.hidden = e.id !== 's-' + n); $('#play').hidden = n !== 'play' && n !== 'pause'; $('#touch').hidden = !isTouch || (n !== 'play' && n !== 'lay'); G.edit = n === 'lay'; for (const q of ['me', 'bPause', 'banner', 'feed']) $('#' + q).hidden = G.edit; $('#score').hidden = G.edit || G.mode === 'tut'; if (G.edit) $('#play').hidden = false; if (!$('#touch').hidden) layout(); CAP = null; if (n === 'help') controls(); $('#board').hidden = true; if (n === 'online') { $('#nick').value = SV.name; $('#kit').textContent = kitText(); } if (n === 'pause') { $('#pinv').hidden = !NET.code; $('#pquit').textContent = NET.role ? 'Leave room' : 'Main menu'; $('#pt').textContent = NET.role ? (NET.code ? 'Room ' + NET.code : 'Public room') : 'Paused'; $('#pkit').hidden = G.mode === 'tut'; } if (n === 'duel') duelList(); if (n === 'shop') shop(); if (n === 'set') setts(); }
+function show(n) { $$('.scr').forEach(e => e.hidden = e.id !== 's-' + n); $('#play').hidden = n !== 'play' && n !== 'pause'; $('#touch').hidden = !isTouch || (n !== 'play' && n !== 'lay'); G.edit = n === 'lay'; for (const q of ['me', 'bPause', 'banner', 'feed']) $('#' + q).hidden = G.edit; $('#score').hidden = G.edit || G.mode === 'tut'; if (G.edit) $('#play').hidden = false; if (!$('#touch').hidden) layout(); CAP = null; if (n === 'help') controls(); $('#board').hidden = true; if (n === 'online') { $('#nick').value = SV.name; $('#kit').textContent = kitText(); } if (n === 'pause') { $('#pinv').hidden = !NET.code; $('#pquit').textContent = NET.role ? 'Leave room' : 'Main menu'; $('#pt').textContent = NET.role ? (NET.code ? 'Room ' + NET.code : 'Public room') : 'Paused'; $('#pkit').hidden = G.mode === 'tut'; $('#pteam').hidden = G.mode !== 'battle'; if (G.me) $('#pteam').textContent = 'Join ' + TEAM_NAME[1 - G.me.team]; } if (n === 'duel') duelList(); if (n === 'shop') shop(); if (n === 'set') setts(); }
 function pause(v) { if (G.state !== 'play') return; G.paused = v; inputReset(); atkEnd(); show(v ? 'pause' : 'play'); if (v && document.pointerLockElement) document.exitPointerLock(); if (!v && !isTouch) tryLock(); }
 function duelList() { $('#foes').innerHTML = FOES.map((f, i) => `<button class="foeb ${i < SV.beat ? 'won' : ''}" data-i="${i}" ${i > SV.beat ? 'disabled' : ''}><b>${f.name}</b><span>${WEAPONS[f.weapon].name}${f.shield !== 'none' ? ', ' + SHIELDS[f.shield].name.toLowerCase() : ''}</span><em>${i < SV.beat ? 'Defeated' : i > SV.beat ? 'Locked' : 'Challenge'}</em></button>`).join(''); $$('#foes button').forEach(b => b.onclick = () => { AU.play('ui'); startDuel(+b.dataset.i); }); }
 const kitText = () => WEAPONS[SV.weapon].name + (WEAPONS[SV.weapon].two ? '' : ', ' + SHIELDS[SV.shield].name) + ', ' + ARMORS[SV.armor].name;
@@ -5064,20 +5082,20 @@ function controls() {
   const inv = seg('inv', isTouch ? 'Swipe right strikes' : 'Mouse right strikes', [[false, 'From the right'], [true, 'Toward the right']]);
   $('#ctl').innerHTML = isTouch
     ? seg('pad', 'Block control', [[false, 'One button, drag'], [true, 'Four side buttons']]) + inv + seg('lefty', 'Layout', [[false, 'Right-handed'], [true, 'Left-handed']]) + seg('bsize', 'Button size', [[.85, 'Small'], [1, 'Medium'], [1.2, 'Large']]) + `<div class="cbtn"><button class="btn" id="mv">Move buttons</button><button class="btn" id="rst">Reset controls</button></div><h3>How to play</h3><dl>${[['Walk', 'Drag on the ' + (S.lefty ? 'right' : 'left') + ' half, pull further to sprint'], ['Strike', 'Swipe on the other half. Down is a thrust. Hold for a heavy strike'], ['Block', S.pad ? 'Hold the shield button for that side' : 'Hold the shield button and drag it to a side'], ['Boot button', 'Kick, opens a raised guard'], ['Ring button', 'Switch target']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`
-    : '<p class="hint">Click a control, then press any key, mouse button or wheel. Esc cancels, Backspace clears.</p>' + `<div class="bgrid">${BINDS.map(([t, l]) => `<div><h3>${t}</h3>${l.map(([a, n]) => `<div class="bnd"><span>${n}</span><button data-b="${a}" class="${CAP === a ? 'cap' : ''} ${keyOf(a) ? '' : 'non'}">${CAP === a ? 'Press a key' : esc(keyName(a))}</button></div>`).join('')}</div>`).join('')}</div>` + inv + '<div class="cbtn"><button class="btn" id="rst">Reset controls</button></div>';
+    : '<p class="hint">Click a control, then press any key, mouse button or wheel. Esc cancels, Backspace clears.</p>' + `<div class="bgrid">${BINDS.map(([t, l]) => `<div><h3>${t}</h3>${l.map(([a, n]) => `<div class="bnd"><span>${n}</span><button data-b="${a}" class="${CAP === a ? 'cap' : ''} ${keyOf(a) ? '' : 'non'}">${CAP === a ? 'Press a key' : esc(keyName(a))}</button></div>`).join('')}</div>`).join('')}</div>` + inv + seg('tl', 'Target lock', [[false, 'Off'], [true, 'On']]) + '<div class="cbtn"><button class="btn" id="rst">Reset controls</button></div>';
   $('#ctl').innerHTML += `<h3>Fighting</h3><p>The red arc shows which side of your screen the blow comes from. Block that same side. A grey arc is their guard, so strike elsewhere.</p>
-<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise the right block at the last moment. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike. Run out of stamina and your guard breaks.</p>`;
+<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise a fresh block on the right side in the last tenth of a second. A guard you already hold only blocks. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike. Run out of stamina and your guard breaks.</p>`;
   $('#ctl').scrollTop = y;
-  $$('#ctl [data-k]').forEach(b => b.onclick = () => { S[b.dataset.k] = JSON.parse(b.dataset.v); if (b.dataset.k === 'lefty') S.pos = {}; save(); AU.play('ui'); controls(); });
+  $$('#ctl [data-k]').forEach(b => b.onclick = () => { S[b.dataset.k] = JSON.parse(b.dataset.v); if (b.dataset.k === 'lefty') S.pos = {}; if (b.dataset.k === 'tl') { G.noLock = !lockOn(); if (G.noLock) G.lock = null; } save(); AU.play('ui'); controls(); });
   $$('#ctl [data-b]').forEach(b => b.onclick = () => { CAP = b.dataset.b; controls(); });
-  $('#rst').onclick = () => { Object.assign(S, { keys: {}, pad: false, lefty: false, bsize: 1, inv: false, pos: {} }); save(); AU.play('ui'); controls(); }; if (isTouch) $('#mv').onclick = () => show('lay');
+  $('#rst').onclick = () => { Object.assign(S, { keys: {}, pad: false, lefty: false, bsize: 1, inv: false, tl: false, pos: {} }); save(); AU.play('ui'); controls(); }; if (isTouch) $('#mv').onclick = () => show('lay');
 }
 const nick = () => { SV.name = cleanName($('#nick').value); $('#nick').value = SV.name; save(); };
 $('#nick').addEventListener('change', nick); $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') ACT.join(); });
 async function invite() { const u = roomLink(), b = $('#pinv'); try { if (isTouch && navigator.share) await navigator.share({ title: 'Warbanner', text: 'Join my room: ' + NET.code, url: u }); else { await navigator.clipboard.writeText(u); b.textContent = 'Link copied'; } } catch (e) { if (e && e.name !== 'AbortError') b.textContent = 'Code: ' + NET.code; } setTimeout(() => b.textContent = 'Invite', 2500); }
 const go = (n, b) => () => { G.back = b; show(n); };
 const ACT = { online: () => { netMsg(''); show('online'); }, qb: () => { nick(); quick('battle'); }, qd: () => { nick(); quick('duel'); }, cb: () => { nick(); createRoom('battle'); }, cd: () => { nick(); createRoom('duel'); }, join: () => { nick(); joinCode($('#code').value); }, leaveOnline: () => { NET.token++; netBusy(false); show('menu'); },
-  duel: () => show('duel'), battle: startBattle, tut: startTut, shop: go('shop', 'menu'), oshop: go('shop', 'online'), pshop: go('shop', 'pause'), set: go('set', 'menu'), pset: go('set', 'pause'), help: go('help', 'menu'), phelp: go('help', 'pause'), layDone: () => show('help'), menu: () => show('menu'), back: () => show(G.back || 'menu'), resume: () => pause(false), invite, quit: toMenu };
+  duel: () => show('duel'), battle: startBattle, tut: startTut, shop: go('shop', 'menu'), oshop: go('shop', 'online'), pshop: go('shop', 'pause'), set: go('set', 'menu'), pset: go('set', 'pause'), help: go('help', 'menu'), phelp: go('help', 'pause'), layDone: () => show('help'), menu: () => show('menu'), back: () => show(G.back || 'menu'), resume: () => pause(false), team: askTeam, invite, quit: toMenu };
 $$('[data-go]').forEach(b => b.addEventListener('click', () => { AU.start(); AU.setVol(SV.set.vol); AU.play('ui'); ACT[b.dataset.go](); }));
 addEventListener('pagehide', () => { if (NET.role) netClose(); });
 World.light.castShadow = SV.set.hi; AU.vol = SV.set.vol; toMenu(); requestAnimationFrame(frame);
