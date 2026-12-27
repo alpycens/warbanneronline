@@ -3841,15 +3841,15 @@ const WEAPONS = {
   halberd:  { name: 'Halberd',        reach: 3.25, wind: .62, rel: .25, rec: 0.56, dmg: 33, stam: 21, arc: 1.0, pierce: .30, brk: 1.2, thrust: .9,  slash: 1.0, two: true,  len: 1.75, note: 'Heavy cuts from long range', pole: true },
   hammer:   { name: 'Warhammer',  reach: 2.10, wind: .47, rel: .22, rec: .41, dmg: 25, stam: 14, arc: .9,  pierce: .50, brk: 1.6, thrust: .55, slash: 1.0, two: false, len: .74, note: 'Crushes armor and shields', blunt: true },
   greataxe: { name: 'Greataxe', reach: 2.70, wind: .60, rel: .25, rec: .60, dmg: 33, stam: 21, arc: 1.2, pierce: .20, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Wide sweeps that split shields', grip: .36 },
-  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 38, stam: 28, arc: .9,  pierce: .70, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes plate and tires shields, slowest swing', grip: .36, blunt: true },
+  maul:     { name: 'Maul', reach: 2.55, wind: .68, rel: .26, rec: .70, dmg: 38, stam: 28, arc: .9,  pierce: .70, brk: 1.2, thrust: .5,  slash: 1.0, two: true,  len: 1.15, note: 'Crushes plate and wears shields down, slowest swing', grip: .36, blunt: true },
   pike:     { name: 'Pike',         reach: 3.60, wind: .58, rel: .24, rec: 0.5, dmg: 32, stam: 16, arc: .7,  pierce: .40, brk: 1.15, thrust: 1.15,slash: .55, two: true,  len: 2.05, note: 'Longest reach, weak cuts', pole: true }
 };
 const SHIELDS = {
-  none:   { name: 'No Shield',      cover: 0,   cost: 1.0, speed: 1.05, hp: 0, note: 'Weapon guard, you must match the side' },
-  round:  { name: 'Round Shield', cover: .50, cost: .70, speed: 1.0, hp: 160, note: 'Light' },
-  heater: { name: 'Heater Shield', cover: .60, cost: .62, speed: .97, hp: 190, note: 'Sturdy all-rounder' },
-  kite:   { name: 'Kite Shield',   cover: .65, cost: .64, speed: .90, hp: 210, note: 'Tall and tough, heavy' },
-  pavise: { name: 'Pavise',        cover: .72, cost: .63, speed: .78, hp: 260, note: 'A walking wall, very slow' }
+  none:   { name: 'No Shield',      cover: 0,   speed: 1.05, hp: 0, note: 'Weapon guard, you must match the side' },
+  round:  { name: 'Round Shield', cover: .50, speed: 1.0, hp: 160, note: 'Light' },
+  heater: { name: 'Heater Shield', cover: .60, speed: .97, hp: 190, note: 'Sturdy all-rounder' },
+  kite:   { name: 'Kite Shield',   cover: .65, speed: .90, hp: 210, note: 'Tall and tough, heavy' },
+  pavise: { name: 'Pavise',        cover: .72, speed: .78, hp: 260, note: 'A walking wall, very slow' }
 };
 const ARMORS = {
   cloth: { name: 'Light Armor', red: .06, speed: 1.0, note: 'Light and nimble' },
@@ -3864,6 +3864,8 @@ const BOSS = { name: 'Gorm the Chainmaster', scale: 1.85, r: 1.05, hp: 340, hpPe
 const MOUNTS = { none: { name: 'On Foot', note: 'Nimble, can kick and turn fast' }, horse: { name: 'Warhorse', note: 'Fast charge, tramples foes. Fear the thrust' } };
 const HORSE = { hp: 95, trot: 5, gallop: 9.2, arena: 7.2, acc: 5.5, brake: 9, r: .8, reach: .35, charge: .3, trample: 5.2 };
 const JUMP = { v: 4.7, g: 13.5, stam: 14, cd: .35 };
+/* enerji: vurus maliyeti carpani, saniyede dolma, kosuda harcama. Blok enerji harcamaz */
+const STAM = { swing: .6, regen: 35, sprint: 4 };
 const T = { parry: .11, parryCd: .9, charge: .35, prime: .55, tire: 1.5, chamber: .26, kickWind: .24, kickRec: .42 };
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -3916,7 +3918,7 @@ class Fighter {
     this.t += dt; this.blockT += dt; this.lastParryTry += dt; this.hurtT += dt;
     this.riposte = Math.max(0, this.riposte - dt); this.chain = Math.max(0, this.chain - dt);
     this.stamDelay -= dt;
-    if (this.stamDelay <= 0) this.stam = Math.min(100, this.stam + dt * (this.st === 'block' ? 9 : 27));
+    if (this.stamDelay <= 0) this.stam = Math.min(100, this.stam + dt * STAM.regen);
 
     if (i.atkEdge) {
       i.atkEdge = false; const wd = this.st === 'wind';
@@ -3934,7 +3936,7 @@ class Fighter {
     switch (this.st) {
       case 'free': case 'block':
         if (kick && this.stam >= 10) { this.spend(12); this.set('kick', T.kickWind + T.kickRec); this.hitSet = null; sim.ev('whoosh', this, { k: .5 }); break; }
-        if (this.buf > 0 && this.stam >= w.stam * .6) { this.startWind(this.bufDir, sim); break; }
+        if (this.buf > 0 && this.stam >= w.stam * STAM.swing * .6) { this.startWind(this.bufDir, sim); break; }
         if (i.block) {
           if (this.st !== 'block') { this.set('block'); this.setGuard(i.blockDir); }
           else if (i.blockDir !== this.blockDir) { this.blockDir = i.blockDir; this.blockT = 9; }  // acik gardda yon degistirmek parry sayilmaz
@@ -3953,7 +3955,7 @@ class Fighter {
         if (this.t < this.windDur && !i.atk) this.tap = true;           // kisa basis: sarjsiz normal vurus
         if (this.tap) this.charge = 0;
         if (this.t >= this.windDur && (!i.atk || this.force)) {
-          this.set('rel', w.rel); this.hitSet = []; this.spend(w.stam * (1 + this.charge * .35));
+          this.set('rel', w.rel); this.hitSet = []; this.spend(w.stam * STAM.swing * (1 + this.charge * .35));
           sim.ev('whoosh', this, { k: 1 });
         }
         break;
@@ -3966,7 +3968,7 @@ class Fighter {
         break;
       case 'rec':
         if (this.t >= this.dur) this.set('free');
-        else if (this.buf > 0 && this.bufDir !== this.dir && this.t > this.dur * .6 && this.stam >= w.stam * .6) this.startWind(this.bufDir, sim);
+        else if (this.buf > 0 && this.bufDir !== this.dir && this.t > this.dur * .6 && this.stam >= w.stam * STAM.swing * .6) this.startWind(this.bufDir, sim);
         break;
       case 'kick':
         if (!this.hitSet && this.t >= T.kickWind) { this.hitSet = []; sim.kick(this); }
@@ -3990,7 +3992,7 @@ class Fighter {
     let sp = this.boss ? BOSS.speed * (this.rage ? 1.3 : 1) : 3.9 * this.a.speed * this.s.speed;
     this.sprinting = false;
     if (this.st === 'free') {
-      if (i.sprint && ml > .5 && fwd > .4 && this.stam > 2) { sp *= 1.6; this.sprinting = true; this.stam = Math.max(0, this.stam - 7 * dt); this.stamDelay = .3; }
+      if (i.sprint && ml > .5 && fwd > .4 && this.stam > 2) { sp *= 1.6; this.sprinting = true; this.stam = Math.max(0, this.stam - STAM.sprint * dt); this.stamDelay = .3; }
     } else sp *= { wind: .7, block: .55, rel: .45, rec: .5, stagger: .08, kick: .1 }[this.st] || 1;
     sp *= fwd < -.3 ? .72 : 1;
     if (this.landT < .25) sp *= .6;                                    // yere inince kisa yavaslama
@@ -4244,7 +4246,7 @@ class Sim {
   slam(a) {
     const x = a.x + Math.sin(a.yaw) * BOSS.slamF, z = a.z + Math.cos(a.yaw) * BOSS.slamF; this.ev('slam', a);
     for (const d of this.fighters) if (d.alive && d.team !== a.team && d.y < .3 && Math.hypot(d.x - x, d.z - z) < BOSS.slamR + d.r * .3) {
-      const b = d.st === 'block'; if (b) d.spend(40); this.hurt(a, d, BOSS.slamDmg * a.pow * (b ? .4 : 1), !b); if (d.alive) { if (!b) { d.stagger(.8); if (!d.mt) { d.vy = 3; d.y = .001; } } const y = Math.atan2(d.x - x, d.z - z), k = b ? 3 : 7; d.vx = Math.sin(y) * k; d.vz = Math.cos(y) * k; }
+      const b = d.st === 'block'; this.hurt(a, d, BOSS.slamDmg * a.pow * (b ? .4 : 1), !b); if (d.alive) { if (!b) { d.stagger(.8); if (!d.mt) { d.vy = 3; d.y = .001; } } const y = Math.atan2(d.x - x, d.z - z), k = b ? 3 : 7; d.vx = Math.sin(y) * k; d.vz = Math.cos(y) * k; }
     }
   }
   trample(a) {
@@ -4291,11 +4293,9 @@ class Sim {
         a.stagger(a.boss ? 1.3 : .8); a.spend(12); d.riposte = 1.1; d.stam = Math.min(100, d.stam + 14); d.blockT = 9; this.ev('parry', d, { b: a }); return;
       }
       if (match || d.s.cover > 0) {
-        d.spend(dmg * w.brk * d.s.cost * (match ? .7 : 1.25));         // kalkan her yonu tutar; dogru yon daha az yorar
-        const dry = d.stam <= 0;                                       // yorgun kol: gard kirilmaz ama darbenin bir kismi gecer
         { this.ev('block', d, { b: a, shield: d.s.cover > 0 }); a.set('rec', w.rec * 1.25); a.chain = 0;
-          if (d.s.cover > 0) { if (d.shieldHit(dmg * w.brk * (match ? .7 : 1) * (dry ? 1.5 : 1))) { this.ev('shbreak', d, { b: a }); d.stagger(.55); } } // kalkan varken can gitmez
-          else if (dry || a.boss) this.hurt(a, d, dmg * (dry ? .4 : .2), false); if (a.boss && d.alive) { const y = Math.atan2(d.x - a.x, d.z - a.z); d.vx += Math.sin(y) * 6; d.vz += Math.cos(y) * 6; } return; }
+          if (d.s.cover > 0) { if (d.shieldHit(dmg * w.brk * (match ? .7 : 1))) { this.ev('shbreak', d, { b: a }); d.stagger(.55); } } // kalkan varken can gitmez
+          else if (a.boss) this.hurt(a, d, dmg * .2, false); if (a.boss && d.alive) { const y = Math.atan2(d.x - a.x, d.z - a.z); d.vx += Math.sin(y) * 6; d.vz += Math.cos(y) * 6; } return; }
       }
     }
     const back = front > 2.1; if (back) dmg *= 1.35;
@@ -4319,7 +4319,7 @@ class Sim {
       const y = Math.atan2(d.x - a.x, d.z - a.z);
       if (Math.hypot(d.x - a.x, d.z - a.z) > 1.8 || Math.abs(angDiff(a.yaw, y)) > .7) continue;
       if (d.y > .4 || d.mt || d.boss) continue;                                          // ziplayan tekmeden kurtulur
-      const g = d.st === 'block'; d.spend(g ? 22 : 8); d.vx += Math.sin(y) * 6; d.vz += Math.cos(y) * 6;
+      const g = d.st === 'block'; d.spend(8); d.vx += Math.sin(y) * 6; d.vz += Math.cos(y) * 6;
       if (g) { d.stagger(1); d.blockT = 9; a.riposte = 1.2; a.stam = Math.min(100, a.stam + 14); }   // tekme acik gardi parry yemis gibi sersemletir
        else if (d.st !== 'wind' && d.st !== 'rel') d.stagger(.22);
       this.ev('kicked', d, { b: a, guard: g }); a.hitSet.push(d.id); return;
@@ -5678,7 +5678,7 @@ const AU = {
    4) ONLINE: PeerJS ile oda sahibi yetkili P2P
    Oda sahibi simulasyonu calistirir; digerleri girdi yollar, kendi karakterini tahmin eder.
    ============================================================ */
-const PROTO = 22, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead', 'hookw', 'hook', 'slamw', 'pulled'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note', 'rend', 'jump', 'trample', 'horse', 'unhorse', 'hookw', 'hookthrow', 'hooked', 'unhook', 'slamw', 'slam', 'roar', 'shbreak', 'ramhit', 'gatehit', 'volley', 'rain', 'gate', 'stage'];
+const PROTO = 23, PRE = 'warbanner-v' + PROTO + '-', STATES = ['free', 'block', 'wind', 'rel', 'rec', 'kick', 'stagger', 'dead', 'hookw', 'hook', 'slamw', 'pulled'], EVS = ['whoosh', 'wind', 'feint', 'chamber', 'parry', 'block', 'break', 'hit', 'kill', 'kicked', 'flag', 'round', 'go', 'win', 'note', 'rend', 'jump', 'trample', 'horse', 'unhorse', 'hookw', 'hookthrow', 'hooked', 'unhook', 'slamw', 'slam', 'roar', 'shbreak', 'ramhit', 'gatehit', 'volley', 'rain', 'gate', 'stage'];
 const NET = { role: null, kind: null, code: '', peer: null, conns: new Map(), host: null, evq: [], n: { a: 0, k: 0, j: 0 }, ad: 0, seq: 0, hist: [], rtt: 0, sendT: 0, rosterDirty: false, last: 0, token: 0, lastFlags: '' };
 const num = (v, a, b, d = 0) => { v = +v; return Number.isFinite(v) ? clamp(v, a, b) : d; }, has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const cleanName = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 14) || 'Soldier';
@@ -6247,7 +6247,7 @@ const pic = k => `<img alt="" src="${IMGW[k].t}" style="width:${Math.round(120 *
 const kitText = () => WEAPONS[SV.weapon].name + (WEAPONS[SV.weapon].two ? '' : ', ' + SHIELDS[SV.shield].name) + ', ' + ARMORS[SV.armor].name;
 function shop() {
   const two = WEAPONS[SV.weapon].two; $('#skit').textContent = G.state === 'play' ? (G.mode === 'duel' ? 'Applies next round' : 'Applies when you respawn') : 'Everything is free to use';
-  const st = (k, d) => k === 'weapon' ? [['Damage', d.dmg / 40], ['Speed', 1 - (d.wind - .36) / .36], ['Reach', (d.reach - 1.5) / 2.1], ['Shield wear', d.brk / 1.7]] : k === 'shield' ? [['Stamina', 1.1 - d.cost], ['Health', d.hp / 260]] : [['Armor', d.red / .36], ['Speed', (d.speed - .8) / .2]];
+  const st = (k, d) => k === 'weapon' ? [['Damage', d.dmg / 40], ['Speed', 1 - (d.wind - .36) / .36], ['Reach', (d.reach - 1.5) / 2.1], ['Shield wear', d.brk / 1.7]] : k === 'shield' ? [['Health', d.hp / 260], ['Speed', (d.speed - .7) / .35]] : [['Armor', d.red / .36], ['Speed', (d.speed - .8) / .2]];
   const card = (k, id, d) => { const on = SV[k] === id, dis = k === 'shield' && two; return `<button class="item ${on && !dis ? 'on' : ''}" data-k="${k}" data-id="${id}" ${dis ? 'disabled' : ''}><b>${d.name}</b><span>${d.note}</span>${k === 'weapon' && IMGW[skinKey(id, SV.skins[id] | 0)] ? pic(skinKey(id, SV.skins[id] | 0)) : k === 'shield' && IMGS[id] ? spic(id, SV.skins['s_' + id] | 0) : ''}<i>${st(k, d).map(([n, v]) => `<small>${n}<u><q style="width:${clamp(v, .05, 1) * 100}%"></q></u></small>`).join('')}</i><em>${dis ? 'Needs a one-handed weapon' : on ? 'Equipped' : 'Equip'}</em></button>`; };
   const grid = (t, k, T, f) => `<h3>${t}</h3><div class="grid">${Object.entries(T).filter(([, d]) => !f || f(d)).map(([id, d]) => card(k, id, d)).join('')}</div>`;
   const ws = WSKIN[SV.weapon], pick2 = ws ? `<h3>${WEAPONS[SV.weapon].name} design</h3><div class="skins">${ws.map(([key, n], i) => `<button data-sk="${i}" class="${(SV.skins[SV.weapon] | 0) === i ? 'on' : ''}">${pic(key)}<span>${n}</span></button>`).join('')}</div>` : '', ss = !two && SSKIN[SV.shield], pick3 = ss && ss.length > 1 ? `<h3>${SHIELDS[SV.shield].name} design</h3><div class="skins">${ss.map((n, i) => `<button data-ss="${i}" class="${(SV.skins['s_' + SV.shield] | 0) === i ? 'on' : ''}">${spic(SV.shield, i)}<span>${n}</span></button>`).join('')}</div>` : '';
@@ -6296,8 +6296,8 @@ function controls() {
   $('#ctl').innerHTML = isTouch
     ? seg('pad', 'Block control', [[false, 'One button, drag'], [true, 'Three side buttons']]) + inv + seg('lefty', 'Layout', [[false, 'Right-handed'], [true, 'Left-handed']]) + seg('bsize', 'Button size', [[.85, 'Small'], [1, 'Medium'], [1.2, 'Large']]) + `<div class="cbtn"><button class="btn" id="mv">Move buttons</button><button class="btn" id="rst">Reset controls</button></div><h3>How to play</h3><dl>${[['Walk', 'Drag on the ' + (S.lefty ? 'right' : 'left') + ' half, pull further to sprint'], ['Strike', 'Swipe on the other half. Down is a thrust. Hold for a heavy strike'], ['Block', S.pad ? 'Hold the shield button for that side' : 'Hold the shield button and drag it to a side'], ['Boot button', 'Kick. Anyone blocking is stunned like a parry'], ['Arrow button', 'Jump, clears a kick'], ['Ring button', 'Switch target']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`
     : '<p class="hint">Click a control, then press any key, mouse button or wheel. Esc cancels, Backspace clears. Direct strikes and blocks always use their own side, wherever the mouse is.</p>' + `<div class="bgrid">${BINDS.map(([t, l]) => `<div><h3>${t}</h3>${l.map(([a, n]) => `<div class="bnd"><span>${n}</span><button data-b="${a}" class="${CAP === a ? 'cap' : ''} ${keyOf(a) ? '' : 'non'}">${CAP === a ? 'Press a key' : esc(keyName(a))}</button></div>`).join('')}</div>`).join('')}</div>` + seg('ms', 'Mouse picks the side', [[true, 'On'], [false, 'Off']]) + inv + seg('tl', 'Target lock', [[false, 'Off'], [true, 'On']]) + '<div class="cbtn"><button class="btn" id="rst">Reset controls</button></div>';
-  $('#ctl').innerHTML += `<h3>Fighting</h3><p>The red arc shows which side of your screen the blow comes from. The overhead block also stops thrusts, so there are three guards: left, right and high. A raised shield stops every blow, from any side and even from behind. It has its own health, the pale bar under your stamina, and takes the damage for you even when you are exhausted. When it breaks you guard with your weapon until the next round or respawn. Blocking the correct side costs far less stamina and is the only way to parry. Without a shield you must match the side. Thin grey arcs all around a foe mean a shield guard. Kick it: a blocking foe is stunned just like a parry and your next strike comes faster.</p>
-<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise a fresh block on the right side in the last tenth of a second. A guard you already hold only blocks. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike. Blocking on empty stamina lets part of the blow through.</p>`;
+  $('#ctl').innerHTML += `<h3>Fighting</h3><p>The red arc shows which side of your screen the blow comes from. The overhead block also stops thrusts, so there are three guards: left, right and high. A raised shield stops every blow, from any side and even from behind. It has its own health, the pale bar under your stamina, and takes the damage for you. Blocking never costs stamina. When it breaks you guard with your weapon until the next round or respawn. Blocking the correct side wears the shield less and is the only way to parry. Without a shield you must match the side. Thin grey arcs all around a foe mean a shield guard. Kick it: a blocking foe is stunned just like a parry and your next strike comes faster.</p>
+<p><b>Charge:</b> hold a strike and it grows stronger until your arc turns gold. Release it then. Hold too long and your arm tires: the blow fades below normal strength and drains stamina.</p><p><b>Parry:</b> raise a fresh block on the right side in the last tenth of a second. A guard you already hold only blocks. Your foe staggers and your counter is faster.</p><p><b>Chamber:</b> start a strike from the side of the red arc just before you are hit. You catch the blow and your own strike lands at once. It can be blocked or chambered back.</p><p><b>Feint:</b> block during your own wind-up to cancel the strike.</p>`;
   $('#ctl').scrollTop = y;
   $$('#ctl [data-k]').forEach(b => b.onclick = () => { S[b.dataset.k] = JSON.parse(b.dataset.v); if (b.dataset.k === 'lefty') S.pos = {}; if (b.dataset.k === 'tl') { G.noLock = !lockOn(); if (G.noLock) G.lock = null; } save(); AU.play('ui'); controls(); });
   $$('#ctl [data-b]').forEach(b => b.onclick = () => { CAP = b.dataset.b; controls(); });
